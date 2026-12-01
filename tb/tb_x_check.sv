@@ -3,7 +3,8 @@
 //
 // Verifies the reset/X behavior of fair_arbiter:
 //   T1: during async reset, outputs must be clean 0 (NOT X), even when the
-//       no-reset pointers hold X.  (This is what the "& rst_n" gating buys.)
+//       no-reset delta/select state holds X.  (This is what the "& rst_n"
+//       gating buys.)
 //   T2: PTR_RESET=1 after reset -> outputs must be fully X-free.
 //   T3: PTR_RESET=0 after reset -> delta is X, so outputs WILL be X until
 //       initialized (expected for no-reset flops; real silicon has a
@@ -73,17 +74,8 @@ module tb_x_check;
 
         // ---------------- T3b: after $deposit init, X-free again ----------------
         // Bank schedule state: binary delta plus the registered one-hot select.
-`ifdef SCHED4_DUT
-        $deposit(dut_a.u_dut.delta, '0);
-        $deposit(dut_a.u_dut.delta_oh, {{(N-1){1'b0}}, 1'b1});
-        $deposit(dut_a.u_dut.a_ptr, '0);
-        $deposit(dut_a.u_dut.g_ptr, '0);
-`else
         $deposit(dut_a.delta, '0);
         $deposit(dut_a.delta_oh, {{(N-1){1'b0}}, 1'b1});
-        $deposit(dut_a.a_ptr, '0);
-        $deposit(dut_a.g_ptr, '0);
-`endif
         #3;
         check(!$isunknown(o_grant), "T3b after $deposit init: grant X-free");
         check(!$isunknown(o_src_ptr) || !o_src_vld, "T3b after $deposit init: src_ptr X-free when vld");

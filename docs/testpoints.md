@@ -93,30 +93,32 @@ The iSLIP reference model is still checked by `scripts/verify_maximal.py`
 | H1 | `tb/tb_soak.sv` 3 configurations x 1500 cyc (8x8, 9x9, 10x10 A0) | rotating traffic modes + 10% random backpressure every cycle; maximality on effective requests |
 | H2 | `tb/tb_soak.sv` 10x10 default x 20000 cyc | long-run stability, no drift, X-free |
 
-### Dimension I: strict single-source / single-destination fairness
+### Dimension I: port fairness
+
+The default pure WFA does **not** provide strict per-port RR order; its
+fairness is relative (bounded lag / no starvation).  The optional fair
+variant (`rtl/fair_arbiter_fair.v`) retains a strict-RR test.
+
 | ID | Scenario | Checks |
 |----|----------|--------|
-| I1 | `tb/tb_fairness.sv` / `tb/tb_fairness_fair.sv` single source -> many destinations | all/even/odd subsets, 4 shapes (max 10x10); granted destination sequence is ascending cyclic RR, ptr matches |
+| I1 | `tb/tb_fairness.sv` (legacy override) / `tb/tb_fairness_fair.sv` single source -> many destinations | all/even/odd subsets, 4 shapes (max 10x10); granted destination sequence is ascending cyclic RR, ptr matches |
 | I2 | same TBs, many sources -> one destination | all/even/odd subsets, 4 shapes (max 10x10); granted source sequence is ascending cyclic RR, ptr matches |
 
-The default bank passes **24/24** strict checks (4 shapes); the fair variant
-also passes **24/24**.  The fair variant (`rtl/fair_arbiter_fair.v`) adds
-an iSLIP first pass before the WFA fill for better multi-source fairness.  The
-default bank adds the parallel single-side override to P fixed-delta WFA
-cores selected by a registered one-hot bank.  `NSCHED` is ignored by the bank
-top; the legacy rotating top (`rtl/reference/fair_arbiter_rot.v`) still
-supports NSCHED=1..4 and its four-schedule fairness mode.
+The fair variant passes **24/24** strict checks.  `tb_fairness.sv` is kept as
+a legacy test for the override/fair variants; it is not part of the default
+pure-WFA regression.  The default WFA's relative fairness is measured by
+`tb/tb_jain.sv`.
 
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
 
 | Scheme | src Jain | dst Jain |
 |--------|----------|----------|
-| **bank default** | **0.821-0.887** | **0.805-0.871** |
+| **pure WFA default** | **0.821-0.887** | **0.805-0.871** |
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 |
 
-The bank default meets the 35-level limit (30 generic levels).  The legacy
+The pure WFA default meets the 35-level limit (30 generic levels).  The legacy
 4-schedule option beats the iSLIP-first fair variant (0.866-0.895 /
 0.912-0.934) on average, but costs 36 levels instead of 74, about 2x the cell
 area and 4x matcher switching.
@@ -136,10 +138,9 @@ pattern is the WFA weak spot (the rotating diagonal repeats the same
 destination for 6 of 10 phases); the multi-schedule lifts it at the same
 depth, and per-port iSLIP is the strongest but costs 74 levels.
 
-The default RTL uses a WFA core plus a parallel single-source /
-single-destination RR override (`a_ptr`/`g_ptr`).  General mixed traffic stays
-on the WFA path; the strict override is selected when exactly one source (I1) or
-exactly one destination (I2) has effective requests.
+The default RTL is pure WFA (no single-source / single-destination RR
+override).  All traffic uses the WFA path; fairness is relative (bounded lag /
+no starvation), not strict per-port order.
 
 The maximality criterion is exactly: `req[i][j] && !src_vld[i] && !dest_vld[j]`
 is an error.  `tb_maximal.sv` also checks orthogonality and that
@@ -155,11 +156,12 @@ is an error.  `tb_maximal.sv` also checks orthogonality and that
 ## 2. Results
 
 Simulator: Icarus Verilog 14.0 (`iverilog -g2012`). All 17 configurations
-passed; total 192,860 checks, 0 errors.  Strict single-source/single-destination
-fairness passes **24/24 with 0 errors** on the default bank and **24/24** on
-the fair variant (both 4 shapes, max 10x10).  The fair-variant main regression is
-**192,884 checks, 0 errors**.  S4-S7 check cyclic coverage/count fairness
-rather than a strict ascending order, which is the documented WFA tradeoff.
+passed; total 192,860 checks, 0 errors.  The default pure WFA has relative
+fairness (Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular 1.000); it does
+not claim strict per-port RR.  The optional fair variant passes **24/24**
+strict checks (4 shapes, max 10x10) and its main regression is **192,884
+checks, 0 errors**.  S4-S7 check cyclic coverage/count fairness rather than a
+strict ascending order, which is the documented WFA tradeoff.
 
 | Config | Result | Checks |
 |--------|--------|--------|
@@ -181,21 +183,11 @@ rather than a strict ascending order, which is the documented WFA tradeoff.
 | cfg_10x10_noswap | PASS | 16901 |
 | cfg_8x8_noswap | PASS | 13522 |
 | **Total (17 configs)** | **ALL PASS** | **192860** |
-| Strict fairness, bank default (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |
 | Fair-variant 10x10 x 20,000 soak | **PASS** | 146,049 grants, 0 violations |
-
-Optional 4-schedule fairness top (`rtl/fair_arbiter_sched4.v`, compiled
-instead of the default top): main regression **192,860 checks, 0 errors**;
-maximality **11/11** (0 non-max / 0 wasted); strict RR **24/24**; reset / X
-checks 0 errors; 3-shape soak + 10x10 x 20,000 soak (**144,651 grants**)
-0 violations.  RTL Jain: random 10x10 src 0.914-0.933 / dst 0.895-0.934,
-K-regular 1.000.  10x10 PPA: 12,129 cells / 28 levels with the AOI-capable
-`abc -g cmos` mapping (40 with the NAND/NOR-only mapping), SKY130HD 9,040
-cells / 53,953 um2 / 4,522 ps.
 
 Multi-source fairness model (`scripts/fairness_compare.py`, 10x10, 3000-cycle
 persistent patterns):
@@ -237,9 +229,9 @@ min(N,M).
 | 10x10 ITER=4 | 10 of 10 | 0 |
 | 10x10 ITER=4 AUGMENT=0 | 10 of 10 | 0 |
 
-The staggered pointer reset (g_ptr[j]=j, a_ptr[i]=i) makes the first cycle of
-full-crossbar traffic a maximal matching (no iSLIP desynchronization ramp-up).
-ITER then only matters for random/bursty traffic throughput, not full-crossbar.
+The staggered delta reset makes the first cycle of full-crossbar traffic a
+maximal matching.  ITER/AUGMENT are legacy iSLIP parameters and are ignored
+by the WFA.
 
 Command:
 ```

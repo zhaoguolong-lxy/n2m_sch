@@ -8,7 +8,6 @@
 #   sky130 - default bank top, SKY130HD cell mapping + ABC timing
 #
 # Environment:
-#   FAIR_SCHED=4  use the optional 4-schedule fairness top (fast/sky130)
 #   MAP=cmos      generic mapping with AOI/OAI/MUX gates (fast)
 #
 # Each shape runs in a fresh yosys process.  yosys' internal auto-index
@@ -23,26 +22,16 @@ cd "$ROOT"
 MODE="${1:-fast}"
 case "$MODE" in
     fast)
-        if [ "${FAIR_SCHED:-1}" = "4" ]; then
-            MODULE=fair_arbiter_sched4
-            SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter_sched4.v"
-        else
-            MODULE=fair_arbiter
-            SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
-        fi
+        MODULE=fair_arbiter
+        SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
         ;;
     fair)
         MODULE=fair_arbiter_fair
         SRC="rtl/wfa_core.v rtl/fair_arbiter_fair.v"
         ;;
     sky130)
-        if [ "${FAIR_SCHED:-1}" = "4" ]; then
-            MODULE=fair_arbiter_sched4
-            SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter_sched4.v"
-        else
-            MODULE=fair_arbiter
-            SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
-        fi
+        MODULE=fair_arbiter
+        SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
         ;;
     *)
         echo "usage: $0 [fast|fair|sky130]" >&2

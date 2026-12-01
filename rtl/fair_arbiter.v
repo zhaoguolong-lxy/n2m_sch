@@ -1,5 +1,5 @@
 //=============================================================================
-// fair_arbiter.v - top-level N-to-M fair arbiter (default: replicate/bank).
+// fair_arbiter.v - top-level N-to-M WFA arbiter (pure WFA, no strict RR).
 //
 // TOP-LEVEL INTERFACE (exactly the required signals; DO NOT RENAME/CHANGE):
 //   input  clk
@@ -26,8 +26,9 @@
 //     OR reduction instead of putting the next-state priority logic in front
 //     of it.  The schedule is the same rotating diagonal order, phase-shifted
 //     by one cycle.
-//   - Single-source / single-destination override and pointer outputs are the
-//     same as the legacy top; strict per-port RR is preserved by the override.
+//   - There is no single-source/single-destination strict RR override.  The
+//     WFA provides relative fairness: no starvation and a bounded service lag;
+//     mixed-traffic per-port order is not strict RR.
 //
 // NSCHED is accepted for source compatibility but ignored: the bank is a
 // single-schedule architecture.  The legacy rotating multi-schedule core
@@ -195,7 +196,10 @@ module fair_arbiter #(
         end
     end
 
-    // ---- override + outputs (identical to fair_arbiter) ----
+    // Pure WFA: the match and valid outputs are the WFA bank result.  The
+    // single-source/single-destination strict RR override is intentionally
+    // not included; fairness is WFA relative fairness (bounded lag / no
+    // starvation), not strict per-port order.
     generate for (i=0;i<N;i=i+1) begin : g_eff_row
         for (j=0;j<M;j=j+1) begin : g_eff_bit
             assign eff_req[i*M+j] = i_src_dest_req[i][j] & rst_n
@@ -203,136 +207,15 @@ module fair_arbiter #(
         end
     end endgenerate
 
-    wire [N-1:0] src_any;
-    wire [M-1:0] dst_any;
-    generate for (i=0;i<N;i=i+1) begin : g_sa
-        assign src_any[i] = |(eff_req[i*M +: M]);
-    end endgenerate
-    generate for (j=0;j<M;j=j+1) begin : g_da
-        wire [N-1:0] col;
-        for (i=0;i<N;i=i+1) assign col[i] = eff_req[i*M+j];
-        assign dst_any[j] = |col;
-    end endgenerate
-
-    wire src_onehot = (|src_any) && ((src_any & (src_any - 1'b1)) == 0);
-    wire dst_onehot = (|dst_any) && ((dst_any & (dst_any - 1'b1)) == 0);
-    wire use_src = src_onehot;
-    wire use_dst = (~src_onehot) && dst_onehot;
-
-    function automatic [CWN-1:0] idx_n;
-        input [N-1:0] oh; integer t; reg [CWN-1:0] v;
-        begin v=0; for (t=0;t<N;t=t+1) if (oh[t]) v=t; idx_n=v; end
-    endfunction
-    function automatic [CWM-1:0] idx_m;
-        input [M-1:0] oh; integer t; reg [CWM-1:0] v;
-        begin v=0; for (t=0;t<M;t=t+1) if (oh[t]) v=t; idx_m=v; end
-    endfunction
-
-    reg [N*CWM-1:0] a_ptr;
-    reg [M*CWN-1:0] g_ptr;
-
-    wire [NM-1:0] src_ov;
-    generate for (i=0;i<N;i=i+1) begin : g_sov_row
-        wire [M-1:0] row_req_i, s_mask_i, s_hi_i, s_lo_i, s_pick_i;
-        for (j=0;j<M;j=j+1) begin : g_sov_bit
-            assign row_req_i[j] = eff_req[i*M+j];
-            assign s_mask_i[j]  = (j >= a_ptr[i*CWM +: CWM]);
-            assign s_hi_i[j]    = row_req_i[j] & s_mask_i[j];
-            assign s_lo_i[j]    = row_req_i[j] & ~s_mask_i[j];
-        end
-        assign s_pick_i = (|s_hi_i) ? (s_hi_i & ~(s_hi_i - 1'b1))
-                                    : (s_lo_i & ~(s_lo_i - 1'b1));
-        for (j=0;j<M;j=j+1) begin : g_sov_out
-            assign src_ov[i*M+j] = s_pick_i[j];
-        end
-        wire [CWM-1:0] ix_s = idx_m(s_pick_i);
-        if (PTR_RESET) begin : ptr_rst
-            always @(posedge clk or negedge rst_n) begin
-                if (!rst_n) a_ptr[i*CWM +: CWM] <= i % M;
-                else if (use_src && src_any[i]) begin
-                    if (ix_s == M-1) a_ptr[i*CWM +: CWM] <= 0;
-                    else a_ptr[i*CWM +: CWM] <= ix_s + 1'b1;
-                end
-            end
-        end else begin : ptr_norst
-            always @(posedge clk) begin
-                if (use_src && src_any[i]) begin
-                    if (ix_s == M-1) a_ptr[i*CWM +: CWM] <= 0;
-                    else a_ptr[i*CWM +: CWM] <= ix_s + 1'b1;
-                end
-            end
-        end
-    end endgenerate
-
-    wire [NM-1:0] dst_ov;
-    generate for (j=0;j<M;j=j+1) begin : g_dov_col
-        wire [N-1:0] col_req_j, d_mask_j, d_hi_j, d_lo_j, d_pick_j;
-        for (i=0;i<N;i=i+1) begin : g_dov_bit
-            assign col_req_j[i] = eff_req[i*M+j];
-            assign d_mask_j[i]  = (i >= g_ptr[j*CWN +: CWN]);
-            assign d_hi_j[i]    = col_req_j[i] & d_mask_j[i];
-            assign d_lo_j[i]    = col_req_j[i] & ~d_mask_j[i];
-        end
-        assign d_pick_j = (|d_hi_j) ? (d_hi_j & ~(d_hi_j - 1'b1))
-                                    : (d_lo_j & ~(d_lo_j - 1'b1));
-        for (i=0;i<N;i=i+1) begin : g_dov_out
-            assign dst_ov[i*M+j] = d_pick_j[i];
-        end
-        wire [CWN-1:0] ix_d = idx_n(d_pick_j);
-        if (PTR_RESET) begin : ptr_rst
-            always @(posedge clk or negedge rst_n) begin
-                if (!rst_n) g_ptr[j*CWN +: CWN] <= j % N;
-                else if (use_dst && dst_any[j]) begin
-                    if (ix_d == N-1) g_ptr[j*CWN +: CWN] <= 0;
-                    else g_ptr[j*CWN +: CWN] <= ix_d + 1'b1;
-                end
-            end
-        end else begin : ptr_norst
-            always @(posedge clk) begin
-                if (use_dst && dst_any[j]) begin
-                    if (ix_d == N-1) g_ptr[j*CWN +: CWN] <= 0;
-                    else g_ptr[j*CWN +: CWN] <= ix_d + 1'b1;
-                end
-            end
-        end
-    end endgenerate
-
-    wire ov_sel_w = use_src | use_dst;
-    wire [NM-1:0] ov_match = use_src ? src_ov : dst_ov;
-    wire [NM-1:0] match_final = ov_sel_w ? ov_match : wfa_match;
-
-    localparam FUSE_VLD = ((N >= 10) || (M >= 10));
-    generate
-        if (FUSE_VLD) begin : gen_vld_fused
-            wire [N-1:0] dst_ov_sv;
-            wire [M-1:0] src_ov_dv;
-            for (i=0;i<N;i=i+1) begin : g_ov_sv
-                assign dst_ov_sv[i] = |(dst_ov[i*M +: M]);
-            end
-            for (j=0;j<M;j=j+1) begin : g_ov_dv
-                wire [N-1:0] cs;
-                for (i=0;i<N;i=i+1) begin : g_col
-                    assign cs[i] = src_ov[i*M+j];
-                end
-                assign src_ov_dv[j] = |cs;
-            end
-            for (i=0;i<N;i=i+1) begin : g_sv
-                assign o_grant_src_vld[i] = use_dst ? dst_ov_sv[i] : wfa_src_vld[i];
-            end
-            for (j=0;j<M;j=j+1) begin : g_dv
-                assign o_grant_dest_vld[j] = use_src ? src_ov_dv[j] : wfa_dest_vld[j];
-            end
-        end
-    endgenerate
-
+    wire [NM-1:0] match_final = wfa_match;
     assign o_grant_rand_vld = match_final;
-    generate
-        if (!FUSE_VLD) begin : gen_vld_plain_src
-            for (i=0;i<N;i=i+1) begin : g_sv
-                assign o_grant_src_vld[i] = |(match_final[i*M +: M]);
-            end
-        end
-    endgenerate
+    generate for (i=0;i<N;i=i+1) begin : g_sv
+        assign o_grant_src_vld[i] = wfa_src_vld[i];
+    end endgenerate
+    generate for (j=0;j<M;j=j+1) begin : g_dv
+        assign o_grant_dest_vld[j] = wfa_dest_vld[j];
+    end endgenerate
+
     generate for (i=0;i<N;i=i+1) begin : g_sp
         for (b=0;b<CWM;b=b+1) begin : g_spb
             wire [M-1:0] terms;
@@ -340,15 +223,6 @@ module fair_arbiter #(
             assign o_grant_src_ptr[i][b] = |terms;
         end
     end endgenerate
-    generate
-        if (!FUSE_VLD) begin : gen_vld_plain_dst
-            for (j=0;j<M;j=j+1) begin : g_dv
-                wire [N-1:0] col;
-                for (i=0;i<N;i=i+1) assign col[i] = match_final[i*M+j];
-                assign o_grant_dest_vld[j] = |col;
-            end
-        end
-    endgenerate
     generate for (j=0;j<M;j=j+1) begin : g_dp
         for (b=0;b<CWN;b=b+1) begin : g_dpb
             wire [N-1:0] terms;

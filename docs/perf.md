@@ -34,13 +34,11 @@ at depth 36 (within run-to-run noise).
 
 The WFA is maximal, not maximum-cardinality: random square traffic is 85-89%
 versus 97-98% for the old iSLIP+augment.  In exchange the 10x10 depth drops from
-300 to 30 gate levels and the cell count is 12,661 for the default bank +
-override (2,062 pure WFA; the legacy rotating single core is 5,366/35, its
-four-schedule option 11,255/36).  The bank costs more area than the rotating
-core but removes the runtime barrel rotator; depth-first, that is the chosen
-trade.  The override is only selected in single-source/single-destination
-traffic; the random/full crossbar numbers above are the WFA path and are
-unchanged.
+300 to 30 gate levels and the cell count is 9,882 for the default pure WFA
+bank (2,062 for a bare WFA core; the legacy rotating single core is 5,366/35,
+its four-schedule option 11,255/36).  The bank costs more area than the
+rotating core but removes the runtime barrel rotator; depth-first, that is
+the chosen trade.  There is no single-side RR override in the default.
 
 ## Shared-queue drain (one multi-destination queue per source)
 
@@ -190,19 +188,19 @@ keeps strict iSLIP fairness and is still maximal thanks to the fill.
 2. **WFA trades matching size for depth**: random square traffic is 81% (4x4),
    86% (8x8), 89% (10x10), and 96-100% for N!=M.  The old iSLIP+augment
    reference reaches 97-98% at 8x8/10x10, but costs 300 levels at 10x10 versus
-   30 for the default bank WFA + override.
+   30 for the default pure WFA bank.
 
-3. **Depth/area (10x10)**: 12661 cells / 30 levels for the default bank;
-   the legacy rotating NSCHED=1 is 5366 / 35; NSCHED=4 is 11255 / 36; pure WFA
-   is 2062/35, versus 11821 cells / 300 levels / 80 flops for iSLIP+fill.  The
-   bank pays ~1.3x area to remove the runtime barrel rotator and cut depth by
-   5 levels.  The override adds the per-source/per-destination RR selectors but
-   runs in parallel; the WFA path stays critical.
+3. **Depth/area (10x10)**: 9882 cells / 30 levels for the default pure WFA
+   bank; the legacy rotating NSCHED=1 is 5366 / 35; NSCHED=4 is 11255 / 36;
+   bare WFA core is 2062/35, versus 11821 cells / 300 levels / 80 flops for
+   iSLIP+fill.  The bank pays ~1.8x area to remove the runtime barrel rotator
+   and cut depth by 5 levels.  There is no RR override in the default.
 
-4. **Fairness is count-fair, not strict-order**: δ rotates every diagonal, so
-   every source/destination gets priority in turn; long-run counts are balanced
-   and starvation does not occur.  The two port sides rotate in opposite
-   directions, so a strict 0,1,2,... order on both sides is not preserved.
+4. **Fairness is relative, not strict-order**: δ rotates every diagonal, so
+   every source/destination gets priority in turn; every continuously
+   requested pair is served with bounded lag and starvation does not occur.
+   Long-run counts are approximately balanced, but strict 0,1,2,... per-port
+   order is not preserved.
    This is the documented tradeoff for the depth reduction.
 
 5. **All tested shapes are within the 35-level target**: the default bank maps

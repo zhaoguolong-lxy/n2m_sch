@@ -121,6 +121,9 @@ design is required to have - instead of being maximal only heuristically.
 
 ## 6. Applied optimizations
 
+These notes document the earlier bank+override builds; the current default
+pure WFA drops the single-side RR override.
+
 - Arithmetic find-first-one grant/accept core (smaller than thermometer PPE).
 - Staggered pointer reset (`g_ptr[j]=j mod N`, `a_ptr[i]=i mod M`) so the first
   full-crossbar cycle is already a full matching.
@@ -186,7 +189,7 @@ output encoders.  Designs above 35 levels are flagged for optimization.
 | Design | 8x8 | 10x10 | 9x11 | 11x9 | 16x16 |
 |--------|-----|-------|------|------|-------|
 | iSLIP + serial fill (old) | 129 (ITER=1) | 300 (ITER=4/AUG=1) | - | - | 372 (ITER=1) |
-| **Bank WFA + override + wavefront+, generic (default)** | **26** | **30** | - | - | out of scope |
+| **Pure bank WFA + wavefront+, generic (default)** | **23** | **30** | - | - | out of scope |
 | Single-core rotating WFA + override (legacy default) | 29 | 35 | 35 | 35 | out of target |
 | 4-schedule rotating WFA + override (legacy option) | 31 | 36 | 36 | 38 | out of target |
 | Fair variant: iSLIP first + WFA fill | 60 | 74 | 74 | 76 | out of target |
@@ -196,12 +199,12 @@ output encoders.  Designs above 35 levels are flagged for optimization.
 WFA synthesis detail (generic cells, async-reset DFF, `synth/run_synth.sh`;
 each shape runs in a fresh Yosys process):
 
-Default bank + single-side RR override + wavefront+ + AOI21 form:
+Default pure bank + wavefront+ + AOI21 form:
 
 | Config | cells | levels | SKY130HD cells / area / ABC delay |
 |--------|-------|--------|-----------------------------------|
-| 8x8 | 6386 | 26 | 3424 / 20453.37 um^2 / 3634.04 ps |
-| 10x10 | 12661 | 30 | 7108 / 39794.41 um^2 / 3876.72 ps |
+| 8x8 | 5095 | 23 | 2584 / 15875.23 um^2 / 3216.77 ps |
+| 10x10 | 9882 | 30 | 4890 / 28673.75 um^2 / 3601.35 ps |
 
 These are generic Yosys levels; generic Yosys has no AOI21 cell, so the
 AOI21 form still maps to gates.  With the real AOI21 library the wavefront
@@ -222,7 +225,7 @@ Fairness model with wavefront+ (10x10, 3000-cycle persistent patterns):
 
 | Scheme | src Jain | dst Jain | 10x10 cells / levels |
 |--------|----------|----------|----------------------|
-| **Bank default** | **0.821-0.887** | **0.805-0.871** | **12661 / 30** |
+| **Pure WFA default** | **0.821-0.887** | **0.805-0.871** | **9882 / 30** |
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | iSLIP first + fill (fair) | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -263,7 +266,7 @@ switching activity, and the 4:1 output mux (about one level at 10x10).
 
 The table below is the pre-bank rotating top, kept in
 `rtl/reference/fair_arbiter_rot.v` for the multi-schedule comparison.  The
-default bank top is **12661 / 30** at 10x10 and ignores `NSCHED`.
+default pure-WFA top is **9882 / 30** at 10x10 and ignores `NSCHED`.
 With wavefront+ + AOI21:
 
 | NSCHED | 10x10 generic cells/levels | SKY130HD cells / area / ABC delay | random src Jain | K=5 Jain |
@@ -279,10 +282,9 @@ wavefront+ handles them.  The bank was verified with the current 24/24
 strict-RR and 11-configuration maximality tests; the historical rotating runs
 used the older 42/42 and 18-configuration suites.
 
-Pure WFA reference (no override): 8x8 1181/28, 10x10 2062/35,
-9x11 2029/35, 11x9 2029/35, 16x16 5261/48.  The override runs in parallel
-with the WFA, so the critical path is still the WFA path; the area increases
-because the RR selectors and a_ptr/g_ptr are duplicated.
+Pure WFA reference: 8x8 1181/28, 10x10 2062/35, 9x11 2029/35,
+11x9 2029/35, 16x16 5261/48.  The default bank adds the P-core replication
+and registered one-hot select; the old optional override has been removed.
 
 Fair variant (`rtl/fair_arbiter_fair.v`, iSLIP first pass + WFA fill):
 8x8 3069/60, 10x10 5119/74, 9x11 4963/74, 11x9 5606/76.  It adds the
@@ -362,15 +364,15 @@ cf_next = ~((req & rf) | ~cf)
 which maps to a single AOI21 cell in the real library, i.e. **one level per
 wavefront stage instead of two**.  The generic Yosys flow has no AOI21 cell;
 the legacy rotating single core was 29/35 generic levels (8x8/10x10), and the
-default bank is 26/30.  With the real AOI21 library each wavefront stage is
+default pure WFA is 23/30.  With the real AOI21 library each wavefront stage is
 one level, so the core depth estimate is lower; the local SKY130HD ABC delay
 is the library-level validation.  This meets the <=35 closure target with
 margin.  Legacy rotating generic area/depth with the AOI form: 8x8 3286/29,
-10x10 5366/35; the default bank is 6386/26 and 12661/30.  The optional
+10x10 5366/35; the default pure WFA is 5095/23 and 9882/30.  The optional
 four-schedule legacy mode is 8x8 7064/31, 10x10 11255/36; `AOI_STYLE=0` keeps
 the old AND/NAND form (four-schedule comparison: 8x8 6916/30, 10x10
-11072/36).  The AOI form is logically identical; strict-RR and maximality
-checks pass in the current bank and fair-variant regressions.
+11072/36).  The AOI form is logically identical; maximality and the optional
+fair-variant strict-RR checks pass.
 
 Delta-register path optimization: `wfa_core` enables the δ register with
 `any_req = |req_pad` (an OR reduction of the effective request matrix) instead
@@ -510,16 +512,17 @@ K-regular Jain **1.000**, random 10x10 src **0.823** (same as NS1 rotating).
 
 | Shape | rotating NS1 generic | bank generic | rotating SKY130 | bank SKY130 |
 |-------|----------------------|--------------|-----------------|-------------|
-| 8x8   | 3286 / 29 | **6386 / 26** | 2341c / 15149um2 / 4421ps | 3424c / 20453um2 / **3634ps** |
-| 10x10 | 5366 / 35 | **12661 / 30** | 4586c / 31237um2 / 5192ps | 7108c / 39794um2 / **3877ps** |
+| 8x8   | 3286 / 29 | **5095 / 23** | 2341c / 15149um2 / 4421ps | 2584c / 15875um2 / **3217ps** |
+| 10x10 | 5366 / 35 | **9882 / 30** | 4586c / 31237um2 / 5192ps | 4890c / 28674um2 / **3601ps** |
 
 Takeaways:
 
 - **10x10 generic depth 35 -> 30** (5 levels of margin under the 35 limit);
-  SKY130 delay **5192 -> 3877 ps (-25%)**.  8x8: 29 -> 26, -18% delay.
-- Cost is **~1.9-2.4x generic cells / ~1.27-1.35x SKY130 area** (ABC shares
-  logic across the P cores, so it is far below the naive P-times blowup).
-  Depth-first, this is a good trade.
+  SKY130 delay **5192 -> 3601 ps (-31%)**.  8x8: 29 -> 23, and delay
+  **4421 -> 3217 ps (-27%)**.
+- Cost is **~1.55-1.84x generic cells**; SKY130 area is **0.9-1.05x** the
+  rotating core (ABC shares logic across the P cores, and the old RR override
+  is gone).  Depth-first, this is a good trade.
 - The earlier "bank is generic-neutral (35 vs 35)" dismissal was measured on
   the OLD 2-gate wavefront without the AOI form / output fusion; with AOI21
   and the full top the bank clearly wins.  Generic hides the AOI benefit.
@@ -537,7 +540,7 @@ Bank stage audit at 10x10 (generic levels):
 | request mask | 2 |
 | wavefront (P fixed-delta stages, AOI21 form) | 20 generic / 10 AOI |
 | bank select (registered one-hot AND-OR) | ~2 |
-| match mux (WFA/override) | 1 |
+| match mux (WFA only) | 0 |
 | one-hot -> binary pointer | 4 |
 | vld | ~1 |
 
@@ -547,34 +550,12 @@ of the coupled row/col token ripple; the 2D mutual dependency has no small
 associative prefix operator, so that path is high-risk and was not pursued.
 The bank is the practical depth win.
 
-### Optional 4-schedule fairness top
-
-`rtl/fair_arbiter_sched4.v` (module `fair_arbiter_sched4`) keeps the same
-top-level interface and adds four time-multiplexed schedule permutations to
-one bank.  A registered source/destination-degree-uniformity detector holds
-the single wavefront+ schedule for K-regular traffic.  10x10 results:
-
-| Metric | dflt mapping | cmos mapping | SKY130HD |
-|--------|--------------|--------------|----------|
-| cells / levels | 15199 / 40 | **12129 / 28** | 9040 cells |
-| area / ABC delay | - | - | 53953 um2 / 4522 ps |
-| random Jain src / dst | - | 0.914-0.933 / 0.895-0.934 | - |
-| K-regular Jain | - | 1.000 | - |
-
-The `cmos` mapping uses `abc -g cmos` (AOI/OAI/MUX gates), a closer proxy for
-the real library; the original mapping excludes these cells and maps each
-wavefront AOI stage to two levels.  The default bank passes both metrics; the
-4-schedule top passes the cmos metric and is 40 under the pessimistic
-NAND/NOR-only proxy.  It is an optional fairness mode, not the default.
-
-Net: the default bank top is **12661 cells / 30 levels at 10x10** and
-**6386 / 26 at 8x8**; SKY130 is **7108c / 39794um2 / 3877ps** and
-**3424c / 20453um2 / 3634ps**.  The optional fair variant is 5119 / 74;
-the optional 4-schedule fairness top is 12129 / 28 cmos and 9040c /
-53953um2 / 4522ps.  The request-mask network is still built once in the
-wrapper (`eff_req`) and once in each core: sharing it was measured, but it
-raises the `eff_req` fanout and cost two levels at 8x8, so each side keeps its
-own local mask.
+Net: the default pure WFA bank is **9882 cells / 30 levels at 10x10** and
+**5095 / 23 at 8x8**; SKY130 is **4890c / 28674um2 / 3601ps** and
+**2584c / 15875um2 / 3217ps**.  The optional fair variant is 5119 / 74.
+The request-mask network is still built once in the wrapper (`eff_req`) and
+once in each core: sharing it was measured, but it raises the `eff_req`
+fanout and cost two levels at 8x8, so each side keeps its own local mask.
 
 Generic-gate mapping is sensitive to statement order and ABC heuristics: the
 same logic can move by +-1 level between builds, so treat single-level
@@ -586,25 +567,23 @@ The old rotating WFA (`rtl/reference/fair_arbiter_rot.v` + `rtl/wfa_core.v`)
 is kept for the NSCHED fairness comparison and for the pre-bank PPA history.
 Cell/depth numbers come from `bash synth/run_synth.sh`, which runs each shape
 in a fresh yosys process: repeating `design -reset` inside one process
-perturbs ABC's mapping and moves the reported depth by +-1 level.  A parallel
-single-source/single-destination RR override (a_ptr/g_ptr + one RR selector per
-source and per destination) gives strict fairness for the single-side cases;
-its area is included in the default table above.  The override is combinational
-and parallel to the bank, so it does not add to the matcher depth.
+perturbs ABC's mapping and moves the reported depth by +-1 level.  The
+default pure WFA has no single-source/single-destination RR override; its
+fairness is relative (bounded lag / no starvation), not strict per-port order.
 
-The default bank meets the <=35 target: **8x8 = 26, 10x10 = 30 generic
+The default bank meets the <=35 target: **8x8 = 23, 10x10 = 30 generic
 levels**.  In the same earlier bank experiment 9x11/11x9 measured 34/36
 generic levels (not part of the default max-10x10 regression; 11x9 is the
 no-AOI proxy and is expected to close with the AOI21 library).  In generic
 gates the wavefront cell is 2 levels (`G = R & N & W`, token update =
 AND + NAND); with the real AOI21 library it is 1 level per stage.  General
-mixed traffic is maximal but not maximum-cardinality; the exact mixed-traffic
-per-port RR order is relaxed.  Single-source and single-destination sequences
-are strict RR (24/24 default-bank and fair-variant tests).
+mixed traffic is maximal but not maximum-cardinality.  Fairness is relative:
+no starvation and a bounded service lag, not strict per-port RR order.  The
+optional fair variant keeps its strict-RR test (24/24).
 
-Historical comparison at 10x10: pure WFA 2,062 / 35, rotating NSCHED=1
+Historical comparison at 10x10: pure WFA core 2,062 / 35, rotating NSCHED=1
 5,366 / 35, rotating NSCHED=4 11,255 / 36, old iSLIP+fill 11,821 / 300,
-default bank 12,661 / 30.
+default pure WFA bank 9,882 / 30.
 
 ## SKY130HD cell-level synthesis (local validation)
 
@@ -616,14 +595,21 @@ default bank 12,661 / 30.
 cell-level delay with wireload = none.  This is a local estimate, not
 placed/routed STA; use OpenSTA/OpenROAD with the real library for signoff.
 
-Default `NSCHED=1`:
+Default pure WFA bank:
+
+| Shape | cells | AOI21 cells | area (um^2) | ABC delay (ps) |
+|-------|-------|-------------|-------------|----------------|
+| 8x8 | 2584 | 238 | 15875.23 | 3216.77 |
+| 10x10 | 4890 | 574 | 28673.75 | 3601.35 |
+
+Legacy rotating `NSCHED=1` (reference):
 
 | Shape | cells | AOI21 cells | area (um^2) | ABC delay (ps) |
 |-------|-------|-------------|-------------|----------------|
 | 8x8 | 2341 | 182 | 15149.53 | 4420.88 |
 | 10x10 | 4586 | 328 | 31237.46 | 5192.11 |
 
-Optional `NSCHED=4` (fairness-first):
+Legacy rotating `NSCHED=4` (reference, over 35 levels):
 
 | Shape | cells | AOI21 cells | area (um^2) | ABC delay (ps) |
 |-------|-------|-------------|-------------|----------------|
@@ -649,8 +635,7 @@ The AOI21 form is **~2.1% faster at the core** (+0.25% area).  That is much
 less than the ideal "20 -> 10 stage levels" arithmetic: ABC already
 reassociates the old AND/NAND form into AOI21 for many stages, so both
 mappings use AOI21 cells (113 vs 132).  For the full wrapper the critical
-path also includes the input/output rotations, the output override/pointer
-network, and (for NSCHED=4) the four parallel cores, not just a single
+path also includes the input/output rotations, the pointer encoder, and (for NSCHED=4) the four parallel cores, not just a single
 wavefront stage.  The
 explicit AOI21 form is still worth keeping as a guarantee for a mapper that
 does not reassociate the AND/NAND form, but do not expect it to single-

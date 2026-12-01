@@ -2,20 +2,17 @@
 
 [中文文档](README.zh-CN.md) · [WFA circuit diagrams](diagram/circuit/README.md) · [Old iSLIP scheme](diagram/fair_arbiter_scheme.svg)
 
-A parameterizable N-to-M fair arbiter: every cycle it produces an orthogonal
-(one-to-one) matching between N sources and M destinations, with rotating
-priority fairness, zero-latency (same-cycle) grant, and source/destination
-backpressure.  The default implementation is a **replicate/bank Wavefront
-Arbiter**: P fixed-delta WFA cores run in parallel, their diagonal rotations
-are compile-time wiring, and a registered one-hot bank select picks one core.
-It combines that with a parallel **single-source / single-destination RR
-override**:
-- general traffic -> bank WFA (maximal / no wasted scheduling, low depth);
-- exactly one active source -> a per-source `a_ptr` RR selector chooses the
-  next requested destination, so the source's destination sequence is strict RR;
-- exactly one active destination -> a per-destination `g_ptr` RR selector
-  chooses the next requested source, so the destination's source sequence is
-  strict RR.
+A parameterizable N-to-M wavefront arbiter: every cycle it produces an
+orthogonal (one-to-one) matching between N sources and M destinations, with
+zero-latency (same-cycle) grant and source/destination backpressure.  The
+default implementation is a **replicate/bank Wavefront Arbiter (WFA)**: P
+fixed-delta WFA cores run in parallel, their diagonal rotations are
+compile-time wiring, and a registered one-hot bank select picks one core.
+
+The WFA provides **relative fairness**: a continuously requested pair is
+served with a bounded lag (at most P granted cycles) and cannot starve.
+It does **not** provide strict per-port round-robin order in mixed traffic;
+there is no single-source / single-destination RR override in the default.
 
 **Hard guarantee:** the matching is *maximal* every cycle, for every N and M.
 A requested pair is never left unserved when both its source and its
@@ -29,8 +26,10 @@ cycles each; long randomized soak (3 configurations, max 10x10, x 1500 cycles
 with random backpressure, plus 10x10 x 20,000 cycles / 720,096 request
 instants) reports 0 non-maximal cycles and 0 invariant violations; the WFA
 algorithm-level script checks 94,475 cases (exhaustive for small shapes, every
-shape 2..16) with 0 failures; the strict single-source / single-destination
-fairness test passes 24/24; reset and X-state checks pass.
+shape 2..16) with 0 failures; WFA relative fairness is measured by
+`tb/tb_jain.sv` (random Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular
+1.000); reset and X-state checks pass.  The optional fair variant still has
+its strict-RR test (24/24).
 
 ## Detailed circuit-level diagrams (PNG)
 
@@ -48,15 +47,15 @@ rotating priority, the no-waste proof, and the depth/area metric.
 - [Fair variant: iSLIP first pass + WFA fill](diagram/circuit/wfa_07_fair_hybrid.png)
 
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
-The default RTL (`rtl/fair_arbiter.v`) is the **replicate/bank WFA** plus the
-single-side fairness override and wavefront+: P fixed-delta cores, no runtime
-barrel rotator, registered one-hot bank select.  10x10 maps to **12661 cells /
-30 generic Yosys levels** (8x8: 6386 / 26).  Generic Yosys has no AOI21 cell,
-so it maps the wavefront cell to two levels; with the real AOI21 library the
-wavefront is one level per stage.  The old rotating NSCHED=1 top was 5366 / 35;
-the iSLIP+fill version is 11821 / 300.  General traffic is maximal but not
-maximum-cardinality.  Single-source and single-destination sequences are strict
-RR (24/24 tests for the default bank).
+The default RTL (`rtl/fair_arbiter.v`) is the **pure replicate/bank WFA**:
+P fixed-delta cores, no runtime barrel rotator, registered one-hot bank
+select, wavefront+ delta skip.  10x10 maps to **9882 cells / 30 generic
+Yosys levels** (8x8: 5095 / 23).  Generic Yosys has no AOI21 cell, so it maps
+the wavefront cell to two levels; with the real AOI21 library the wavefront is
+one level per stage.  The old rotating NSCHED=1 top was 5366 / 35; the
+iSLIP+fill version is 11821 / 300.  General traffic is maximal but not
+maximum-cardinality.  Fairness is relative (bounded lag, no starvation), not
+strict per-port RR.
 
 The bank select uses a registered one-hot `delta_oh` that lags `delta` by one
 cycle; this keeps the wavefront+ next-state priority logic off the output path.
@@ -64,31 +63,19 @@ cycle; this keeps the wavefront+ next-state priority logic off the output path.
 rotating `NSCHED=1..4` implementation is kept in
 `rtl/reference/fair_arbiter_rot.v` for the multi-schedule fairness comparison.
 Random multi-source Jain of the default is 0.821-0.887 src / 0.805-0.871 dst;
-K-regular remains 1.000.  SKY130HD: 7108 cells / 39794 um^2 / 3877 ps at
-10x10 (8x8: 3424 / 20453 / 3634 ps).
+K-regular remains 1.000.  SKY130HD: 4890 cells / 28674 um^2 / 3601 ps at
+10x10 (8x8: 2584 / 15875 / 3217 ps).
 
-An optional **4-schedule fairness top** (`rtl/fair_arbiter_sched4.v`, module
-`fair_arbiter_sched4`) keeps the same interface and time-multiplexes four
-fixed schedule permutations on one bank.  A registered uniform-degree
-detector keeps the single wavefront+ schedule for K-regular traffic.  It
-gives random 10x10 Jain **0.914-0.933 src / 0.895-0.934 dst** and K-regular
-**1.000**, at **12129 cells / 28 levels with the AOI-capable cmos mapping**
-(15199 / 40 under the old NAND/NOR-only mapping) and SKY130HD **9040 cells /
-53953 um^2 / 4522 ps**.
-It is a fairness mode, not the depth-first default.  Full comparison:
-`docs/optimization.md`.
-
-## Fast vs fair variants
+## Default vs fair variants
 
 Both variants have the same required top-level interface; they differ only in
 internal scheduling.
 
-| Variant | RTL | Strict single-source / single-destination | Multi-source fairness | 10x10 PPA |
-|---------|-----|-------------------------------------------|-----------------------|-----------|
-| **fast (default, bank)** | `rtl/fair_arbiter.v` | **24/24** | bank WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **12661 cells / 30 generic; 7108 / 39794um2 / 3877ps SKY130** |
-| legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | **42/42 (historical)** | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
-| **fair** | `rtl/fair_arbiter_fair.v` | **24/24** | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
-| **fairness top (optional)** | `rtl/fair_arbiter_sched4.v` | **24/24** | 4 schedules + adaptive gate (Jain 0.914-0.933 src / 0.895-0.934 dst, K-reg 1.000) | 12129 / 28 cmos (15199 / 40 old map); SKY 9040 / 53953 / 4522 ps |
+| Variant | RTL | Per-port fairness | Multi-source fairness | 10x10 PPA |
+|---------|-----|-------------------|-----------------------|-----------|
+| **default (pure WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | bank WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **9882 cells / 30 generic; 4890 / 28674um2 / 3601ps SKY130** |
+| legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | relative | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
+| **fair (optional)** | `rtl/fair_arbiter_fair.v` | strict RR 24/24 | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
 | strict reference | `rtl/reference/fair_arbiter_islip.v` | strict all traffic | strict iSLIP+serial fill | 11821 / 300 |
 
 ### Multi-schedule fairness (legacy rotating reference)
@@ -101,7 +88,7 @@ rotates every P grants.  This flattens the long-run grant distribution:
 
 | Scheme | src Jain (10x10) | dst Jain (10x10) | 10x10 cells / levels |
 |--------|------------------|------------------|----------------------|
-| **bank default** | **0.821-0.887** | **0.805-0.871** | **12661 / 30** |
+| **pure WFA default** | **0.821-0.887** | **0.805-0.871** | **9882 / 30** |
 | legacy rotating NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | legacy rotating NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 generic |
 | fair variant | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -145,7 +132,6 @@ vvp sim/fairness_fair.vvp
 
 ```
 rtl/fair_arbiter.v      default bank top (exact required ports; N,M,PTR_RESET)
-rtl/fair_arbiter_sched4.v optional 4-schedule fairness top (same interface)
 rtl/wfa_core_fixed.v    constant-delta P-stage wavefront core (bank)
 rtl/wfa_core.v          rotating P-stage wavefront core (legacy reference)
 rtl/fair_arbiter_fair.v optional fair variant (iSLIP first pass + WFA fill)
@@ -159,13 +145,12 @@ tb/tb_fair_arbiter.sv   main self-checking regression (17 scenarios x 17 configs
 tb/tb_maximal.sv        maximality + orthogonality + output-consistency checker
 tb/tb_soak.sv           long randomized soak (thousands of cycles, backpressure)
 tb/tb_jain.sv           multi-source Jain index on the default bank RTL
-tb/tb_fairness.sv       strict fairness tests for the fast variant
+tb/tb_fairness.sv       legacy strict-RR test (requires override/fair variant)
 tb/tb_fairness_fair.sv  strict fairness tests for the fair variant
 tb/tb_perf.sv           throughput benchmark
 tb/tb_x_check.sv        reset / X-state checks
 scripts/verify_wfa.py     exhaustive WFA maximality / orthogonality check
 scripts/fairness_compare.py  multi-source Jain model: WFAx1/x2/x4, wavefront+
-scripts/fairness_explore.py  bank selection-policy / schedule fairness model
 scripts/queue_drain.py      shared-queue drain model (window sweep)
 scripts/verify_maximal.py  same check for the old iSLIP+fill reference
 sim/run_sim.sh          compile + run wrapper (optional)
@@ -210,25 +195,7 @@ vvp sim/soak.vvp
 vvp sim/soak10.vvp
 ```
 
-Strict fairness test (single source -> many destinations; many sources ->
-one destination; all/even/odd subsets; 4 shapes, max 10x10):
-
-```
-iverilog -g2012 -s tb_fairness_top -o sim/fairness.vvp     rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_fairness.sv
-vvp sim/fairness.vvp
-```
-
-Optional 4-schedule fairness top (compile the wrapper instead of the default
-top):
-
-```
-iverilog -g2012 -s tb_jain_top -o sim/jain4.vvp \
-    rtl/wfa_core_fixed.v rtl/fair_arbiter_sched4.v \
-    tb/fair_arbiter_sched4_wrap.v tb/tb_jain.sv
-vvp sim/jain4.vvp
-```
-
-Everything (main + maximality + soak + fairness + X + throughput + exhaustive check):
+Everything (main + fair variant + maximality + soak + X + throughput + exhaustive check):
 
 ```
 bash sim/run_all.sh
@@ -247,11 +214,7 @@ python scripts/verify_wfa.py
 bash synth/run_synth.sh         # fast: area/depth per shape
 bash synth/run_synth.sh fair    # optional fair variant
 bash synth/run_synth.sh sky130  # SKY130HD: cells, AOI21 count, ABC delay
-
-# optional 4-schedule fairness top, AOI-capable generic mapping
-FAIR_SCHED=4 MAP=cmos bash synth/run_synth.sh fast
-# optional 4-schedule fairness top, SKY130HD
-FAIR_SCHED=4 bash synth/run_synth.sh sky130
+MAP=cmos bash synth/run_synth.sh # AOI-capable generic mapping (abc -g cmos)
 ```
 
 ## Parameters

@@ -29,8 +29,8 @@ algorithm-level script checks 94,475 cases (exhaustive for small shapes, every
 shape 2..16) with 0 failures; WFA relative fairness is measured by
 `tb/tb_jain.sv` (random Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular
 1.000); reset and X-state checks pass; alternating single-source fairness
-(K=1..10 sources x 10 destinations, 1000 cycles per K) gives near-equal
-grants to every source-destination pair.  The optional fair variant still has its strict-RR
+(K=1..10 sources, all starting phases, x 10 destinations, 1000 cycles)
+gives near-equal grants to every source-destination pair.  The optional fair variant still has its strict-RR
 test (24/24).
 
 ## Detailed circuit-level diagrams (PNG)

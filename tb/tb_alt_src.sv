@@ -42,7 +42,7 @@ module tb_alt_src;
         .o_grant_dest_ptr(dp)
     );
 
-    task automatic run_k(input integer KK);
+    task automatic run_k(input integer KK, input integer PH);
         begin
             req = '0; sbp = '0; dbp = '0; rst_n = 0;
             for (i = 0; i < N; i = i + 1)
@@ -55,7 +55,7 @@ module tb_alt_src;
             for (c = 0; c < CYCLES; c = c + 1) begin
                 @(negedge clk);
                 req = '0;
-                active = c % KK;
+                active = (c + PH) % KK;
                 req[active*M +: M] = '1;
                 @(posedge clk);
                 #1;
@@ -73,8 +73,8 @@ module tb_alt_src;
                     if (cnt[i][j] > hi) hi = cnt[i][j];
                     total = total + cnt[i][j];
                 end
-                $display("K=%0d src%0d: min=%0d max=%0d total=%0d",
-                         KK, i, lo, hi, total);
+                $display("K=%0d phase=%0d src%0d: min=%0d max=%0d total=%0d",
+                         KK, PH, i, lo, hi, total);
                 if (lo < exp_lo || hi > exp_hi) errors = errors + 1;
                 if (total < (CYCLES/KK) - 1 || total > ((CYCLES/KK) + 1))
                     errors = errors + 1;
@@ -88,10 +88,11 @@ module tb_alt_src;
     initial begin
         errors = 0;
         for (K = 1; K <= 10; K = K + 1)
-            run_k(K);
+            for (integer ph = 0; ph < K; ph = ph + 1)
+                run_k(K, ph);
         if (errors != 0)
             $fatal(1, "ALT-SRC FAIRNESS FAILED: %0d errors", errors);
-        $display("=== alternating single-source fairness (K=1..10) PASS ===");
+        $display("=== alternating single-source fairness (K=1..10, all phases) PASS ===");
         $finish;
     end
 endmodule

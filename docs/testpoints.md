@@ -113,10 +113,25 @@ pure-WFA regression.  The default WFA's relative fairness is measured by
 
 | ID | Scenario | Checks |
 |----|----------|--------|
-| J1 | `tb/tb_alt_src.sv` K=1..10 sources alternate all destinations, 1000 cycles each | every source visits every destination with min/max difference <=1; total grants/source within 1 of 1000/K |
+| J1 | `tb/tb_alt_src.sv` K=1..10 sources alternate all destinations, all K starting phases, 1000 cycles each | every source visits every destination with min/max difference <=1; total grants/source within 1 of 1000/K; no zero destinations |
 
 This catches the phase-lock where `delta` +1 every cycle makes an alternating
-source see only one destination parity.  With `ROUND_FAIR=1` the test passes for all K=1..10 with near-equal counts.
+source see only one destination parity.  With `ROUND_FAIR=1` the test passes for
+all K=1..10 and all starting phases with near-equal counts.
+
+Why the earlier suites did not catch it:
+
+- `tb_maximal.sv` only checks maximality: if the active source gets one grant
+  every cycle, it passes even when some destinations are never selected.
+- `tb_jain.sv` uses random persistent patterns with all sources active; it does
+  not contain a deterministic alternating single-source phase.
+- `tb_soak.sv` randomizes traffic/backpressure; the adversarial parity pattern
+  never appears in a stable form.
+- The default strict-RR test was removed with the single-side override.
+
+`tb_alt_src.sv` is the directed regression that closes this gap; it would fail
+on the old every-cycle `delta+1` schedule for K=4/5/8/10 and on the H=2-only
+schedule for K=4/5/8/10.
 
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
@@ -193,7 +208,7 @@ strict ascending order, which is the documented WFA tradeoff.
 | cfg_8x8_noswap | PASS | 13522 |
 | **Total (17 configs)** | **ALL PASS** | **192857** |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
-| Alternating single-source fairness (10x10, K=1..10 x 1000 cycles) | **PASS** | near-equal per source-dest, 0 errors |
+| Alternating single-source fairness (10x10, K=1..10 x all phases x 1000 cycles) | **PASS** | near-equal per source-dest, 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |

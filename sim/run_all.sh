@@ -57,7 +57,7 @@ vvp sim/jain.vvp
 echo "=== 12/13 shared-queue drain model (window sweep) ==="
 python scripts/queue_drain.py
 
-echo "=== 13/13 alternating single-source fairness ==="
+echo "=== 13/13 alternating single-source fairness (K=1..10, all phases) ==="
 iverilog -g2012 -s tb_alt_src -o sim/alt_src.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alt_src.sv
 vvp sim/alt_src.vvp
 

@@ -248,10 +248,14 @@ wide gap (for example `{0,1,9}`, where destination 9 is the next requested
 diagonal for eight consecutive starts) gives destination 9 eight times the
 service of the others.
 
-To equalize such a mask, priority must be attached to the destination or to
-the request, not just to the diagonal start: a per-destination RR pointer, an
-age counter, or a deficit counter.  That is the same conclusion as the
-strong-fairness literature.
+To equalize such a mask, priority must be attached to the destination choice,
+not just to the diagonal start: a **per-source destination RR pointer**
+(`a_ptr[i]`, source-side storage but destination-selection function), an age
+counter, or a deficit counter.  A per-destination pointer (`g_ptr[j]`) is the
+other direction and is needed when multiple sources contend for the same
+destinations; it is not required merely to fix a single source's sparse mask.
+The optional fair variant has both `a_ptr` and `g_ptr` because it implements
+iSLIP.
 
 ## 4. What the current round-based design actually achieves
 
@@ -328,10 +332,14 @@ unchanged.  Multi-source cycles keep the legacy every-cycle `+1`, because
    one shared P-bit mask.
 2. **Sparse destination masks, coverage only**: exact hold gives every
    requested destination at least one grant.  Accept gap-proportional counts,
-   or add destination-side state if equal counts are required.
+   or add a per-source destination pointer (`a_ptr`) if equal counts are
+   required.
 3. **Equal counts for arbitrary masks**: do not try to tune `delta`; the gap
    vector is invariant under start-position rotation in a round-held WFA.
-   Use a per-destination RR / age / deficit mechanism, or change the allocator.
+   For a single active source, a per-source `a_ptr` selecting the next
+   requested destination is sufficient.  Add per-destination `g_ptr` / iSLIP
+   only when multiple sources contend and strict per-destination fairness is
+   required.
 4. **Strict fairness under arbitrary multi-source traffic**: use iSLIP or
    per-port pointers.  The fair variant is the reference; it is 74 levels.
 5. **Hard depth limit first**: the single WFA with round mask is 32 generic

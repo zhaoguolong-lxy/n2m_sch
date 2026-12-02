@@ -16,7 +16,12 @@ module wfa_core #(
     parameter integer WAVEFRONT_PLUS = 1,
     // 1 = write the free-token update in AOI21 form (maps to one AOI21
     // cell in a library that has it; generic synthesis still works)
-    parameter integer AOI_STYLE = 1
+    parameter integer AOI_STYLE = 1,
+    // 1 = hold delta every other granted cycle (+1, 0, +1, 0, ...).
+    // This breaks the phase lock between a 2-cycle alternating single-source
+    // pattern and an even P; default is 0 in the core so the legacy/reference
+    // tops keep their original schedule.  The default top enables it.
+    parameter integer DELTA_HOLD = 0
 ) (
     input  wire                      clk,
     input  wire                      rst_n,
@@ -106,6 +111,7 @@ module wfa_core #(
     // any_req -> delta path from the delta D input.
     //=========================================================================
     reg [CWP-1:0] delta;
+    reg step_tog;
     wire any_req;
     assign any_req = |req_pad;
 
@@ -183,8 +189,13 @@ module wfa_core #(
     wire [CWP-1:0] first_d;
     assign first_d = lowest_set(stage_present);
 
+    // DELTA_HOLD=1 advances delta on one grant and holds it on the next:
+    // +1, 0, +1, 0, ...  A source that is active every other cycle therefore
+    // sees delta = 0,1,2,... instead of only one parity.
+    wire delta_hold = (DELTA_HOLD != 0) && step_tog;
     wire [CWP:0] delta_sum;
-    assign delta_sum = {1'b0, delta} + {1'b0, first_d} + 1'b1;
+    assign delta_sum = {1'b0, delta} + {1'b0, first_d}
+                     + (delta_hold ? 1'b0 : 1'b1);
 
     wire [CWP-1:0] delta_wp;
     assign delta_wp = (delta_sum >= P) ? (delta_sum - P)
@@ -195,6 +206,13 @@ module wfa_core #(
 
     wire [CWP-1:0] delta_next;
     assign delta_next = WAVEFRONT_PLUS ? delta_wp : delta_plus1;
+
+    // One control flop; reset unconditionally so a no-reset delta still has
+    // a deterministic hold pattern after power-on/deposit.
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) step_tog <= 1'b0;
+        else if (any_req && (DELTA_HOLD != 0)) step_tog <= ~step_tog;
+    end
 
     generate
         if (PTR_RESET) begin : gen_d_rst

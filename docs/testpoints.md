@@ -109,6 +109,16 @@ a legacy test for the override/fair variants; it is not part of the default
 pure-WFA regression.  The default WFA's relative fairness is measured by
 `tb/tb_jain.sv`.
 
+### Dimension J: alternating single-source fairness
+
+| ID | Scenario | Checks |
+|----|----------|--------|
+| J1 | `tb/tb_alt_src.sv` 2 sources alternate all destinations, 1000 cycles | each source visits every destination 50 +-1 times; 500 grants/source; no other source grants |
+
+This catches the phase-lock where `delta` +1 every cycle makes an alternating
+source see only one destination parity.  With `DELTA_HOLD=1` (delta +1,0,+1,0)
+the test passes with 50 grants to each of the 10 destinations.
+
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
 
@@ -156,7 +166,7 @@ is an error.  `tb_maximal.sv` also checks orthogonality and that
 ## 2. Results
 
 Simulator: Icarus Verilog 14.0 (`iverilog -g2012`). All 17 configurations
-passed; total 192,854 checks, 0 errors.  The default pure WFA has relative
+passed; total 192,866 checks, 0 errors.  The default pure WFA has relative
 fairness (Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular 1.000); it does
 not claim strict per-port RR.  The optional fair variant passes **24/24**
 strict checks (4 shapes, max 10x10) and its main regression is **192,884
@@ -177,13 +187,14 @@ strict ascending order, which is the documented WFA tradeoff.
 | cfg_8x8_nrst | PASS | 13485 |
 | cfg_8x8_i1 | PASS | 13485 |
 | cfg_8x8_i3 | PASS | 13485 |
-| cfg_8x9 | PASS | 14898 |
-| cfg_9x9 | PASS | 15883 |
+| cfg_8x9 | PASS | 14904 |
+| cfg_9x9 | PASS | 15889 |
 | cfg_10x10 | PASS | 16853 |
 | cfg_10x10_noswap | PASS | 16901 |
 | cfg_8x8_noswap | PASS | 13522 |
-| **Total (17 configs)** | **ALL PASS** | **192854** |
+| **Total (17 configs)** | **ALL PASS** | **192866** |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
+| Alternating single-source fairness (10x10, 1000 cycles) | **PASS** | 50 per source-dest, 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |

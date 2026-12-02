@@ -204,8 +204,13 @@ Default single rotating WFA + wavefront+ + AOI21 form:
 
 | Config | cells | levels | SKY130HD cells / area / ABC delay |
 |--------|-------|--------|-----------------------------------|
-| 8x8 | 1331 | 24 | 1027 / 8370.53 um^2 / 3863.54 ps |
-| 10x10 | 2115 | 31 | 2095 / 18682.92 um^2 / 4630.15 ps |
+| 8x8 | 1336 | 24 | 977 / 8057.73 um^2 / 3983.54 ps |
+| 10x10 | 2122 | 31 | 2154 / 18649.14 um^2 / 4705.31 ps |
+
+`DELTA_HOLD=1` (default) makes delta advance **+1, 0, +1, 0, ...**.  A
+2-cycle alternating single-source pattern then sees delta 0,1,2,... instead of
+a single parity, so it covers all destinations.  `DELTA_HOLD=0` restores the
+every-cycle +1 schedule.
 
 These are generic Yosys levels; generic Yosys has no AOI21 cell, so the
 AOI21 form still maps to gates.  With the real AOI21 library the wavefront
@@ -225,7 +230,7 @@ Fairness model with wavefront+ (10x10, 3000-cycle persistent patterns):
 
 | Scheme | src Jain | dst Jain | 10x10 cells / levels |
 |--------|----------|----------|----------------------|
-| **Single WFA default** | **0.821-0.887** | **0.805-0.871** | **2115 / 31** |
+| **Single WFA default** | **0.821-0.887** | **0.805-0.871** | **2122 / 31** |
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | iSLIP first + fill (fair) | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -266,7 +271,7 @@ switching activity, and the 4:1 output mux (about one level at 10x10).
 
 The table below is the pre-bank rotating top, kept in
 `rtl/reference/fair_arbiter_rot.v` for the multi-schedule comparison.  The
-default single-WFA top is **2115 / 31** at 10x10 and ignores `NSCHED`.
+default single-WFA top is **2122 / 31** at 10x10 and ignores `NSCHED`.
 With wavefront+ + AOI21:
 
 | NSCHED | 10x10 generic cells/levels | SKY130HD cells / area / ABC delay | random src Jain | K=5 Jain |
@@ -368,7 +373,7 @@ default single WFA is 24/31.  With the real AOI21 library each wavefront stage i
 one level, so the core depth estimate is lower; the local SKY130HD ABC delay
 is the library-level validation.  This meets the <=35 closure target with
 margin.  Legacy rotating generic area/depth with the AOI form: 8x8 3286/29,
-10x10 5366/35; the default single WFA is 1331/24 and 2115/31.  The optional
+10x10 5366/35; the default single WFA is 1336/24 and 2122/31.  The optional
 four-schedule legacy mode is 8x8 7064/31, 10x10 11255/36; `AOI_STYLE=0` keeps
 the old AND/NAND form (four-schedule comparison: 8x8 6916/30, 10x10
 11072/36).  The AOI form is logically identical; maximality and the optional
@@ -550,9 +555,9 @@ of the coupled row/col token ripple; the 2D mutual dependency has no small
 associative prefix operator, so that path is high-risk and was not pursued.
 The bank is the practical depth win.
 
-Net: the default single rotating WFA is **2115 cells / 31 levels at 10x10**
-and **1331 / 24 at 8x8**; SKY130 is **2095c / 18683um2 / 4630ps** and
-**1027c / 8371um2 / 3864ps**.  The replicate/bank reference is **9882 / 30**
+Net: the default single rotating WFA is **2122 cells / 31 levels at 10x10**
+and **1336 / 24 at 8x8**; SKY130 is **2154c / 18649um2 / 4705ps** and
+**977c / 8058um2 / 3984ps**.  The replicate/bank reference is **9882 / 30**
 and **4890c / 28674um2 / 3601ps**.  The optional fair variant is 5119 / 74.
 The request-mask network is still built once in the wrapper (`eff_req`) and
 once in each core: sharing it was measured, but it raises the `eff_req`
@@ -600,8 +605,8 @@ Default single rotating WFA:
 
 | Shape | cells | AOI21 cells | area (um^2) | ABC delay (ps) |
 |-------|-------|-------------|-------------|----------------|
-| 8x8 | 1027 | 36 | 8370.53 | 3863.54 |
-| 10x10 | 2095 | 116 | 18682.92 | 4630.15 |
+| 8x8 | 977 | 35 | 8057.73 | 3983.54 |
+| 10x10 | 2154 | 118 | 18649.14 | 4705.31 |
 
 Replicate/bank reference:
 

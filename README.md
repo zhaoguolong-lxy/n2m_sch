@@ -19,7 +19,7 @@ A requested pair is never left unserved when both its source and its
 destination are idle (the exact "no wasted scheduling opportunity" criterion).
 This holds for 10x10, non-power-of-two sizes, N<M and N>M alike.
 
-**Verification summary:** 17 configurations / 192,854 checks pass; 11 N/M
+**Verification summary:** 17 configurations / 192,866 checks pass; 11 N/M
 configurations (2x2 ... 10x10, including three 10x10 variants) report 0
 non-maximal cycles, 0 wasted pairs and 0 orthogonality violations over 773
 cycles each; long randomized soak (3 configurations, max 10x10, x 1500 cycles
@@ -28,8 +28,10 @@ instants) reports 0 non-maximal cycles and 0 invariant violations; the WFA
 algorithm-level script checks 94,475 cases (exhaustive for small shapes, every
 shape 2..16) with 0 failures; WFA relative fairness is measured by
 `tb/tb_jain.sv` (random Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular
-1.000); reset and X-state checks pass.  The optional fair variant still has
-its strict-RR test (24/24).
+1.000); reset and X-state checks pass; alternating single-source fairness
+(2 sources x 10 destinations, 1000 cycles) gives 50 grants to every
+source-destination pair.  The optional fair variant still has its strict-RR
+test (24/24).
 
 ## Detailed circuit-level diagrams (PNG)
 
@@ -50,8 +52,8 @@ rotating priority, the no-waste proof, and the depth/area metric.
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
 The default RTL (`rtl/fair_arbiter.v`) is a **single rotating WFA core**:
 runtime delta / diagonal rotators, wavefront+ skip, no bank replication and
-no RR override.  10x10 maps to **2115 cells / 31 generic Yosys levels**
-(8x8: 1331 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
+no RR override.  10x10 maps to **2122 cells / 31 generic Yosys levels**
+(8x8: 1336 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
 cell to two levels; with the real AOI21 library the wavefront is one level
 per stage.  The replicate/bank reference is 9882 / 30; the iSLIP+fill version
 is 11821 / 300.  General traffic is maximal but not maximum-cardinality.
@@ -63,8 +65,14 @@ N>M transpose and the one-hot -> binary output pointers.  `NSCHED`/`ITER`/
 replicate/bank top is kept as `rtl/reference/fair_arbiter_bank.v`; the
 multi-schedule rotating reference is `rtl/reference/fair_arbiter_rot.v`.
 Random multi-source Jain of the default is 0.821-0.887 src / 0.805-0.871 dst;
-K-regular remains 1.000.  SKY130HD: 2095 cells / 18683 um^2 / 4630 ps at
-10x10 (8x8: 1027 / 8371 / 3864 ps).
+K-regular remains 1.000.  SKY130HD: 2154 cells / 18649 um^2 / 4705 ps at
+10x10 (8x8: 977 / 8058 / 3984 ps).
+
+`DELTA_HOLD=1` (default) advances delta as **+1, 0, +1, 0, ...**: one grant
+moves the diagonal, the next holds it.  A source that is active every other
+cycle then sees delta 0,1,2,... instead of only one parity, so alternating
+single-source bursts cover all destinations.  Set `DELTA_HOLD=0` for the
+original every-cycle +1 schedule.
 
 ## Default vs fair variants
 
@@ -73,7 +81,7 @@ internal scheduling.
 
 | Variant | RTL | Per-port fairness | Multi-source fairness | 10x10 PPA |
 |---------|-----|-------------------|-----------------------|-----------|
-| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2115 cells / 31 generic; 2095 / 18683um2 / 4630ps SKY130** |
+| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2122 cells / 31 generic; 2154 / 18649um2 / 4705ps SKY130** |
 | legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | relative | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
 | **fair (optional)** | `rtl/fair_arbiter_fair.v` | strict RR 24/24 | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
 | strict reference | `rtl/reference/fair_arbiter_islip.v` | strict all traffic | strict iSLIP+serial fill | 11821 / 300 |
@@ -88,7 +96,7 @@ rotates every P grants.  This flattens the long-run grant distribution:
 
 | Scheme | src Jain (10x10) | dst Jain (10x10) | 10x10 cells / levels |
 |--------|------------------|------------------|----------------------|
-| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2115 / 31** |
+| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2122 / 31** |
 | legacy rotating NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | legacy rotating NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 generic |
 | fair variant | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -150,6 +158,7 @@ tb/tb_fairness.sv       legacy strict-RR test (requires override/fair variant)
 tb/tb_fairness_fair.sv  strict fairness tests for the fair variant
 tb/tb_perf.sv           throughput benchmark
 tb/tb_x_check.sv        reset / X-state checks
+tb/tb_alt_src.sv        alternating single-source fairness test
 scripts/verify_wfa.py     exhaustive WFA maximality / orthogonality check
 scripts/fairness_compare.py  multi-source Jain model: WFAx1/x2/x4, wavefront+
 scripts/queue_drain.py      shared-queue drain model (window sweep)
@@ -196,7 +205,7 @@ vvp sim/soak.vvp
 vvp sim/soak10.vvp
 ```
 
-Everything (main + fair variant + maximality + soak + X + throughput + exhaustive check):
+Everything (main + fair variant + maximality + soak + X + throughput + exhaustive + alternating-source fairness):
 
 ```
 bash sim/run_all.sh
@@ -229,6 +238,7 @@ MAP=cmos bash synth/run_synth.sh # AOI-capable generic mapping (abc -g cmos)
 | WAVEFRONT_PLUS | 1 = registered presence skip; 0 = delta+1 | 1 |
 | AOI_STYLE | 1 = AOI21-form token update; 0 = AND/NAND | 1 |
 | SEL_OH | 1 = registered one-hot bank select; 0 = binary select | 1 |
+| DELTA_HOLD | 1 = delta +1,0,+1,0 (breaks 2-cycle single-source phase lock); 0 = +1 every cycle | 1 |
 | ITER | legacy, ignored by the bank/WFA | 4 |
 | AUGMENT | legacy, ignored by the bank/WFA | 1 |
 

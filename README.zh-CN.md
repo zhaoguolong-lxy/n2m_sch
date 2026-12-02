@@ -6,7 +6,7 @@ WFA 提供**相对公平**：持续请求的端口不会被饿死，服务间隔
 
 **硬保证：每拍都是极大匹配（maximal matching），对任意 N/M 都成立。** 只要某个请求 `(i,j)` 的源 i 和目的 j 都空闲却没有被调度，就是错误——本设计不允许这种情况。10x10、N<M、N>M、非 2 的幂全部覆盖；默认回归上限为 10x10。
 
-**验证汇总**：17 种配置 / 192,854 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过。可选 fair 变体仍保留严格公平测试 24/24。
+**验证汇总**：17 种配置 / 192,866 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过；交替单源公平测试（2 源 × 10 目的 × 1000 拍）每个源到每个目的 50 次。可选 fair 变体仍保留严格公平测试 24/24。
 
 [English](README.md) · [WFA 电路图](diagram/circuit/README.md) · [旧 iSLIP 方案图](diagram/fair_arbiter_scheme.svg)
 
@@ -43,7 +43,9 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 - [**单 WFA 详细电路（SVG）**](diagram/wfa_single/wfa_single_detail.svg) / [PNG](diagram/wfa_single/wfa_single_detail@2x.png)
 
 索引与算法对比见 [diagram/circuit/README.md](diagram/circuit/README.md)。默认 RTL
-（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2115 cells / 31 级**（8x8：1331 / 24）；SKY130HD 为 **2095 cells / 18683 um² / 4630 ps**（8x8：1027 / 8371 / 3864 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
+（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2122 cells / 31 级**（8x8：1336 / 24）；SKY130HD 为 **2154 cells / 18649 um² / 4705 ps**（8x8：977 / 8058 / 3984 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。
+
+`DELTA_HOLD=1`（默认）让 δ 按 **+1, 0, +1, 0, ...** 推进：一次授权走一步，下一次保持。这样每隔一拍活跃的源会看到 δ=0,1,2,...，而不是只看到同一奇偶性，单源交替流量就能覆盖所有目的。设为 `DELTA_HOLD=0` 则恢复每拍 +1。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
 
 ## 默认 / fair 两个版本
 
@@ -51,7 +53,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 版本 | RTL | 端口公平 | 多源公平 | 10x10 PPA |
 |------|-----|----------|----------|-----------|
-| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2115 cells / 31 级；SKY130 2095 / 18683um² / 4630ps** |
+| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2122 cells / 31 级；SKY130 2154 / 18649um² / 4705ps** |
 | 旧旋转 WFA，4 调度 | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | 相对公平 | 4 调度 WFA（Jain 0.914-0.933 src / 0.895-0.934 dst） | 11255 cells / 36 级 |
 | **fair（可选）** | `rtl/fair_arbiter_fair.v` | 严格 RR 24/24 | iSLIP 首轮 + WFA fill（Jain 0.87-0.90 src / 0.91-0.93 dst） | 5119 cells / 74 级 |
 | 严格参考 | `rtl/reference/fair_arbiter_islip.v` | 全流量严格 | iSLIP+串行 fill | 11821 / 300 |
@@ -64,7 +66,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 方案 | src Jain（10x10） | dst Jain（10x10） | 10x10 cells / 级数 |
 |------|-------------------|-------------------|--------------------|
-| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2115 / 31** |
+| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2122 / 31** |
 | 旧旋转 NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | 旧旋转 NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | fair 变体 | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -116,6 +118,7 @@ tb/tb_fairness.sv           旧严格 RR 测试（需覆盖/fair 变体）
 tb/tb_fairness_fair.sv      严格公平测试（fair 版）
 tb/tb_perf.sv               吞吐基准
 tb/tb_x_check.sv            复位 / X 态检查
+tb/tb_alt_src.sv            交替单源公平测试
 scripts/verify_wfa.py       WFA 算法级穷举极大性 / 正交性验证
 scripts/fairness_compare.py  多源 Jain 模型：WFAx1/x2/x4 vs fair
 scripts/queue_drain.py      共享队列排空模型（窗口扫描）
@@ -159,7 +162,7 @@ vvp sim/soak.vvp
 vvp sim/soak10.vvp
 ```
 
-全套验证（主回归 + fair 变体 + 极大性 + soak + X + 性能 + 穷举）：
+全套验证（主回归 + fair 变体 + 极大性 + soak + X + 性能 + 穷举 + 交替单源公平）：
 
 ```bash
 bash sim/run_all.sh
@@ -191,6 +194,7 @@ MAP=cmos bash synth/run_synth.sh # AOI 能力通用映射（abc -g cmos）
 | WAVEFRONT_PLUS | 1=寄存器 presence 跳空；0=δ+1 | 1 |
 | AOI_STYLE | 1=AOI21 形式 token 更新；0=AND/NAND | 1 |
 | SEL_OH | 1=寄存器 one-hot bank 选择；0=二进制选择 | 1 |
+| DELTA_HOLD | 1=δ 按 +1,0,+1,0 走（打散两拍单源锁相）；0=每拍 +1 | 1 |
 | ITER | 旧参数，bank/WFA 忽略 | 4 |
 | AUGMENT | 旧参数，bank/WFA 忽略 | 1 |
 

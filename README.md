@@ -1,6 +1,6 @@
 # Fair Arbiter (Wavefront crossbar scheduler)
 
-[中文文档](README.zh-CN.md) · [WFA circuit diagrams](diagram/circuit/README.md) · [Old iSLIP scheme](diagram/fair_arbiter_scheme.svg)
+[中文文档](README.zh-CN.md) · [WFA circuit diagrams](diagram/circuit/README.md) · [Delta fairness study](docs/delta_fairness_study.md) · [Old iSLIP scheme](diagram/fair_arbiter_scheme.svg)
 
 A parameterizable N-to-M wavefront arbiter: every cycle it produces an
 orthogonal (one-to-one) matching between N sources and M destinations, with
@@ -9,10 +9,12 @@ default implementation is a **single rotating Wavefront Arbiter (WFA)**: one
 `rtl/wfa_core.v` with a runtime delta register, a log-depth diagonal rotator
 and wavefront+ empty-diagonal skip.  There is no replicate/bank set of cores.
 
-The WFA provides **relative fairness**: a continuously requested pair is
-served with a bounded lag (at most P granted cycles) and cannot starve.
-It does **not** provide strict per-port round-robin order in mixed traffic;
-there is no single-source / single-destination RR override in the default.
+The WFA provides **relative fairness** for the covered single-source
+round-robin patterns; sparse masks are gap-weighted but every requested
+destination is covered.  In general mixed traffic it remains maximal and
+best-effort, and does **not** provide strict per-port round-robin order or a
+bounded-lag guarantee for every pair.  There is no single-source /
+single-destination RR override in the default.
 
 **Hard guarantee:** the matching is *maximal* every cycle, for every N and M.
 A requested pair is never left unserved when both its source and its
@@ -30,8 +32,11 @@ shape 2..16) with 0 failures; WFA relative fairness is measured by
 `tb/tb_jain.sv` (random Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular
 1.000); reset and X-state checks pass; alternating single-source fairness
 (K=1..10 sources, all starting phases, x 10 destinations, 1000 cycles)
-gives near-equal grants to every source-destination pair.  The optional fair variant still has its strict-RR
-test (24/24).
+gives near-equal grants to every source-destination pair; sparse-mask
+coverage (K=1..10, all phases, six masks, 200 cycles each) covers every
+requested pair, with counts gap-weighted by construction.  The optional fair
+variant still has its strict-RR test (24/24).  The algorithm study behind the
+round schedule and its limits is [docs/delta_fairness_study.md](docs/delta_fairness_study.md).
 
 ## Detailed circuit-level diagrams (PNG)
 
@@ -52,12 +57,14 @@ rotating priority, the no-waste proof, and the depth/area metric.
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
 The default RTL (`rtl/fair_arbiter.v`) is a **single rotating WFA core**:
 runtime delta / diagonal rotators, wavefront+ skip, no bank replication and
-no RR override.  10x10 maps to **2262 cells / 33 generic Yosys levels**
-(8x8: 1473 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
+no RR override.  10x10 maps to **2267 cells / 32 generic Yosys levels**
+(8x8: 1480 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
 cell to two levels; with the real AOI21 library the wavefront is one level
 per stage.  The replicate/bank reference is 9882 / 30; the iSLIP+fill version
 is 11821 / 300.  General traffic is maximal but not maximum-cardinality.
-Fairness is relative (bounded lag, no starvation), not strict per-port RR.
+Fairness is relative: the covered single-source round-robin patterns have a
+bounded round lag, while arbitrary mixed traffic is best-effort, not strict
+per-port RR.
 
 The single core owns the delta register; the top wrapper only handles the
 N>M transpose and the one-hot -> binary output pointers.  `NSCHED`/`ITER`/
@@ -65,15 +72,19 @@ N>M transpose and the one-hot -> binary output pointers.  `NSCHED`/`ITER`/
 replicate/bank top is kept as `rtl/reference/fair_arbiter_bank.v`; the
 multi-schedule rotating reference is `rtl/reference/fair_arbiter_rot.v`.
 Random multi-source Jain of the default is 0.821-0.887 src / 0.805-0.871 dst;
-K-regular remains 1.000.  SKY130HD: 2318 cells / 18856 um^2 / 4598 ps at
-10x10 (8x8: 1117 / 8189 / 3914 ps).
+K-regular remains 1.000.  SKY130HD: 2272 cells / 18829 um^2 / 4839 ps at
+10x10 (8x8: 1082 / 8608 / 3975 ps).
 
 `ROUND_FAIR=1` (default) advances delta once per **round of distinct active
 sources**: while only one source is active, it holds delta until a source
 repeats in the current round, then advances once.  For K sources taking turns,
 delta advances every K grants, so every source sees delta 0,1,2,... and covers
-all destinations.  Multi-source cycles keep the original every-cycle +1.
-Set `ROUND_FAIR=0` to disable.
+all destinations.  In round mode the held start is exact (`delta` or
+`delta+1`), not `delta+first_d+1`; this prevents sparse destination masks from
+slipping past diagonals.  Every requested destination is then covered, but
+counts are gap-weighted.  Multi-source cycles keep the original every-cycle
++1.  Set `ROUND_FAIR=0` to disable.  Details and impossibility results:
+[docs/delta_fairness_study.md](docs/delta_fairness_study.md).
 
 ## Default vs fair variants
 
@@ -82,7 +93,7 @@ internal scheduling.
 
 | Variant | RTL | Per-port fairness | Multi-source fairness | 10x10 PPA |
 |---------|-----|-------------------|-----------------------|-----------|
-| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2262 cells / 33 generic; 2318 / 18856um2 / 4598ps SKY130** |
+| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: covered single-source rounds; best-effort mixed | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2267 cells / 32 generic; 2272 / 18829um2 / 4839ps SKY130** |
 | legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | relative | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
 | **fair (optional)** | `rtl/fair_arbiter_fair.v` | strict RR 24/24 | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
 | strict reference | `rtl/reference/fair_arbiter_islip.v` | strict all traffic | strict iSLIP+serial fill | 11821 / 300 |
@@ -97,7 +108,7 @@ rotates every P grants.  This flattens the long-run grant distribution:
 
 | Scheme | src Jain (10x10) | dst Jain (10x10) | 10x10 cells / levels |
 |--------|------------------|------------------|----------------------|
-| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2262 / 33** |
+| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2267 / 32** |
 | legacy rotating NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | legacy rotating NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 generic |
 | fair variant | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -159,9 +170,11 @@ tb/tb_fairness.sv       legacy strict-RR test (requires override/fair variant)
 tb/tb_fairness_fair.sv  strict fairness tests for the fair variant
 tb/tb_perf.sv           throughput benchmark
 tb/tb_x_check.sv        reset / X-state checks
-tb/tb_alt_src.sv        alternating single-source fairness test
+tb/tb_alt_src.sv        alternating single-source fairness test (all destinations)
+tb/tb_alt_mask.sv       alternating single-source sparse-mask coverage test
 scripts/verify_wfa.py     exhaustive WFA maximality / orthogonality check
 scripts/fairness_compare.py  multi-source Jain model: WFAx1/x2/x4, wavefront+
+scripts/delta_fairness_model.py  delta fairness model / parity / gap study
 scripts/queue_drain.py      shared-queue drain model (window sweep)
 scripts/verify_maximal.py  same check for the old iSLIP+fill reference
 sim/run_sim.sh          compile + run wrapper (optional)

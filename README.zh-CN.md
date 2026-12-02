@@ -2,21 +2,21 @@
 
 参数化的 N 源 × M 目的波前仲裁器：每拍产生一个**正交（一对一）**匹配，**当拍出结果**（零延迟），支持源/目的反压。默认实现是 **单个旋转 WFA 核**：一个 `rtl/wfa_core.v`，内部有运行时 δ 寄存器、对数级输入/输出对角线旋转器和 wavefront+ 空对角线跳过；默认没有 bank 复制。
 
-WFA 提供**相对公平**：持续请求的端口不会被饿死，服务间隔有上限（最多 P 个授权周期）；但混合流量下不保证严格 per-port 轮询顺序。默认顶层**不包含**单源/单目的严格 RR 覆盖。
+WFA 对**已覆盖的单源轮询模式**提供相对公平：稀疏掩码按对角线间隔加权，但每个请求目的都会得到服务。一般混合流量下仍是极大匹配、尽力而为，不保证严格 per-port 轮询顺序，也不保证每个请求对都有有界延迟。默认顶层**不包含**单源/单目的严格 RR 覆盖。
 
 **硬保证：每拍都是极大匹配（maximal matching），对任意 N/M 都成立。** 只要某个请求 `(i,j)` 的源 i 和目的 j 都空闲却没有被调度，就是错误——本设计不允许这种情况。10x10、N<M、N>M、非 2 的幂全部覆盖；默认回归上限为 10x10。
 
-**验证汇总**：17 种配置 / 192,857 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过；交替单源公平测试（K=1..10 源、所有起始相位、× 10 目的 × 1000 拍）每个源到每个目的接近均匀。可选 fair 变体仍保留严格公平测试 24/24。
+**验证汇总**：17 种配置 / 192,857 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过；交替单源公平测试（K=1..10 源、所有起始相位、× 10 目的 × 1000 拍）每个源到每个目的接近均匀；稀疏目的掩码覆盖测试（K=1..10、所有相位、6 种掩码、每种 200 拍）保证每个请求对至少被选中一次，计数按对角线间隔加权。算法推导、不可行性证明和适用边界见 [docs/delta_fairness_study.md](docs/delta_fairness_study.md)。可选 fair 变体仍保留严格公平测试 24/24。
 
-[English](README.md) · [WFA 电路图](diagram/circuit/README.md) · [旧 iSLIP 方案图](diagram/fair_arbiter_scheme.svg)
+[English](README.md) · [WFA 电路图](diagram/circuit/README.md) · [δ 公平性研究](docs/delta_fairness_study.md) · [旧 iSLIP 方案图](diagram/fair_arbiter_scheme.svg)
 
 ## 特性
 
 - **每拍极大匹配（无浪费调度）**：P 条 torus 对角线按波前顺序访问所有 crosspoint；cell 只在 `R & N & W` 时 grant，行/列 token 随后消耗。证明见下节。
 - **正交匹配**：同一对角线内一行一个、一列一个；跨对角线由 free token 保证，任何源/目的至多一次。
 - **当拍出结果**：cell 是纯组合逻辑，P 级波前完成后直接输出；唯一时序元件是 δ 旋转寄存器。
-- **低逻辑级数**：10x10 为 33 级（≤35），8x8 为 24 级；旧旋转 WFA 为 35 级，旧 iSLIP+串行 fill 为 300 级。
-- **旋转公平**：δ 每个 grant 后 +1；P 个周期覆盖所有对角线，每个源/目的都轮获得最高优先级。相对公平、无饥饿；混合流量不保证严格 per-port RR 顺序。
+- **低逻辑级数**：10x10 为 32 级（≤35），8x8 为 24 级；旧旋转 WFA 为 35 级，旧 iSLIP+串行 fill 为 300 级。
+- **旋转公平**：δ 每个 grant 后 +1；`ROUND_FAIR=1` 时单源按轮推进，K=1..10 全目的覆盖。相对公平覆盖单源轮询；一般混合流量尽力而为，不保证严格 per-port RR 顺序。
 - **反压 / 复位**：`i_src_bp` / `i_dest_bp` 组合门控；`rst_n` 异步复位，只清状态寄存器；复位期间 req/bp 输入约定为 0；`PTR_RESET=0` 可省 δ 复位。
 - **参考实现**：`rtl/reference/fair_arbiter_islip.v` 保留严格双向 RR 的 iSLIP+fill 版本，用于对比。
 
@@ -43,9 +43,9 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 - [**单 WFA 详细电路（SVG）**](diagram/wfa_single/wfa_single_detail.svg) / [PNG](diagram/wfa_single/wfa_single_detail@2x.png)
 
 索引与算法对比见 [diagram/circuit/README.md](diagram/circuit/README.md)。默认 RTL
-（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2262 cells / 33 级**（8x8：1473 / 24）；SKY130HD 为 **2318 cells / 18856 um² / 4598 ps**（8x8：1117 / 8189 / 3914 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。
+（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2267 cells / 32 级**（8x8：1480 / 24）；SKY130HD 为 **2272 cells / 18829 um² / 4839 ps**（8x8：1082 / 8608 / 3975 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。
 
-`ROUND_FAIR=1`（默认）让 δ **按“一轮源”推进**：单源期间，等当前轮里出现重复源才走一步。K 个源轮流时，δ 每 K 个授权走一步，每个源都能看到 δ=0,1,2,...，从而覆盖所有目的；多源周期仍保持每拍 +1。设为 `ROUND_FAIR=0` 可关闭。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
+`ROUND_FAIR=1`（默认）让 δ **按“一轮源”推进**：单源期间，等当前轮里出现重复源才走一步。K 个源轮流时，δ 每 K 个授权走一步，每个源都能看到 δ=0,1,2,...，从而覆盖所有目的。round 模式下的保持是精确的（只走 `delta` 或 `delta+1`，不再叠加 `first_d`），因此稀疏目的掩码不会跳过对角线；代价是计数按目的间隔加权。多源周期仍保持每拍 +1。设为 `ROUND_FAIR=0` 可关闭。推导与边界见 [docs/delta_fairness_study.md](docs/delta_fairness_study.md)。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平，覆盖单源轮询模式，混合流量尽力而为，不是严格 per-port RR。
 
 ## 默认 / fair 两个版本
 
@@ -53,7 +53,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 版本 | RTL | 端口公平 | 多源公平 | 10x10 PPA |
 |------|-----|----------|----------|-----------|
-| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2262 cells / 33 级；SKY130 2318 / 18856um² / 4598ps** |
+| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：覆盖单源轮询；混合流量尽力而为 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2267 cells / 32 级；SKY130 2272 / 18829um² / 4839ps** |
 | 旧旋转 WFA，4 调度 | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | 相对公平 | 4 调度 WFA（Jain 0.914-0.933 src / 0.895-0.934 dst） | 11255 cells / 36 级 |
 | **fair（可选）** | `rtl/fair_arbiter_fair.v` | 严格 RR 24/24 | iSLIP 首轮 + WFA fill（Jain 0.87-0.90 src / 0.91-0.93 dst） | 5119 cells / 74 级 |
 | 严格参考 | `rtl/reference/fair_arbiter_islip.v` | 全流量严格 | iSLIP+串行 fill | 11821 / 300 |
@@ -66,7 +66,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 方案 | src Jain（10x10） | dst Jain（10x10） | 10x10 cells / 级数 |
 |------|-------------------|-------------------|--------------------|
-| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2262 / 33** |
+| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2267 / 32** |
 | 旧旋转 NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | 旧旋转 NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | fair 变体 | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -118,9 +118,11 @@ tb/tb_fairness.sv           旧严格 RR 测试（需覆盖/fair 变体）
 tb/tb_fairness_fair.sv      严格公平测试（fair 版）
 tb/tb_perf.sv               吞吐基准
 tb/tb_x_check.sv            复位 / X 态检查
-tb/tb_alt_src.sv            交替单源公平测试
+tb/tb_alt_src.sv            交替单源公平测试（全目的）
+tb/tb_alt_mask.sv           交替单源稀疏掩码覆盖测试
 scripts/verify_wfa.py       WFA 算法级穷举极大性 / 正交性验证
 scripts/fairness_compare.py  多源 Jain 模型：WFAx1/x2/x4 vs fair
+scripts/delta_fairness_model.py  δ 公平性模型 / 奇偶性 / 间隔分析
 scripts/queue_drain.py      共享队列排空模型（窗口扫描）
 scripts/verify_maximal.py   旧 iSLIP+fill 参考实现的同类验证
 diagram/circuit/            WFA 电路级 PNG 方案图（总 / 分）

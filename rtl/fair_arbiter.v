@@ -34,8 +34,8 @@ module fair_arbiter #(
     parameter integer N=8, M=8, PTR_RESET=1, ITER=4, AUGMENT=1,
     parameter integer NSCHED=1,
     parameter integer WAVEFRONT_PLUS=1, AOI_STYLE=1, SEL_OH=1,
-    // 1 = round-based delta for single-source traffic (default), 0 = +1
-    // every granted cycle.
+    // 1 = exact round-based delta for single-source traffic (default),
+    // 0 = +1 every granted cycle.
     parameter integer ROUND_FAIR=1
 ) (
     input wire clk, rst_n,

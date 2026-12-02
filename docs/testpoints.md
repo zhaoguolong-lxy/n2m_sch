@@ -96,8 +96,9 @@ The iSLIP reference model is still checked by `scripts/verify_maximal.py`
 ### Dimension I: port fairness
 
 The default pure WFA does **not** provide strict per-port RR order; its
-fairness is relative (bounded lag / no starvation).  The optional fair
-variant (`rtl/fair_arbiter_fair.v`) retains a strict-RR test.
+fairness is relative and scoped to the covered single-source patterns.
+Arbitrary mixed traffic is best-effort.  The optional fair variant
+(`rtl/fair_arbiter_fair.v`) retains a strict-RR test.
 
 | ID | Scenario | Checks |
 |----|----------|--------|
@@ -114,10 +115,20 @@ pure-WFA regression.  The default WFA's relative fairness is measured by
 | ID | Scenario | Checks |
 |----|----------|--------|
 | J1 | `tb/tb_alt_src.sv` K=1..10 sources alternate all destinations, all K starting phases, 1000 cycles each | every source visits every destination with min/max difference <=1; total grants/source within 1 of 1000/K; no zero destinations |
+| J2 | `tb/tb_alt_mask.sv` K=1..10 sources take turns, all K starting phases, 200 cycles each, six request masks (all/even/odd/first-five/{0,1,9}/{0,1,4,5,9}) | every requested source-destination pair gets >=1 grant; no unrequested grant; exactly one grant/cycle; source total within 1 of cycles/K |
 
-This catches the phase-lock where `delta` +1 every cycle makes an alternating
+J1 catches the phase-lock where `delta` +1 every cycle makes an alternating
 source see only one destination parity.  With `ROUND_FAIR=1` the test passes for
 all K=1..10 and all starting phases with near-equal counts.
+
+J2 catches the separate sparse-mask coverage bug: the first round-mode
+implementation also added `first_d` to the held `delta`, so a sparse request
+mask could slip past destinations.  Exact hold (delta or delta+1) makes every
+requested destination appear.  J2 deliberately checks coverage, not equal
+counts: a WFA always serves the first requested diagonal after `delta`, so a
+mask with unequal cyclic gaps is gap-weighted even when all destinations are
+covered.  The full argument and gap table are in
+`docs/delta_fairness_study.md`.
 
 Why the earlier suites did not catch it:
 
@@ -128,10 +139,13 @@ Why the earlier suites did not catch it:
 - `tb_soak.sv` randomizes traffic/backpressure; the adversarial parity pattern
   never appears in a stable form.
 - The default strict-RR test was removed with the single-side override.
+- `tb_alt_src.sv` originally used only the all-destination mask; the gap
+  effect and the `first_d` phase slip only appear with sparse masks.
 
-`tb_alt_src.sv` is the directed regression that closes this gap; it would fail
+`tb_alt_src.sv` is the directed regression for the parity lock; it would fail
 on the old every-cycle `delta+1` schedule for K=4/5/8/10 and on the H=2-only
-schedule for K=4/5/8/10.
+schedule for K=4/5/8/10.  `tb_alt_mask.sv` is the directed regression for
+sparse-mask coverage.
 
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
@@ -142,7 +156,7 @@ persistent patterns, three seeds):
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 |
 
-The pure WFA default meets the 35-level limit (33 generic levels).  The legacy
+The pure WFA default meets the 35-level limit (32 generic levels).  The legacy
 4-schedule option beats the iSLIP-first fair variant (0.866-0.895 /
 0.912-0.934) on average, but costs 36 levels instead of 74, about 2x the cell
 area and 4x matcher switching.
@@ -163,8 +177,8 @@ destination for 6 of 10 phases); the multi-schedule lifts it at the same
 depth, and per-port iSLIP is the strongest but costs 74 levels.
 
 The default RTL is pure WFA (no single-source / single-destination RR
-override).  All traffic uses the WFA path; fairness is relative (bounded lag /
-no starvation), not strict per-port order.
+override).  All traffic uses the WFA path; fairness is relative and scoped to
+the covered single-source patterns, not strict per-port order.
 
 The maximality criterion is exactly: `req[i][j] && !src_vld[i] && !dest_vld[j]`
 is an error.  `tb_maximal.sv` also checks orthogonality and that
@@ -209,6 +223,7 @@ strict ascending order, which is the documented WFA tradeoff.
 | **Total (17 configs)** | **ALL PASS** | **192857** |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
 | Alternating single-source fairness (10x10, K=1..10 x all phases x 1000 cycles) | **PASS** | near-equal per source-dest, 0 errors |
+| Alternating single-source sparse masks (10x10, K=1..10 x all phases x 6 masks x 200 cycles) | **PASS** | every requested pair covered, 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |
@@ -239,7 +254,7 @@ where sizing bugs hide.
 | 10x10 soak (H2) | 10x10 ITER=4 AUGMENT=1 | 20000 | 0 non-max, 0 wasted, 0 orth/cons/impl/bp |
 
 The 20,000-cycle 10x10 soak covers 720,096 effective request instants and
-144,395 grants with 10% random source + destination backpressure re-drawn every
+144,398 grants with 10% random source + destination backpressure re-drawn every
 cycle.  Grant rates under the 3-shape soak (which includes backpressure, so
 below the no-backpressure benchmark): 8x8 70.5%, 9x9 72.0%, 10x10 A0 73.2% of
 min(N,M).

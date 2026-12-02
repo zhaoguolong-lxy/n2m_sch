@@ -29,13 +29,13 @@ The regression scope is max 10x10.
 
 Fair variant (`rtl/fair_arbiter_fair.v`, iSLIP first + WFA fill): 10x10
 first=10, full=100%, Bernoulli ~9.0/10 (90%); depth 74.  The default single WFA is
-8.92/10 (89%) at depth 31; the legacy rotating 4-schedule option is 8.87/10
+8.92/10 (89%) at depth 32; the legacy rotating 4-schedule option is 8.87/10
 at depth 36 (within run-to-run noise).
 
 The WFA is maximal, not maximum-cardinality: random square traffic is 86-89%
 versus 97-98% for the old iSLIP+augment.  In exchange the 10x10 depth drops from
-300 to 31 gate levels and the cell count is 2,100 for the default single
-rotating WFA (8x8: 1,338 / 24).  The replicate/bank reference is 9,882 / 30;
+300 to 32 gate levels and the cell count is 2,267 for the default single
+rotating WFA (8x8: 1,480 / 24).  The replicate/bank reference is 9,882 / 30;
 it removes the runtime rotator and is faster, but uses 4.7x the generic
 cells.  There is no single-side RR override in the default.
 
@@ -153,7 +153,7 @@ backpressure re-drawn every cycle and six rotating traffic modes:
 | 10x10 soak | 20000 | 10x10 | 0 | 0 / 0 / 0 / 0 |
 
 The 20,000-cycle 10x10 run alone covers 720,096 effective request instants and
-144,395 grants, with maximality checked on the effective (post-backpressure)
+144,398 grants, with maximality checked on the effective (post-backpressure)
 request matrix every cycle.  All runs PASS.
 
 Algorithm-level verification (`scripts/verify_maximal.py`):
@@ -187,9 +187,9 @@ keeps strict iSLIP fairness and is still maximal thanks to the fill.
 2. **WFA trades matching size for depth**: random square traffic is 81% (4x4),
    86% (8x8), 89% (10x10), and 96-100% for N!=M.  The old iSLIP+augment
    reference reaches 97-98% at 8x8/10x10, but costs 300 levels at 10x10 versus
-   31 for the default single WFA.
+   32 for the default single WFA.
 
-3. **Depth/area (10x10)**: 2262 cells / 33 levels for the default single
+3. **Depth/area (10x10)**: 2267 cells / 32 levels for the default single
    WFA; the replicate/bank reference is 9882 / 30; legacy rotating NSCHED=1
    is 5366 / 35; NSCHED=4 is 11255 / 36; bare WFA core is 2062/35, versus
    11821 cells / 300 levels / 80 flops for iSLIP+fill.  The single core uses
@@ -197,11 +197,11 @@ keeps strict iSLIP fairness and is still maximal thanks to the fill.
    override in the default.
 
 4. **Fairness is relative, not strict-order**: δ rotates every diagonal, so
-   every source/destination gets priority in turn; every continuously
-   requested pair is served with bounded lag and starvation does not occur.
-   Long-run counts are approximately balanced, but strict 0,1,2,... per-port
-   order is not preserved.
-   This is the documented tradeoff for the depth reduction.
+   every source/destination gets priority in turn.  The covered single-source
+   round-robin patterns have a bounded round lag; arbitrary mixed traffic is
+   best-effort, and strict 0,1,2,... per-port order is not preserved.  Long-run
+   counts are approximately balanced on symmetric traffic.  This is the
+   documented tradeoff for the depth reduction.
 
 5. **All tested shapes are within the 35-level target**: the default bank maps
    to 8x8 = 26 and 10x10 = 30 generic levels.  The legacy rotating WFA was

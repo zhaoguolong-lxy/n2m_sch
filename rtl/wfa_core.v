@@ -17,10 +17,10 @@ module wfa_core #(
     // 1 = write the free-token update in AOI21 form (maps to one AOI21
     // cell in a library that has it; generic synthesis still works)
     parameter integer AOI_STYLE = 1,
-    // 1 = round-based delta advance for single-source traffic: advance once
-    // per round of distinct active sources.  Default is 0 in the core so the
-    // legacy/reference tops keep their original schedule; the default top
-    // enables it.
+    // 1 = round-based delta advance for single-source traffic: hold delta
+    // exactly until a source repeats in the current round, then advance once.
+    // Default is 0 in the core so the legacy/reference tops keep their
+    // original schedule; the default top enables it.
     parameter integer ROUND_FAIR = 0
 ) (
     input  wire                      clk,
@@ -205,10 +205,19 @@ module wfa_core #(
     // source repeats within the current round; on the repeat, advance once.
     // For K sources taking turns, delta advances every K grants, so each
     // source sees delta +1 per active turn and covers all destinations.
+    // In round mode the next start is delta or delta+1 only; first_d is not
+    // added, otherwise a sparse mask can slip phase and skip destinations.
     wire round_seen = (ROUND_FAIR != 0) && single_row && seen_src[active_row];
-    wire delta_step = ((ROUND_FAIR != 0) && single_row && !round_seen) ? 1'b0 : 1'b1;
+    wire round_mode = (ROUND_FAIR != 0) && single_row;
+    wire delta_step = (round_mode && !round_seen) ? 1'b0 : 1'b1;
+    // In round mode hold/advance the start position exactly; do not also jump
+    // over empty diagonals.  first_d is still used by the WFA scan, but the
+    // next round must start at delta or delta+1 so every delta value is
+    // visited even when a source requests only a sparse destination subset.
+    wire [CWP:0] delta_base = round_mode ? {1'b0, delta}
+                                         : ({1'b0, delta} + {1'b0, first_d});
     wire [CWP:0] delta_sum;
-    assign delta_sum = {1'b0, delta} + {1'b0, first_d} + delta_step;
+    assign delta_sum = delta_base + delta_step;
 
     wire [CWP-1:0] delta_wp;
     assign delta_wp = (delta_sum >= P) ? (delta_sum - P)

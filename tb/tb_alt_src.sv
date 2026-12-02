@@ -1,13 +1,13 @@
 //=============================================================================
-// tb_alt_src.sv - targeted fairness test for alternating single-source bursts.
+// tb_alt_src.sv - targeted fairness test for K-source round-robin bursts.
 //
-// Pattern (1000 granted cycles):
-//   even cycle: source 1 requests ALL destinations
-//   odd  cycle: source 2 requests ALL destinations
+// For K = 1..10:
+//   cycle c: source (c mod K) requests ALL destinations
+//   1000 granted cycles
 //
-// Expected with DELTA_HOLD=1: each source visits every destination about
-// 50 times (500 grants / 10 destinations).  This catches the old parity lock
-// where both sources only visited odd destinations.
+// Expected with ROUND_FAIR=1: every source reaches every destination with
+// nearly equal count (difference <= 1).  This catches the old parity lock
+// where K=2/4/... sources only visited one destination parity.
 //=============================================================================
 `timescale 1ns/1ps
 module tb_alt_src;
@@ -15,7 +15,6 @@ module tb_alt_src;
     localparam integer M = 10;
     localparam integer NM = N*M;
     localparam integer CYCLES = 1000;
-    localparam integer EXP = (CYCLES/2)/M;  // 50
 
     logic clk = 0;
     logic rst_n = 0;
@@ -30,7 +29,8 @@ module tb_alt_src;
 
     integer cnt [0:N-1][0:M-1];
     integer errors;
-    integer c, i, j;
+    integer K, c, i, j, active;
+    integer lo, hi, total, exp_lo, exp_hi;
 
     always #5 clk = ~clk;
 
@@ -42,43 +42,56 @@ module tb_alt_src;
         .o_grant_dest_ptr(dp)
     );
 
-    initial begin
-        for (i = 0; i < N; i = i + 1)
-            for (j = 0; j < M; j = j + 1)
-                cnt[i][j] = 0;
-        req = '0; sbp = '0; dbp = '0;
-
-        repeat (2) @(posedge clk);
-        rst_n = 1;
-        @(posedge clk);
-
-        for (c = 0; c < CYCLES; c = c + 1) begin
-            @(negedge clk);
-            req = '0;
-            if ((c % 2) == 0) req[1*M +: M] = '1;  // source 1
-            else              req[2*M +: M] = '1;  // source 2
-            @(posedge clk);
-            #1;
+    task automatic run_k(input integer KK);
+        begin
+            req = '0; sbp = '0; dbp = '0; rst_n = 0;
             for (i = 0; i < N; i = i + 1)
                 for (j = 0; j < M; j = j + 1)
-                    if (g[i*M+j]) cnt[i][j] = cnt[i][j] + 1;
-        end
+                    cnt[i][j] = 0;
+            repeat (2) @(posedge clk);
+            rst_n = 1;
+            @(posedge clk);
 
-        errors = 0;
-        for (j = 0; j < M; j = j + 1) begin
-            $display("src1 -> dst%0d : %0d", j, cnt[1][j]);
-            $display("src2 -> dst%0d : %0d", j, cnt[2][j]);
-            if (cnt[1][j] < EXP-1 || cnt[1][j] > EXP+1) errors = errors + 1;
-            if (cnt[2][j] < EXP-1 || cnt[2][j] > EXP+1) errors = errors + 1;
-        end
-        for (i = 0; i < N; i = i + 1)
-            if (i != 1 && i != 2)
+            for (c = 0; c < CYCLES; c = c + 1) begin
+                @(negedge clk);
+                req = '0;
+                active = c % KK;
+                req[active*M +: M] = '1;
+                @(posedge clk);
+                #1;
+                for (i = 0; i < N; i = i + 1)
+                    for (j = 0; j < M; j = j + 1)
+                        if (g[i*M+j]) cnt[i][j] = cnt[i][j] + 1;
+            end
+
+            exp_lo = (CYCLES/KK) / M;
+            exp_hi = ((CYCLES/KK) + M - 1) / M;
+            for (i = 0; i < KK; i = i + 1) begin
+                lo = 100000; hi = -1; total = 0;
+                for (j = 0; j < M; j = j + 1) begin
+                    if (cnt[i][j] < lo) lo = cnt[i][j];
+                    if (cnt[i][j] > hi) hi = cnt[i][j];
+                    total = total + cnt[i][j];
+                end
+                $display("K=%0d src%0d: min=%0d max=%0d total=%0d",
+                         KK, i, lo, hi, total);
+                if (lo < exp_lo || hi > exp_hi) errors = errors + 1;
+                if (total < (CYCLES/KK) - 1 || total > ((CYCLES/KK) + 1))
+                    errors = errors + 1;
+            end
+            for (i = KK; i < N; i = i + 1)
                 for (j = 0; j < M; j = j + 1)
                     if (cnt[i][j] != 0) errors = errors + 1;
+        end
+    endtask
 
+    initial begin
+        errors = 0;
+        for (K = 1; K <= 10; K = K + 1)
+            run_k(K);
         if (errors != 0)
-            $fatal(1, "ALT-SRC FAIRNESS FAILED: %0d distribution errors", errors);
-        $display("=== alternating single-source fairness PASS ===");
+            $fatal(1, "ALT-SRC FAIRNESS FAILED: %0d errors", errors);
+        $display("=== alternating single-source fairness (K=1..10) PASS ===");
         $finish;
     end
 endmodule

@@ -34,9 +34,9 @@ module fair_arbiter #(
     parameter integer N=8, M=8, PTR_RESET=1, ITER=4, AUGMENT=1,
     parameter integer NSCHED=1,
     parameter integer WAVEFRONT_PLUS=1, AOI_STYLE=1, SEL_OH=1,
-    // 1 = delta +1,0,+1,0 (default; breaks the 2-cycle single-source phase
-    // lock), 0 = every-cycle +1.
-    parameter integer DELTA_HOLD=1
+    // 1 = round-based delta for single-source traffic (default), 0 = +1
+    // every granted cycle.
+    parameter integer ROUND_FAIR=1
 ) (
     input wire clk, rst_n,
     input wire [N-1:0][M-1:0] i_src_dest_req,
@@ -58,7 +58,7 @@ module fair_arbiter #(
 
     wfa_core #(.N(NC),.M(MC),.PTR_RESET(PTR_RESET),
                .WAVEFRONT_PLUS(WAVEFRONT_PLUS),.AOI_STYLE(AOI_STYLE),
-               .DELTA_HOLD(DELTA_HOLD)) u_core (
+               .ROUND_FAIR(ROUND_FAIR)) u_core (
         .clk(clk), .rst_n(rst_n), .i_req_flat(core_req_s),
         .i_src_bp(core_src_bp_s), .i_dest_bp(core_dest_bp_s),
         .o_grant_flat(core_grant_s), .o_src_vld(core_src_vld_s),

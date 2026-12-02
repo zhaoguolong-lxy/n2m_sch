@@ -17,11 +17,11 @@ module wfa_core #(
     // 1 = write the free-token update in AOI21 form (maps to one AOI21
     // cell in a library that has it; generic synthesis still works)
     parameter integer AOI_STYLE = 1,
-    // 1 = hold delta every other granted cycle (+1, 0, +1, 0, ...).
-    // This breaks the phase lock between a 2-cycle alternating single-source
-    // pattern and an even P; default is 0 in the core so the legacy/reference
-    // tops keep their original schedule.  The default top enables it.
-    parameter integer DELTA_HOLD = 0
+    // 1 = round-based delta advance for single-source traffic: advance once
+    // per round of distinct active sources.  Default is 0 in the core so the
+    // legacy/reference tops keep their original schedule; the default top
+    // enables it.
+    parameter integer ROUND_FAIR = 0
 ) (
     input  wire                      clk,
     input  wire                      rst_n,
@@ -111,9 +111,21 @@ module wfa_core #(
     // any_req -> delta path from the delta D input.
     //=========================================================================
     reg [CWP-1:0] delta;
-    reg step_tog;
+    reg [P-1:0] seen_src;
     wire any_req;
     assign any_req = |req_pad;
+
+    // Single-active-row detector for round-based delta advance.
+    wire [P-1:0] row_any;
+    generate
+        for (i=0;i<P;i=i+1) begin : g_row_any
+            assign row_any[i] = |req_pad[i*P +: P];
+        end
+    endgenerate
+    wire single_row;
+    assign single_row = (|row_any) && ((row_any & (row_any - 1'b1)) == 0);
+    wire [CWP-1:0] active_row;
+    assign active_row = lowest_set(row_any);
 
     //=========================================================================
     // Request rotation: logical column j reads physical column (j+delta)%P.
@@ -189,13 +201,14 @@ module wfa_core #(
     wire [CWP-1:0] first_d;
     assign first_d = lowest_set(stage_present);
 
-    // DELTA_HOLD=1 advances delta on one grant and holds it on the next:
-    // +1, 0, +1, 0, ...  A source that is active every other cycle therefore
-    // sees delta = 0,1,2,... instead of only one parity.
-    wire delta_hold = (DELTA_HOLD != 0) && step_tog;
+    // Round-based delta: if exactly one row is active, hold delta until a
+    // source repeats within the current round; on the repeat, advance once.
+    // For K sources taking turns, delta advances every K grants, so each
+    // source sees delta +1 per active turn and covers all destinations.
+    wire round_seen = (ROUND_FAIR != 0) && single_row && seen_src[active_row];
+    wire delta_step = ((ROUND_FAIR != 0) && single_row && !round_seen) ? 1'b0 : 1'b1;
     wire [CWP:0] delta_sum;
-    assign delta_sum = {1'b0, delta} + {1'b0, first_d}
-                     + (delta_hold ? 1'b0 : 1'b1);
+    assign delta_sum = {1'b0, delta} + {1'b0, first_d} + delta_step;
 
     wire [CWP-1:0] delta_wp;
     assign delta_wp = (delta_sum >= P) ? (delta_sum - P)
@@ -207,11 +220,19 @@ module wfa_core #(
     wire [CWP-1:0] delta_next;
     assign delta_next = WAVEFRONT_PLUS ? delta_wp : delta_plus1;
 
-    // One control flop; reset unconditionally so a no-reset delta still has
-    // a deterministic hold pattern after power-on/deposit.
+    // Seen-source mask; reset unconditionally so a no-reset delta still has
+    // a deterministic round pattern after power-on/deposit.
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) step_tog <= 1'b0;
-        else if (any_req && (DELTA_HOLD != 0)) step_tog <= ~step_tog;
+        if (!rst_n) seen_src <= {P{1'b0}};
+        else if (any_req) begin
+            if ((ROUND_FAIR == 0) || !single_row) begin
+                seen_src <= {P{1'b0}};
+            end else if (round_seen) begin
+                seen_src <= ({{(P-1){1'b0}}, 1'b1} << active_row);
+            end else begin
+                seen_src <= seen_src | ({{(P-1){1'b0}}, 1'b1} << active_row);
+            end
+        end
     end
 
     generate

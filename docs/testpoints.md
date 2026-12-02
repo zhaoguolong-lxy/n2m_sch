@@ -113,11 +113,10 @@ pure-WFA regression.  The default WFA's relative fairness is measured by
 
 | ID | Scenario | Checks |
 |----|----------|--------|
-| J1 | `tb/tb_alt_src.sv` 2 sources alternate all destinations, 1000 cycles | each source visits every destination 50 +-1 times; 500 grants/source; no other source grants |
+| J1 | `tb/tb_alt_src.sv` K=1..10 sources alternate all destinations, 1000 cycles each | every source visits every destination with min/max difference <=1; total grants/source within 1 of 1000/K |
 
 This catches the phase-lock where `delta` +1 every cycle makes an alternating
-source see only one destination parity.  With `DELTA_HOLD=1` (delta +1,0,+1,0)
-the test passes with 50 grants to each of the 10 destinations.
+source see only one destination parity.  With `ROUND_FAIR=1` the test passes for all K=1..10 with near-equal counts.
 
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
@@ -128,7 +127,7 @@ persistent patterns, three seeds):
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 |
 
-The pure WFA default meets the 35-level limit (31 generic levels).  The legacy
+The pure WFA default meets the 35-level limit (33 generic levels).  The legacy
 4-schedule option beats the iSLIP-first fair variant (0.866-0.895 /
 0.912-0.934) on average, but costs 36 levels instead of 74, about 2x the cell
 area and 4x matcher switching.
@@ -166,7 +165,7 @@ is an error.  `tb_maximal.sv` also checks orthogonality and that
 ## 2. Results
 
 Simulator: Icarus Verilog 14.0 (`iverilog -g2012`). All 17 configurations
-passed; total 192,866 checks, 0 errors.  The default pure WFA has relative
+passed; total 192,857 checks, 0 errors.  The default pure WFA has relative
 fairness (Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular 1.000); it does
 not claim strict per-port RR.  The optional fair variant passes **24/24**
 strict checks (4 shapes, max 10x10) and its main regression is **192,884
@@ -177,7 +176,7 @@ strict ascending order, which is the documented WFA tradeoff.
 |--------|--------|--------|
 | cfg_2x2 | PASS | 3381 |
 | cfg_5x3 | PASS | 6499 |
-| cfg_3x5 | PASS | 6640 |
+| cfg_3x5 | PASS | 6643 |
 | cfg_6x4 | PASS | 8003 |
 | cfg_4x6 | PASS | 8003 |
 | cfg_8x4 | PASS | 9107 |
@@ -187,14 +186,14 @@ strict ascending order, which is the documented WFA tradeoff.
 | cfg_8x8_nrst | PASS | 13485 |
 | cfg_8x8_i1 | PASS | 13485 |
 | cfg_8x8_i3 | PASS | 13485 |
-| cfg_8x9 | PASS | 14904 |
-| cfg_9x9 | PASS | 15889 |
+| cfg_8x9 | PASS | 14898 |
+| cfg_9x9 | PASS | 15883 |
 | cfg_10x10 | PASS | 16853 |
 | cfg_10x10_noswap | PASS | 16901 |
 | cfg_8x8_noswap | PASS | 13522 |
-| **Total (17 configs)** | **ALL PASS** | **192866** |
+| **Total (17 configs)** | **ALL PASS** | **192857** |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
-| Alternating single-source fairness (10x10, 1000 cycles) | **PASS** | 50 per source-dest, 0 errors |
+| Alternating single-source fairness (10x10, K=1..10 x 1000 cycles) | **PASS** | near-equal per source-dest, 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |

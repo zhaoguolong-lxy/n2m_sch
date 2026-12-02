@@ -1,12 +1,12 @@
 # 公平仲裁器（波前 / WFA 交叉开关调度器）
 
-参数化的 N 源 × M 目的波前仲裁器：每拍产生一个**正交（一对一）**匹配，**当拍出结果**（零延迟），支持源/目的反压。默认实现是 **replicate/bank 波前（P 个固定 δ 的 WFA 核并行 + one-hot bank 选择）**。
+参数化的 N 源 × M 目的波前仲裁器：每拍产生一个**正交（一对一）**匹配，**当拍出结果**（零延迟），支持源/目的反压。默认实现是 **单个旋转 WFA 核**：一个 `rtl/wfa_core.v`，内部有运行时 δ 寄存器、对数级输入/输出对角线旋转器和 wavefront+ 空对角线跳过；默认没有 bank 复制。
 
 WFA 提供**相对公平**：持续请求的端口不会被饿死，服务间隔有上限（最多 P 个授权周期）；但混合流量下不保证严格 per-port 轮询顺序。默认顶层**不包含**单源/单目的严格 RR 覆盖。
 
 **硬保证：每拍都是极大匹配（maximal matching），对任意 N/M 都成立。** 只要某个请求 `(i,j)` 的源 i 和目的 j 都空闲却没有被调度，就是错误——本设计不允许这种情况。10x10、N<M、N>M、非 2 的幂全部覆盖；默认回归上限为 10x10。
 
-**验证汇总**：17 种配置 / 192,860 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过。可选 fair 变体仍保留严格公平测试 24/24。
+**验证汇总**：17 种配置 / 192,854 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过。可选 fair 变体仍保留严格公平测试 24/24。
 
 [English](README.md) · [WFA 电路图](diagram/circuit/README.md) · [旧 iSLIP 方案图](diagram/fair_arbiter_scheme.svg)
 
@@ -15,7 +15,7 @@ WFA 提供**相对公平**：持续请求的端口不会被饿死，服务间隔
 - **每拍极大匹配（无浪费调度）**：P 条 torus 对角线按波前顺序访问所有 crosspoint；cell 只在 `R & N & W` 时 grant，行/列 token 随后消耗。证明见下节。
 - **正交匹配**：同一对角线内一行一个、一列一个；跨对角线由 free token 保证，任何源/目的至多一次。
 - **当拍出结果**：cell 是纯组合逻辑，P 级波前完成后直接输出；唯一时序元件是 δ 旋转寄存器。
-- **低逻辑级数**：10x10 为 30 级（≤35），8x8 为 23 级；旧旋转 WFA 为 35 级，旧 iSLIP+串行 fill 为 300 级。
+- **低逻辑级数**：10x10 为 31 级（≤35），8x8 为 24 级；旧旋转 WFA 为 35 级，旧 iSLIP+串行 fill 为 300 级。
 - **旋转公平**：δ 每个 grant 后 +1；P 个周期覆盖所有对角线，每个源/目的都轮获得最高优先级。相对公平、无饥饿；混合流量不保证严格 per-port RR 顺序。
 - **反压 / 复位**：`i_src_bp` / `i_dest_bp` 组合门控；`rst_n` 异步复位；`PTR_RESET=0` 可省 δ 复位。
 - **参考实现**：`rtl/reference/fair_arbiter_islip.v` 保留严格双向 RR 的 iSLIP+fill 版本，用于对比。
@@ -42,7 +42,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 - [fair 变体：iSLIP 首轮 + WFA fill](diagram/circuit/wfa_07_fair_hybrid.png)
 
 索引与算法对比见 [diagram/circuit/README.md](diagram/circuit/README.md)。默认 RTL
-（`rtl/fair_arbiter.v`）是 **纯 replicate/bank 波前**：P 个固定 δ 波前核并行，对角线旋转是综合期布线（0 级），一个寄存器 one-hot `delta_oh` 选择 bank，wavefront+ 跳过空对角线。10x10 综合为 **9882 cells / 30 级**（8x8：5095 / 23）；SKY130HD 为 **4890 cells / 28674 um² / 3601 ps**（8x8：2584 / 15875 / 3217 ps）。旧旋转 WFA 为 5366 / 35（SKY130 5192 ps），旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
+（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2100 cells / 31 级**（8x8：1338 / 24）；SKY130HD 为 **2158 cells / 18942 um² / 4835 ps**（8x8：1042 / 8503 / 4108 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
 
 ## 默认 / fair 两个版本
 
@@ -50,20 +50,20 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 版本 | RTL | 端口公平 | 多源公平 | 10x10 PPA |
 |------|-----|----------|----------|-----------|
-| **default（纯 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | bank WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **9882 cells / 30 级；SKY130 4890 / 28674um² / 3601ps** |
+| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2100 cells / 31 级；SKY130 2158 / 18942um² / 4835ps** |
 | 旧旋转 WFA，4 调度 | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | 相对公平 | 4 调度 WFA（Jain 0.914-0.933 src / 0.895-0.934 dst） | 11255 cells / 36 级 |
 | **fair（可选）** | `rtl/fair_arbiter_fair.v` | 严格 RR 24/24 | iSLIP 首轮 + WFA fill（Jain 0.87-0.90 src / 0.91-0.93 dst） | 5119 cells / 74 级 |
 | 严格参考 | `rtl/reference/fair_arbiter_islip.v` | 全流量严格 | iSLIP+串行 fill | 11821 / 300 |
 
 ### 多调度公平（旧旋转参考）
 
-默认 bank 是单调度。旧旋转参考 `rtl/reference/fair_arbiter_rot.v` 仍支持并行
+默认单 WFA 是单调度。旧旋转参考 `rtl/reference/fair_arbiter_rot.v` 仍支持并行
 `NSCHED` 个波前。第 s 个调度把 core 的行按 `r -> (c_s*r) mod N` 置换
 （`c_s` 与 N 互质，纯布线，无 mux），输出每 P 个授予切换一次调度：
 
 | 方案 | src Jain（10x10） | dst Jain（10x10） | 10x10 cells / 级数 |
 |------|-------------------|-------------------|--------------------|
-| **纯 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **9882 / 30** |
+| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2100 / 31** |
 | 旧旋转 NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | 旧旋转 NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | fair 变体 | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -100,8 +100,9 @@ vvp sim/fairness_fair.vvp
 
 ```
 rtl/fair_arbiter.v          默认 bank 顶层（原始接口不变；N、M、PTR_RESET）
-rtl/wfa_core_fixed.v        固定 δ 的 P 级波前核（bank 使用）
-rtl/wfa_core.v              旋转 δ 的 P 级波前核（旧参考）
+rtl/wfa_core.v              单个旋转 P 级波前核（默认）
+rtl/wfa_core_fixed.v        固定 δ 波前核（bank 参考使用）
+rtl/reference/fair_arbiter_bank.v  replicate/bank WFA 参考
 rtl/reference/fair_arbiter_rot.v  旧旋转多调度顶层（NSCHED=1..4）
 rtl/fair_arbiter_fair.v    可选 fair 版（iSLIP 首轮 + WFA fill）
 rtl/reference/fair_arbiter_islip.v  严格 RR 的 iSLIP+fill 参考实现
@@ -135,7 +136,7 @@ sim/run_all.sh              全套验证（主回归 + 极大性 + X 检查 + �
 需 Icarus Verilog（`iverilog`）。Windows 下用 oss-cad-suite 时，先把 `bin` 和 `lib` 加入 PATH：
 
 ```bash
-iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
+iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
 vvp sim/sim.vvp
 ```
 
@@ -144,15 +145,15 @@ vvp sim/sim.vvp
 极大性检查（11 种 N/M，最大 10x10，长随机 + 对抗模式）：
 
 ```bash
-iverilog -g2012 -s tb_maximal_top -o sim/maximal.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_maximal.sv
+iverilog -g2012 -s tb_maximal_top -o sim/maximal.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_maximal.sv
 vvp sim/maximal.vvp
 ```
 
 长跑随机 soak（3 种形状，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20000 拍）：
 
 ```bash
-iverilog -g2012 -s tb_soak_top   -o sim/soak.vvp   rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_soak.sv
-iverilog -g2012 -s tb_soak10_top -o sim/soak10.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_soak.sv
+iverilog -g2012 -s tb_soak_top   -o sim/soak.vvp   rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
+iverilog -g2012 -s tb_soak10_top -o sim/soak10.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
 vvp sim/soak.vvp
 vvp sim/soak10.vvp
 ```
@@ -185,7 +186,7 @@ MAP=cmos bash synth/run_synth.sh # AOI 能力通用映射（abc -g cmos）
 | N | 源数量（≥ 2） | 8 |
 | M | 目的数量（≥ 2） | 8 |
 | PTR_RESET | 0=bank δ 无复位（省面积），1=异步复位 | 1 |
-| NSCHED | 兼容旧参数；默认 bank 顶层忽略 | 1 |
+| NSCHED | 兼容旧参数；默认单 WFA 顶层忽略 | 1 |
 | WAVEFRONT_PLUS | 1=寄存器 presence 跳空；0=δ+1 | 1 |
 | AOI_STYLE | 1=AOI21 形式 token 更新；0=AND/NAND | 1 |
 | SEL_OH | 1=寄存器 one-hot bank 选择；0=二进制选择 | 1 |

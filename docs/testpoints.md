@@ -118,7 +118,7 @@ persistent patterns, three seeds):
 | rotating NSCHED=2 (legacy) | 0.867-0.901 | 0.873-0.905 |
 | rotating NSCHED=4 (legacy) | 0.914-0.933 | 0.895-0.934 |
 
-The pure WFA default meets the 35-level limit (30 generic levels).  The legacy
+The pure WFA default meets the 35-level limit (31 generic levels).  The legacy
 4-schedule option beats the iSLIP-first fair variant (0.866-0.895 /
 0.912-0.934) on average, but costs 36 levels instead of 74, about 2x the cell
 area and 4x matcher switching.
@@ -156,7 +156,7 @@ is an error.  `tb_maximal.sv` also checks orthogonality and that
 ## 2. Results
 
 Simulator: Icarus Verilog 14.0 (`iverilog -g2012`). All 17 configurations
-passed; total 192,860 checks, 0 errors.  The default pure WFA has relative
+passed; total 192,854 checks, 0 errors.  The default pure WFA has relative
 fairness (Jain 0.821-0.887 src / 0.805-0.871 dst, K-regular 1.000); it does
 not claim strict per-port RR.  The optional fair variant passes **24/24**
 strict checks (4 shapes, max 10x10) and its main regression is **192,884
@@ -178,11 +178,11 @@ strict ascending order, which is the documented WFA tradeoff.
 | cfg_8x8_i1 | PASS | 13485 |
 | cfg_8x8_i3 | PASS | 13485 |
 | cfg_8x9 | PASS | 14898 |
-| cfg_9x9 | PASS | 15889 |
+| cfg_9x9 | PASS | 15883 |
 | cfg_10x10 | PASS | 16853 |
 | cfg_10x10_noswap | PASS | 16901 |
 | cfg_8x8_noswap | PASS | 13522 |
-| **Total (17 configs)** | **ALL PASS** | **192860** |
+| **Total (17 configs)** | **ALL PASS** | **192854** |
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
@@ -214,7 +214,7 @@ where sizing bugs hide.
 | 10x10 soak (H2) | 10x10 ITER=4 AUGMENT=1 | 20000 | 0 non-max, 0 wasted, 0 orth/cons/impl/bp |
 
 The 20,000-cycle 10x10 soak covers 720,096 effective request instants and
-144,396 grants with 10% random source + destination backpressure re-drawn every
+144,395 grants with 10% random source + destination backpressure re-drawn every
 cycle.  Grant rates under the 3-shape soak (which includes backpressure, so
 below the no-backpressure benchmark): 8x8 70.5%, 9x9 72.0%, 10x10 A0 73.2% of
 min(N,M).
@@ -235,7 +235,7 @@ by the WFA.
 
 Command:
 ```
-iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
+iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
 vvp sim/sim.vvp
 ```
 

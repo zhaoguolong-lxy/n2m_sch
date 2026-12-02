@@ -136,8 +136,7 @@ module tb_core #(
             $deposit(dut.a_ptr, '0);
             $deposit(dut.g_ptr, '0);
 `else
-            $deposit(dut.delta, '0);
-            $deposit(dut.delta_oh, {{(PMAX-1){1'b0}}, 1'b1});
+            $deposit(dut.u_core.delta, '0);
 `endif
         end
     endtask

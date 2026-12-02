@@ -5,9 +5,9 @@
 A parameterizable N-to-M wavefront arbiter: every cycle it produces an
 orthogonal (one-to-one) matching between N sources and M destinations, with
 zero-latency (same-cycle) grant and source/destination backpressure.  The
-default implementation is a **replicate/bank Wavefront Arbiter (WFA)**: P
-fixed-delta WFA cores run in parallel, their diagonal rotations are
-compile-time wiring, and a registered one-hot bank select picks one core.
+default implementation is a **single rotating Wavefront Arbiter (WFA)**: one
+`rtl/wfa_core.v` with a runtime delta register, a log-depth diagonal rotator
+and wavefront+ empty-diagonal skip.  There is no replicate/bank set of cores.
 
 The WFA provides **relative fairness**: a continuously requested pair is
 served with a bounded lag (at most P granted cycles) and cannot starve.
@@ -19,7 +19,7 @@ A requested pair is never left unserved when both its source and its
 destination are idle (the exact "no wasted scheduling opportunity" criterion).
 This holds for 10x10, non-power-of-two sizes, N<M and N>M alike.
 
-**Verification summary:** 17 configurations / 192,860 checks pass; 11 N/M
+**Verification summary:** 17 configurations / 192,854 checks pass; 11 N/M
 configurations (2x2 ... 10x10, including three 10x10 variants) report 0
 non-maximal cycles, 0 wasted pairs and 0 orthogonality violations over 773
 cycles each; long randomized soak (3 configurations, max 10x10, x 1500 cycles
@@ -47,24 +47,23 @@ rotating priority, the no-waste proof, and the depth/area metric.
 - [Fair variant: iSLIP first pass + WFA fill](diagram/circuit/wfa_07_fair_hybrid.png)
 
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
-The default RTL (`rtl/fair_arbiter.v`) is the **pure replicate/bank WFA**:
-P fixed-delta cores, no runtime barrel rotator, registered one-hot bank
-select, wavefront+ delta skip.  10x10 maps to **9882 cells / 30 generic
-Yosys levels** (8x8: 5095 / 23).  Generic Yosys has no AOI21 cell, so it maps
-the wavefront cell to two levels; with the real AOI21 library the wavefront is
-one level per stage.  The old rotating NSCHED=1 top was 5366 / 35; the
-iSLIP+fill version is 11821 / 300.  General traffic is maximal but not
-maximum-cardinality.  Fairness is relative (bounded lag, no starvation), not
-strict per-port RR.
+The default RTL (`rtl/fair_arbiter.v`) is a **single rotating WFA core**:
+runtime delta / diagonal rotators, wavefront+ skip, no bank replication and
+no RR override.  10x10 maps to **2100 cells / 31 generic Yosys levels**
+(8x8: 1338 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
+cell to two levels; with the real AOI21 library the wavefront is one level
+per stage.  The replicate/bank reference is 9882 / 30; the iSLIP+fill version
+is 11821 / 300.  General traffic is maximal but not maximum-cardinality.
+Fairness is relative (bounded lag, no starvation), not strict per-port RR.
 
-The bank select uses a registered one-hot `delta_oh` that lags `delta` by one
-cycle; this keeps the wavefront+ next-state priority logic off the output path.
-`NSCHED` is accepted but ignored in the default top (single schedule); the old
-rotating `NSCHED=1..4` implementation is kept in
-`rtl/reference/fair_arbiter_rot.v` for the multi-schedule fairness comparison.
+The single core owns the delta register; the top wrapper only handles the
+N>M transpose and the one-hot -> binary output pointers.  `NSCHED`/`ITER`/
+`AUGMENT` are accepted for source compatibility but ignored.  The old
+replicate/bank top is kept as `rtl/reference/fair_arbiter_bank.v`; the
+multi-schedule rotating reference is `rtl/reference/fair_arbiter_rot.v`.
 Random multi-source Jain of the default is 0.821-0.887 src / 0.805-0.871 dst;
-K-regular remains 1.000.  SKY130HD: 4890 cells / 28674 um^2 / 3601 ps at
-10x10 (8x8: 2584 / 15875 / 3217 ps).
+K-regular remains 1.000.  SKY130HD: 2158 cells / 18942 um^2 / 4835 ps at
+10x10 (8x8: 1042 / 8503 / 4108 ps).
 
 ## Default vs fair variants
 
@@ -73,14 +72,14 @@ internal scheduling.
 
 | Variant | RTL | Per-port fairness | Multi-source fairness | 10x10 PPA |
 |---------|-----|-------------------|-----------------------|-----------|
-| **default (pure WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | bank WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **9882 cells / 30 generic; 4890 / 28674um2 / 3601ps SKY130** |
+| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2100 cells / 31 generic; 2158 / 18942um2 / 4835ps SKY130** |
 | legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | relative | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
 | **fair (optional)** | `rtl/fair_arbiter_fair.v` | strict RR 24/24 | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
 | strict reference | `rtl/reference/fair_arbiter_islip.v` | strict all traffic | strict iSLIP+serial fill | 11821 / 300 |
 
 ### Multi-schedule fairness (legacy rotating reference)
 
-The default bank top is single-schedule.  The legacy rotating reference
+The default single WFA top is single-schedule.  The legacy rotating reference
 (`rtl/reference/fair_arbiter_rot.v`) still supports `NSCHED` wavefronts in
 parallel.  Schedule s permutes the core rows by `r -> (c_s*r) mod N` with a
 different coprime `c_s` (pure wiring, no mux), and the selected schedule
@@ -88,15 +87,15 @@ rotates every P grants.  This flattens the long-run grant distribution:
 
 | Scheme | src Jain (10x10) | dst Jain (10x10) | 10x10 cells / levels |
 |--------|------------------|------------------|----------------------|
-| **pure WFA default** | **0.821-0.887** | **0.805-0.871** | **9882 / 30** |
+| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2100 / 31** |
 | legacy rotating NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | legacy rotating NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 generic |
 | fair variant | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
 
-The default-bank RTL checker `tb/tb_jain.sv` measures 0.821-0.887 src /
+The default RTL checker `tb/tb_jain.sv` measures 0.821-0.887 src /
 0.805-0.871 dst on three persistent patterns, with K-regular Jain 1.000.
 The legacy rotating reference reproduces the NSCHED=2/4 numbers above; its
-`NSCHED` parameter is not used by the default bank top.
+`NSCHED` parameter is not used by the default single-WFA top.
 
 ### Shared-queue drain
 
@@ -115,7 +114,7 @@ persistent patterns): pure WFA src 0.819-0.834 / dst 0.804-0.891; fair src
 0.866-0.895 / dst 0.912-0.934.  Full crossbar is 1.000 for both.  The fair
 variant is not a mathematical all-traffic RR guarantee (fill-only ports are
 approximate).  The legacy 4-schedule option is fairer on average at 36
-levels; the bank default is the depth/area choice, and the fair variant is
+levels; the single WFA default is the area choice, and the fair variant is
 kept as an independent alternative.
 
 Run the fair variant:
@@ -131,9 +130,10 @@ vvp sim/fairness_fair.vvp
 ## Files
 
 ```
-rtl/fair_arbiter.v      default bank top (exact required ports; N,M,PTR_RESET)
-rtl/wfa_core_fixed.v    constant-delta P-stage wavefront core (bank)
-rtl/wfa_core.v          rotating P-stage wavefront core (legacy reference)
+rtl/fair_arbiter.v      default single rotating WFA top (required ports)
+rtl/wfa_core.v          single rotating P-stage wavefront core (default)
+rtl/wfa_core_fixed.v    constant-delta core (bank reference)
+rtl/reference/fair_arbiter_bank.v   replicate/bank WFA reference
 rtl/fair_arbiter_fair.v optional fair variant (iSLIP first pass + WFA fill)
 rtl/reference/fair_arbiter_rot.v    legacy rotating NSCHED=1..4 top
 rtl/reference/fair_arbiter_islip.v  strict-RR iSLIP+fill reference
@@ -144,7 +144,7 @@ rtl/fair_arbiter_greedy.v           greedy base + per-port override (comparison)
 tb/tb_fair_arbiter.sv   main self-checking regression (17 scenarios x 17 configs)
 tb/tb_maximal.sv        maximality + orthogonality + output-consistency checker
 tb/tb_soak.sv           long randomized soak (thousands of cycles, backpressure)
-tb/tb_jain.sv           multi-source Jain index on the default bank RTL
+tb/tb_jain.sv           multi-source Jain index on the default WFA RTL
 tb/tb_fairness.sv       legacy strict-RR test (requires override/fair variant)
 tb/tb_fairness_fair.sv  strict fairness tests for the fair variant
 tb/tb_perf.sv           throughput benchmark
@@ -171,7 +171,7 @@ Requires Icarus Verilog (iverilog). On Windows with oss-cad-suite, put `bin`
 and `lib` on PATH first (DLLs / lib-ivl).
 
 ```
-iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
+iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
 vvp sim/sim.vvp
 ```
 
@@ -181,7 +181,7 @@ Maximality checker (11 N/M shapes, max 10x10, long random run, adversarial
 patterns):
 
 ```
-iverilog -g2012 -s tb_maximal_top -o sim/maximal.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_maximal.sv
+iverilog -g2012 -s tb_maximal_top -o sim/maximal.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_maximal.sv
 vvp sim/maximal.vvp
 ```
 
@@ -189,8 +189,8 @@ Long randomized soak (3 shapes, max 10x10, x 1500 cycles with random
 backpressure, plus 10x10 x 20000 cycles):
 
 ```
-iverilog -g2012 -s tb_soak_top   -o sim/soak.vvp   rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_soak.sv
-iverilog -g2012 -s tb_soak10_top -o sim/soak10.vvp rtl/wfa_core_fixed.v rtl/fair_arbiter.v tb/tb_soak.sv
+iverilog -g2012 -s tb_soak_top   -o sim/soak.vvp   rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
+iverilog -g2012 -s tb_soak10_top -o sim/soak10.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
 vvp sim/soak.vvp
 vvp sim/soak10.vvp
 ```
@@ -224,7 +224,7 @@ MAP=cmos bash synth/run_synth.sh # AOI-capable generic mapping (abc -g cmos)
 | N | number of sources (>= 2) | 8 |
 | M | number of destinations (>= 2) | 8 |
 | PTR_RESET | 0 = no-reset bank delta (area), 1 = async reset | 1 |
-| NSCHED | legacy compatibility; ignored by the default bank top | 1 |
+| NSCHED | legacy compatibility; ignored by the default single WFA | 1 |
 | WAVEFRONT_PLUS | 1 = registered presence skip; 0 = delta+1 | 1 |
 | AOI_STYLE | 1 = AOI21-form token update; 0 = AND/NAND | 1 |
 | SEL_OH | 1 = registered one-hot bank select; 0 = binary select | 1 |

@@ -23,7 +23,7 @@ MODE="${1:-fast}"
 case "$MODE" in
     fast)
         MODULE=fair_arbiter
-        SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v"
         ;;
     fair)
         MODULE=fair_arbiter_fair
@@ -31,7 +31,7 @@ case "$MODE" in
         ;;
     sky130)
         MODULE=fair_arbiter
-        SRC="rtl/wfa_core_fixed.v rtl/fair_arbiter.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v"
         ;;
     *)
         echo "usage: $0 [fast|fair|sky130]" >&2

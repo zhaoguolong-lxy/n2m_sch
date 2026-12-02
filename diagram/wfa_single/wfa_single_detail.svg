@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1420">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+</pattern>
+<marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker>
+<marker id="arrow-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee"/></marker>
+<marker id="arrow-em" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/></marker>
+<marker id="arrow-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24"/></marker>
+<marker id="arrow-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#0f172a"/>
+<rect width="100%" height="100%" fill="url(#grid)"/>
+<text x="40" y="44" font-size="22" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">Single rotating WFA fair arbiter — 电路结构、对角线过滤与相对均衡</text>
+<text x="40" y="68" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">one wfa_core; P=max(N,M); runtime delta; wavefront+ empty-diagonal skip; no bank replication; no strict per-port RR</text>
+<rect x="28" y="86" width="1140" height="860" rx="12" fill="none" stroke="#fb923c" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="44" y="106" font-size="10" fill="#fb923c" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">DATA PATH  /  单拍组合路径</text>
+<rect x="44" y="124" width="250" height="112" rx="7" fill="#0f172a"/>
+<rect x="44" y="124" width="250" height="112" rx="7" fill="rgba(8,51,68,0.42)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="56" y="146" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">输入 / INPUTS</text>
+<text x="56" y="164" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">i_src_dest_req[N][M]</text>
+<text x="56" y="178" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">i_src_bp[N], i_dest_bp[M]</text>
+<text x="56" y="192" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">rst_n (async), clk</text>
+<rect x="334" y="124" width="330" height="112" rx="7" fill="#0f172a"/>
+<rect x="334" y="124" width="330" height="112" rx="7" fill="rgba(8,51,68,0.42)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="346" y="146" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1. 过滤 + 补齐 / FILTER + PAD</text>
+<text x="346" y="164" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">req_pad[i][j] = req &amp; rst_n</text>
+<text x="346" y="178" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">  &amp; ~src_bp[i] &amp; ~dest_bp[j]</text>
+<text x="346" y="192" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">pad to P×P; dummy rows/cols = 0</text>
+<rect x="704" y="124" width="330" height="112" rx="7" fill="#0f172a"/>
+<rect x="704" y="124" width="330" height="112" rx="7" fill="rgba(8,51,68,0.42)" stroke="#34d399" stroke-width="1.5"/>
+<text x="716" y="146" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">2. 请求旋转 / REQUEST ROTATE</text>
+<text x="716" y="164" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">req_w = rot_plus(req_pad, delta)</text>
+<text x="716" y="178" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">log2(P) 级 2:1 barrel rotator</text>
+<text x="716" y="192" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">selected diagonal -&gt; scan stage 0</text>
+<line x1="294" y1="180" x2="324" y2="180" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrow-cyan)"/>
+<line x1="664" y1="180" x2="694" y2="180" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrow-cyan)"/>
+<rect x="334" y="276" width="700" height="500" rx="10" fill="rgba(6,78,59,0.18)" stroke="#34d399" stroke-width="1.2"/>
+<text x="350" y="298" font-size="13" fill="#6ee7b7" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">3. P 级 torus 波前 / P-STAGE WAVEFRONT</text>
+<text x="350" y="315" font-size="9" fill="#94a3b8" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">stage d visits cells (i, (i+d) mod P); first stage = selected diagonal</text>
+<text x="388.0" y="340" font-size="9" fill="#22d3ee" text-anchor="middle" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d0</text>
+<text x="447.0" y="340" font-size="9" fill="#34d399" text-anchor="middle" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d1</text>
+<text x="506.0" y="340" font-size="9" fill="#a78bfa" text-anchor="middle" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d2</text>
+<text x="565.0" y="340" font-size="9" fill="#fbbf24" text-anchor="middle" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d3</text>
+<text x="348" y="378.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s0</text>
+<rect x="362" y="348" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="362" y="348" width="52" height="52" rx="4" fill="rgba(8,51,68,0.55)" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="388.0" y="379.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="421" y="348" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="421" y="348" width="52" height="52" rx="4" fill="rgba(6,78,59,0.55)" stroke="#34d399" stroke-width="1.4"/>
+<text x="447.0" y="379.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="480" y="348" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="480" y="348" width="52" height="52" rx="4" fill="rgba(76,29,149,0.5)" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="506.0" y="379.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="539" y="348" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="539" y="348" width="52" height="52" rx="4" fill="rgba(120,53,15,0.45)" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="565.0" y="379.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<text x="348" y="437.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s1</text>
+<rect x="362" y="407" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="362" y="407" width="52" height="52" rx="4" fill="rgba(120,53,15,0.45)" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="388.0" y="438.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="421" y="407" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="421" y="407" width="52" height="52" rx="4" fill="rgba(8,51,68,0.55)" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="447.0" y="438.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="480" y="407" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="480" y="407" width="52" height="52" rx="4" fill="rgba(6,78,59,0.55)" stroke="#34d399" stroke-width="1.4"/>
+<text x="506.0" y="438.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="539" y="407" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="539" y="407" width="52" height="52" rx="4" fill="rgba(76,29,149,0.5)" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="565.0" y="438.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<text x="348" y="496.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s2</text>
+<rect x="362" y="466" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="362" y="466" width="52" height="52" rx="4" fill="rgba(76,29,149,0.5)" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="388.0" y="497.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="421" y="466" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="421" y="466" width="52" height="52" rx="4" fill="rgba(120,53,15,0.45)" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="447.0" y="497.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="480" y="466" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="480" y="466" width="52" height="52" rx="4" fill="rgba(8,51,68,0.55)" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="506.0" y="497.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="539" y="466" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="539" y="466" width="52" height="52" rx="4" fill="rgba(6,78,59,0.55)" stroke="#34d399" stroke-width="1.4"/>
+<text x="565.0" y="497.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<text x="348" y="555.0" font-size="9" fill="#94a3b8" text-anchor="end" font-weight="600" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s3</text>
+<rect x="362" y="525" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="362" y="525" width="52" height="52" rx="4" fill="rgba(6,78,59,0.55)" stroke="#34d399" stroke-width="1.4"/>
+<text x="388.0" y="556.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1</text>
+<rect x="421" y="525" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="421" y="525" width="52" height="52" rx="4" fill="rgba(76,29,149,0.5)" stroke="#a78bfa" stroke-width="1.4"/>
+<text x="447.0" y="556.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="480" y="525" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="480" y="525" width="52" height="52" rx="4" fill="rgba(120,53,15,0.45)" stroke="#fbbf24" stroke-width="1.4"/>
+<text x="506.0" y="556.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<rect x="539" y="525" width="52" height="52" rx="4" fill="#0f172a"/>
+<rect x="539" y="525" width="52" height="52" rx="4" fill="rgba(8,51,68,0.55)" stroke="#22d3ee" stroke-width="1.4"/>
+<text x="565.0" y="556.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">0</text>
+<text x="476" y="602" font-size="9" fill="#94a3b8" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">4×4 示例；实际 10×10 = P×P = 100 个 crosspoint</text>
+<text x="362" y="620" font-size="9" fill="#94a3b8" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">颜色 = 对角线 d=(j-i) mod P</text>
+<rect x="640" y="340" width="370" height="150" rx="7" fill="#0f172a"/>
+<rect x="640" y="340" width="370" height="150" rx="7" fill="rgba(8,51,68,0.42)" stroke="#34d399" stroke-width="1.5"/>
+<text x="652" y="362" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">STAGE d  /  一个对角线层</text>
+<text x="652" y="380" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">J = (i + d) mod P</text>
+<text x="652" y="394" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">req_cell = req_w[i][J]</text>
+<text x="652" y="408" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">grant = req_cell &amp; rf[i] &amp; cf[J]</text>
+<text x="652" y="422" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">stage 0 最先扫；同一 stage 内行/列互不冲突</text>
+<rect x="640" y="510" width="370" height="120" rx="7" fill="#0f172a"/>
+<rect x="640" y="510" width="370" height="120" rx="7" fill="rgba(8,51,68,0.42)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="652" y="532" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">TOKEN 更新 / AOI21</text>
+<text x="652" y="550" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">rf_next = ~((req &amp; cf) | ~rf)</text>
+<text x="652" y="564" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">cf_next = ~((req &amp; rf) | ~cf)</text>
+<text x="652" y="578" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">授予后 row/col token 消耗；后续 stage 看不到</text>
+<rect x="640" y="650" width="370" height="100" rx="7" fill="#0f172a"/>
+<rect x="640" y="650" width="370" height="100" rx="7" fill="rgba(8,51,68,0.42)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="652" y="672" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">P 级串联</text>
+<text x="652" y="690" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">stage 0 -&gt; stage 1 -&gt; ... -&gt; stage P-1</text>
+<text x="652" y="704" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">每级只处理一条对角线；全部组合逻辑</text>
+<text x="652" y="718" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">P 级扫完 -&gt; 极大匹配</text>
+<polyline points="869,236 869,276" fill="none" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow-em)"/>
+<polyline points="684,776 684,806" fill="none" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow-em)"/>
+<rect x="524" y="806" width="320" height="110" rx="7" fill="#0f172a"/>
+<rect x="524" y="806" width="320" height="110" rx="7" fill="rgba(8,51,68,0.42)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="536" y="828" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">4. 输出逆旋转 / INVERSE ROTATE</text>
+<text x="536" y="846" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">grant_rot = rot_minus(grant_w, delta)</text>
+<text x="536" y="860" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">physical (i,j) &lt;- logical (i,(j-delta)%P)</text>
+<text x="536" y="874" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">把旋转空间的 grant 还原到物理端口</text>
+<rect x="884" y="806" width="270" height="130" rx="7" fill="#0f172a"/>
+<rect x="884" y="806" width="270" height="130" rx="7" fill="rgba(8,51,68,0.42)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="896" y="828" font-size="12" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">5. 输出 / OUTPUTS</text>
+<text x="896" y="846" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">o_grant_rand_vld</text>
+<text x="896" y="860" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">o_grant_src_vld / dest_vld</text>
+<text x="896" y="874" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">one-hot -&gt; binary pointer</text>
+<text x="896" y="888" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">OR-tree encoder (per row/col)</text>
+<line x1="844" y1="861" x2="874" y2="861" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<rect x="1196" y="86" width="616" height="860" rx="12" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="1212" y="106" font-size="10" fill="#a78bfa" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">CONTROL  /  对角线过滤与 delta 选择</text>
+<rect x="1216" y="124" width="576" height="150" rx="7" fill="#0f172a"/>
+<rect x="1216" y="124" width="576" height="150" rx="7" fill="rgba(8,51,68,0.42)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="1228" y="146" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">A. 对角线存在性 / DIAGONAL PRESENCE</text>
+<text x="1228" y="164" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">diag_pres[d] = OR_i req_pad[i][(i+d) mod P]</text>
+<text x="1228" y="178" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">  (d = 0..P-1；只需要 OR 树，不看具体列)</text>
+<text x="1228" y="192" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">diag_pres_r &lt;= diag_pres   (P 个 flop)</text>
+<text x="1228" y="206" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">stage_present = rot_plus(diag_pres_r, delta)</text>
+<line x1="1504" y1="274" x2="1504" y2="292" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrow-violet)"/>
+<rect x="1216" y="292" width="576" height="150" rx="7" fill="#0f172a"/>
+<rect x="1216" y="292" width="576" height="150" rx="7" fill="rgba(8,51,68,0.42)" stroke="#34d399" stroke-width="1.5"/>
+<text x="1228" y="314" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">B. 第一条有请求的对角线 / FIRST PRESENT</text>
+<text x="1228" y="332" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">first_d = lowest_set(stage_present)</text>
+<text x="1228" y="346" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta_next = (delta + first_d + 1) mod P</text>
+<text x="1228" y="360" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">if (any_req = |req_pad) delta &lt;= delta_next</text>
+<text x="1228" y="374" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">else delta holds（没有请求就不推进）</text>
+<line x1="1504" y1="442" x2="1504" y2="460" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrow-em)"/>
+<rect x="1216" y="460" width="576" height="130" rx="7" fill="#0f172a"/>
+<rect x="1216" y="460" width="576" height="130" rx="7" fill="rgba(8,51,68,0.42)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1228" y="482" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">C. delta 寄存器 / SCHEDULE STATE</text>
+<text x="1228" y="500" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">唯一控制时序状态：delta (CWP flop)</text>
+<text x="1228" y="514" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">每个 granted cycle 推进一次</text>
+<text x="1228" y="528" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta -&gt; request rotation + inverse rotation</text>
+<text x="1228" y="542" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">PTR_RESET=1: async reset; PTR_RESET=0: no reset</text>
+<polyline points="1196,525 1044,525 1044,180 1044,180" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)" stroke-dasharray="5,4"/>
+<polyline points="1196,525 1076,525 1076,400 1010,400" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrow-amber)" stroke-dasharray="5,4"/>
+<text x="1054" y="470" font-size="9" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta</text>
+<text x="1074" y="380" font-size="9" fill="#fbbf24" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta to stage order</text>
+<rect x="1216" y="610" width="576" height="185" rx="7" fill="#0f172a"/>
+<rect x="1216" y="610" width="576" height="185" rx="7" fill="rgba(8,51,68,0.42)" stroke="#60a5fa" stroke-width="1.5"/>
+<text x="1228" y="632" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">D. 相对均衡怎么来 / RELATIVE FAIRNESS</text>
+<text x="1228" y="650" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">1) delta 轮转：每条非空对角线轮流成为 stage 0</text>
+<text x="1228" y="664" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">2) stage 0 时所有 rf/cf 空 -&gt; 该对角线请求全部授予</text>
+<text x="1228" y="678" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">3) 任一持续请求最多等 P 个 granted cycle -&gt; 无饥饿</text>
+<text x="1228" y="692" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">4) 靠后的对角线仍可能顺带授予 -&gt; 份额不必相等</text>
+<text x="1228" y="706" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">5) 不是 strict RR，也不是 maximum cardinality</text>
+<rect x="1216" y="815" width="576" height="300" rx="7" fill="#0f172a"/>
+<rect x="1216" y="815" width="576" height="300" rx="7" fill="rgba(8,51,68,0.42)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1228" y="837" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">4×4 例子 / 两拍对比</text>
+<text x="1232" y="862" font-size="10" fill="#22d3ee" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta = 0：先扫 d0</text>
+<text x="1232" y="880" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d0: (0,0)(1,1)(2,2) 授予；d1 被行/列锁住 -&gt; 3 条</text>
+<text x="1232" y="896" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s3 只请求 d0，但 d0 已被 s0 拿走 -&gt; s3 空闲</text>
+<text x="1232" y="922" font-size="10" fill="#34d399" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta = 1：先扫 d1</text>
+<text x="1232" y="940" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">d1: (0,1)(1,2)(2,3)(3,0) 全部授予 -&gt; 4 条完美匹配</text>
+<text x="1232" y="956" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">s3 -&gt; d0 被服务；s0-&gt;d1, s1-&gt;d2, s2-&gt;d3</text>
+<text x="1232" y="982" font-size="10" fill="#fbbf24" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">wavefront+：d2,d3 为空 -&gt; 跳过</text>
+<text x="1232" y="1000" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">实际匹配在 A(3条) / B(4条) 间交替；s3 约每 2 拍一次</text>
+<text x="1232" y="1016" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">没有饿死，但 s3 份额仍低于 s0/s1/s2 -&gt; 相对公平</text>
+<text x="1232" y="1044" font-size="9" fill="#fb7185" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">极大 ≠ 最大：delta=1 才出现 4 条完美匹配；WFA 不保证最大</text>
+<text x="1232" y="1060" font-size="9" fill="#fb7185" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">但它保证：每个请求对不会被“两端都空”地漏掉</text>
+<rect x="44" y="970" width="1100" height="105" rx="7" fill="#0f172a"/>
+<rect x="44" y="970" width="1100" height="105" rx="7" fill="rgba(8,51,68,0.42)" stroke="#fb923c" stroke-width="1.5"/>
+<text x="56" y="992" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">同一拍完成 / TIMING</text>
+<text x="56" y="1010" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">组合路径: req -&gt; filter -&gt; request rotate -&gt; P stages -&gt; inverse rotate -&gt; pointer encoder</text>
+<text x="56" y="1024" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">时序元件只有 delta 和 diag_pres_r（P 个 flop）；输出与当前请求同拍有效（zero-latency）</text>
+<text x="56" y="1038" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">PTR_RESET=0 时 delta 无复位；PTR_RESET=1 时 delta 异步复位</text>
+<rect x="44" y="1090" width="1100" height="105" rx="7" fill="#0f172a"/>
+<rect x="44" y="1090" width="1100" height="105" rx="7" fill="rgba(8,51,68,0.42)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="56" y="1112" font-size="11" fill="#f8fafc" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">对角线屏蔽 / EMPTY-DIAGONAL FILTER</text>
+<text x="56" y="1130" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">diag_pres[d] 只回答“这条对角线有没有请求”，不关心是哪一行/哪一列</text>
+<text x="56" y="1144" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">stage_present = rot_plus(diag_pres_r, delta) 把物理对角线对齐到旋转后的扫描顺序</text>
+<text x="56" y="1158" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">first_d = lowest_set(...) 找到第一条非空对角线；delta_next 跳到它后面</text>
+<text x="56" y="1172" font-size="9.5" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">空对角线不会成为 stage 0；因此 wavefront+ 不浪费扫描周期</text>
+<text x="44" y="1220" font-size="10" fill="#94a3b8" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">LEGEND</text>
+<rect x="44" y="1211" width="18" height="10" rx="2" fill="#22d3ee" opacity="0.8"/>
+<text x="68" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">输入 / 输出 / 数据</text>
+<rect x="124" y="1211" width="18" height="10" rx="2" fill="#34d399" opacity="0.8"/>
+<text x="148" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">过滤 / 旋转 / 波前</text>
+<rect x="204" y="1211" width="18" height="10" rx="2" fill="#a78bfa" opacity="0.8"/>
+<text x="228" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">对角线存在性 / 控制状态</text>
+<rect x="284" y="1211" width="18" height="10" rx="2" fill="#fbbf24" opacity="0.8"/>
+<text x="308" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">delta / 指针 / 时序</text>
+<rect x="364" y="1211" width="18" height="10" rx="2" fill="#60a5fa" opacity="0.8"/>
+<text x="388" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">公平性说明</text>
+<rect x="444" y="1211" width="18" height="10" rx="2" fill="#fb7185" opacity="0.8"/>
+<text x="468" y="1220" font-size="9" fill="#cbd5e1" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">重要结论</text>
+<text x="1216" y="1260" font-size="10" fill="#94a3b8" text-anchor="start" font-weight="700" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">KEY TAKEAWAY</text>
+<text x="1216" y="1280" font-size="10" fill="#e2e8f0" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">• 一个 WFA core, 没有 bank / one-hot core select</text>
+<text x="1216" y="1298" font-size="10" fill="#e2e8f0" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">• 过滤在输入做一次；对角线过滤只算 diag_pres，不复制请求</text>
+<text x="1216" y="1316" font-size="10" fill="#e2e8f0" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">• delta 只决定“从哪条对角线开始”，不是每端口 RR 指针</text>
+<text x="1216" y="1334" font-size="10" fill="#e2e8f0" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">• 相对均衡来自“每条非空对角线轮流当 stage 0”</text>
+<text x="1216" y="1352" font-size="10" fill="#e2e8f0" text-anchor="start" font-weight="400" font-family="'JetBrains Mono','Noto Sans SC','PingFang SC',monospace">• 极大性由 P 级全扫描保证；不保证最大匹配</text>
+</svg>

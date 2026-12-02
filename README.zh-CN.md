@@ -40,6 +40,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 - [深度 / 面积指标](diagram/circuit/wfa_05_depth.png)
 - [单源/单目的严格 RR 覆盖](diagram/circuit/wfa_06_fairness.png)
 - [fair 变体：iSLIP 首轮 + WFA fill](diagram/circuit/wfa_07_fair_hybrid.png)
+- [**单 WFA 详细电路（SVG）**](diagram/wfa_single/wfa_single_detail.svg) / [PNG](diagram/wfa_single/wfa_single_detail@2x.png)
 
 索引与算法对比见 [diagram/circuit/README.md](diagram/circuit/README.md)。默认 RTL
 （`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2100 cells / 31 级**（8x8：1338 / 24）；SKY130HD 为 **2158 cells / 18942 um² / 4835 ps**（8x8：1042 / 8503 / 4108 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。

@@ -45,6 +45,7 @@ rotating priority, the no-waste proof, and the depth/area metric.
 - [Depth / area metric](diagram/circuit/wfa_05_depth.png)
 - [Single-source / single-destination fairness override](diagram/circuit/wfa_06_fairness.png)
 - [Fair variant: iSLIP first pass + WFA fill](diagram/circuit/wfa_07_fair_hybrid.png)
+- [**Detailed single-WFA circuit (SVG)**](diagram/wfa_single/wfa_single_detail.svg) / [PNG](diagram/wfa_single/wfa_single_detail@2x.png)
 
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
 The default RTL (`rtl/fair_arbiter.v`) is a **single rotating WFA core**:

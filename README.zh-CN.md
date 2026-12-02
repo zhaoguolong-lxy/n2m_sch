@@ -17,7 +17,7 @@ WFA 提供**相对公平**：持续请求的端口不会被饿死，服务间隔
 - **当拍出结果**：cell 是纯组合逻辑，P 级波前完成后直接输出；唯一时序元件是 δ 旋转寄存器。
 - **低逻辑级数**：10x10 为 31 级（≤35），8x8 为 24 级；旧旋转 WFA 为 35 级，旧 iSLIP+串行 fill 为 300 级。
 - **旋转公平**：δ 每个 grant 后 +1；P 个周期覆盖所有对角线，每个源/目的都轮获得最高优先级。相对公平、无饥饿；混合流量不保证严格 per-port RR 顺序。
-- **反压 / 复位**：`i_src_bp` / `i_dest_bp` 组合门控；`rst_n` 异步复位；`PTR_RESET=0` 可省 δ 复位。
+- **反压 / 复位**：`i_src_bp` / `i_dest_bp` 组合门控；`rst_n` 异步复位，只清状态寄存器；复位期间 req/bp 输入约定为 0；`PTR_RESET=0` 可省 δ 复位。
 - **参考实现**：`rtl/reference/fair_arbiter_islip.v` 保留严格双向 RR 的 iSLIP+fill 版本，用于对比。
 
 ## 极大性保证（原理）
@@ -43,7 +43,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 - [**单 WFA 详细电路（SVG）**](diagram/wfa_single/wfa_single_detail.svg) / [PNG](diagram/wfa_single/wfa_single_detail@2x.png)
 
 索引与算法对比见 [diagram/circuit/README.md](diagram/circuit/README.md)。默认 RTL
-（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2100 cells / 31 级**（8x8：1338 / 24）；SKY130HD 为 **2158 cells / 18942 um² / 4835 ps**（8x8：1042 / 8503 / 4108 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
+（`rtl/fair_arbiter.v`）是 **单个旋转 WFA 核**：运行时 δ / 对角线旋转器，wavefront+ 跳过空对角线，没有 bank 复制，也没有 RR 覆盖。10x10 综合为 **2115 cells / 31 级**（8x8：1331 / 24）；SKY130HD 为 **2095 cells / 18683 um² / 4630 ps**（8x8：1027 / 8371 / 3864 ps）。Replicate/bank 参考为 9882 / 30；旧 iSLIP+fill 为 11821 / 300。一般流量是极大匹配（不浪费调度）但不是最大匹配；公平性是相对公平（有界延迟、无饥饿），不是严格 per-port RR。
 
 ## 默认 / fair 两个版本
 
@@ -51,7 +51,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 版本 | RTL | 端口公平 | 多源公平 | 10x10 PPA |
 |------|-----|----------|----------|-----------|
-| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2100 cells / 31 级；SKY130 2158 / 18942um² / 4835ps** |
+| **default（单个 WFA）** | `rtl/fair_arbiter.v` | 相对公平：有界延迟、无饥饿 | 单核旋转 WFA（Jain 0.821-0.887 src / 0.805-0.871 dst） | **2115 cells / 31 级；SKY130 2095 / 18683um² / 4630ps** |
 | 旧旋转 WFA，4 调度 | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | 相对公平 | 4 调度 WFA（Jain 0.914-0.933 src / 0.895-0.934 dst） | 11255 cells / 36 级 |
 | **fair（可选）** | `rtl/fair_arbiter_fair.v` | 严格 RR 24/24 | iSLIP 首轮 + WFA fill（Jain 0.87-0.90 src / 0.91-0.93 dst） | 5119 cells / 74 级 |
 | 严格参考 | `rtl/reference/fair_arbiter_islip.v` | 全流量严格 | iSLIP+串行 fill | 11821 / 300 |
@@ -64,7 +64,7 @@ WFA 按 torus 对角线顺序访问每个 crosspoint 恰好一次。反证：若
 
 | 方案 | src Jain（10x10） | dst Jain（10x10） | 10x10 cells / 级数 |
 |------|-------------------|-------------------|--------------------|
-| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2100 / 31** |
+| **单个 WFA（默认）** | **0.821-0.887** | **0.805-0.871** | **2115 / 31** |
 | 旧旋转 NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | 旧旋转 NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 |
 | fair 变体 | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -186,7 +186,7 @@ MAP=cmos bash synth/run_synth.sh # AOI 能力通用映射（abc -g cmos）
 |------|------|------|
 | N | 源数量（≥ 2） | 8 |
 | M | 目的数量（≥ 2） | 8 |
-| PTR_RESET | 0=bank δ 无复位（省面积），1=异步复位 | 1 |
+| PTR_RESET | 0=δ 无复位（省面积），1=异步复位 | 1 |
 | NSCHED | 兼容旧参数；默认单 WFA 顶层忽略 | 1 |
 | WAVEFRONT_PLUS | 1=寄存器 presence 跳空；0=δ+1 | 1 |
 | AOI_STYLE | 1=AOI21 形式 token 更新；0=AND/NAND | 1 |

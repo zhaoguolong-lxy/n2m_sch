@@ -262,14 +262,16 @@ vvp sim/sim.vvp
 
 | Case | Result |
 |------|--------|
-| During async reset (pointers X) | outputs clean 0, no X |
+| During async reset (inputs contractually 0) | outputs clean 0, no X |
 | After reset, PTR_RESET=1 | X-free |
 | After reset, PTR_RESET=0 | X (expected: no-reset flop sim artifact) |
 | After $deposit init, PTR_RESET=0 | X-free, then random traffic X-free |
 
-The `& rst_n` gating in `eff_req` guarantees clean 0 outputs during reset even
-when the no-reset pointers hold X.  The X seen after reset for `PTR_RESET=0`
-is a simulation artifact of no-reset flops (real silicon has a deterministic
-unknown value, not X, and round-robin fairness is invariant to it).  Use
-`PTR_RESET=1` for a cleanly-reset (X-free) simulation, or `$deposit` the
-pointers to model power-on in a no-reset flow.
+The system contract is that request and backpressure inputs are 0 while
+`rst_n=0`.  Reset therefore only clears state registers (`delta`,
+`diag_pres_r`); there is no combinational reset AND on the request path.
+The X seen after reset for `PTR_RESET=0` is a simulation artifact of the
+no-reset delta flop (real silicon has a deterministic unknown value, not X,
+and WFA fairness is invariant to it).  Use `PTR_RESET=1` for a cleanly-reset
+(X-free) simulation, or `$deposit` the delta to model power-on in a no-reset
+flow.

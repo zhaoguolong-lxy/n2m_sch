@@ -2,9 +2,9 @@
 // tb_x_check.sv - dedicated X-state (unknown) propagation check
 //
 // Verifies the reset/X behavior of fair_arbiter:
-//   T1: during async reset, outputs must be clean 0 (NOT X), even when the
-//       no-reset delta/select state holds X.  (This is what the "& rst_n"
-//       gating buys.)
+//   T1: during async reset, inputs are contractually 0, so outputs are clean
+//       0 (NOT X).  Reset only clears state registers; there is no
+//       combinational reset AND on the request path.
 //   T2: PTR_RESET=1 after reset -> outputs must be fully X-free.
 //   T3: PTR_RESET=0 after reset -> delta is X, so outputs WILL be X until
 //       initialized (expected for no-reset flops; real silicon has a
@@ -57,10 +57,11 @@ module tb_x_check;
     initial begin
         $display("=== X-state check ===");
 
-        // ---------------- T1: during reset, outputs clean 0 (not X) ----------------
+        // ---------------- T1: reset with the contractual 0 inputs ----------------
+        // System contract: req/bp are 0 while rst_n=0.
         rst_n = 1'b0;
-        i_req = '1; i_src_bp = '0; i_dest_bp = '0;
-        #3;   // let combinational settle; pointers are X (no reset)
+        i_req = '0; i_src_bp = '0; i_dest_bp = '0;
+        #3;   // let combinational settle; delta may be X when PTR_RESET=0
         check(!$isunknown(o_grant) && o_grant == '0, "T1 during reset: grant clean 0 (no X)");
         check(!$isunknown(o_src_vld) && o_src_vld == '0, "T1 during reset: src_vld clean 0");
         check(!$isunknown(o_dest_vld) && o_dest_vld == '0, "T1 during reset: dest_vld clean 0");
@@ -69,6 +70,7 @@ module tb_x_check;
 
         // ---------------- T3: no-reset, after reset deassert, X propagates ----------------
         rst_n = 1'b1;
+        i_req = '1; i_src_bp = '0; i_dest_bp = '0;
         #3;
         check($isunknown(o_grant), "T3 (no-reset) after reset: grant IS X (expected for no-reset flops)");
 

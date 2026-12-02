@@ -50,8 +50,8 @@ rotating priority, the no-waste proof, and the depth/area metric.
 Index and algorithm comparison: [diagram/circuit/README.md](diagram/circuit/README.md).
 The default RTL (`rtl/fair_arbiter.v`) is a **single rotating WFA core**:
 runtime delta / diagonal rotators, wavefront+ skip, no bank replication and
-no RR override.  10x10 maps to **2100 cells / 31 generic Yosys levels**
-(8x8: 1338 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
+no RR override.  10x10 maps to **2115 cells / 31 generic Yosys levels**
+(8x8: 1331 / 24).  Generic Yosys has no AOI21 cell, so it maps the wavefront
 cell to two levels; with the real AOI21 library the wavefront is one level
 per stage.  The replicate/bank reference is 9882 / 30; the iSLIP+fill version
 is 11821 / 300.  General traffic is maximal but not maximum-cardinality.
@@ -63,8 +63,8 @@ N>M transpose and the one-hot -> binary output pointers.  `NSCHED`/`ITER`/
 replicate/bank top is kept as `rtl/reference/fair_arbiter_bank.v`; the
 multi-schedule rotating reference is `rtl/reference/fair_arbiter_rot.v`.
 Random multi-source Jain of the default is 0.821-0.887 src / 0.805-0.871 dst;
-K-regular remains 1.000.  SKY130HD: 2158 cells / 18942 um^2 / 4835 ps at
-10x10 (8x8: 1042 / 8503 / 4108 ps).
+K-regular remains 1.000.  SKY130HD: 2095 cells / 18683 um^2 / 4630 ps at
+10x10 (8x8: 1027 / 8371 / 3864 ps).
 
 ## Default vs fair variants
 
@@ -73,7 +73,7 @@ internal scheduling.
 
 | Variant | RTL | Per-port fairness | Multi-source fairness | 10x10 PPA |
 |---------|-----|-------------------|-----------------------|-----------|
-| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2100 cells / 31 generic; 2158 / 18942um2 / 4835ps SKY130** |
+| **default (single WFA)** | `rtl/fair_arbiter.v` | relative: bounded lag, no starvation | single rotating WFA + wavefront+ (Jain 0.821-0.887 src / 0.805-0.871 dst) | **2115 cells / 31 generic; 2095 / 18683um2 / 4630ps SKY130** |
 | legacy rotating, 4-schedule | `rtl/reference/fair_arbiter_rot.v` `NSCHED=4` | relative | 4-schedule WFA + wavefront+ (Jain 0.914-0.933 src / 0.895-0.934 dst) | 11255 cells / 36 generic |
 | **fair (optional)** | `rtl/fair_arbiter_fair.v` | strict RR 24/24 | iSLIP first pass + WFA fill (Jain 0.87-0.90 src / 0.91-0.93 dst) | 5119 cells / 74 levels |
 | strict reference | `rtl/reference/fair_arbiter_islip.v` | strict all traffic | strict iSLIP+serial fill | 11821 / 300 |
@@ -88,7 +88,7 @@ rotates every P grants.  This flattens the long-run grant distribution:
 
 | Scheme | src Jain (10x10) | dst Jain (10x10) | 10x10 cells / levels |
 |--------|------------------|------------------|----------------------|
-| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2100 / 31** |
+| **single WFA default** | **0.821-0.887** | **0.805-0.871** | **2115 / 31** |
 | legacy rotating NSCHED=2 | 0.867-0.901 | 0.873-0.905 | 7395 / 35 |
 | legacy rotating NSCHED=4 | 0.914-0.933 | 0.895-0.934 | 11255 / 36 generic |
 | fair variant | 0.866-0.895 | 0.912-0.934 | 5119 / 74 |
@@ -224,13 +224,17 @@ MAP=cmos bash synth/run_synth.sh # AOI-capable generic mapping (abc -g cmos)
 |-------|---------|---------|
 | N | number of sources (>= 2) | 8 |
 | M | number of destinations (>= 2) | 8 |
-| PTR_RESET | 0 = no-reset bank delta (area), 1 = async reset | 1 |
+| PTR_RESET | 0 = no-reset delta (area), 1 = async reset | 1 |
 | NSCHED | legacy compatibility; ignored by the default single WFA | 1 |
 | WAVEFRONT_PLUS | 1 = registered presence skip; 0 = delta+1 | 1 |
 | AOI_STYLE | 1 = AOI21-form token update; 0 = AND/NAND | 1 |
 | SEL_OH | 1 = registered one-hot bank select; 0 = binary select | 1 |
 | ITER | legacy, ignored by the bank/WFA | 4 |
 | AUGMENT | legacy, ignored by the bank/WFA | 1 |
+
+Reset only clears the state registers (`delta`, `diag_pres_r`); there is no
+combinational reset AND on the request path.  The system contract is that
+`i_src_dest_req`, `i_src_bp` and `i_dest_bp` are all 0 while `rst_n=0`.
 
 Random-traffic matching size of the WFA is 86% (8x8) and 89% (10x10); N!=M is
 96-100% in the model.  This is lower than the old iSLIP+augment 97-98% because

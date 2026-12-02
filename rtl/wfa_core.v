@@ -85,7 +85,10 @@ module wfa_core #(
         for (i = 0; i < P; i = i + 1) begin : gen_pad_row
             for (j = 0; j < P; j = j + 1) begin : gen_pad_bit
                 if ((i < N) && (j < M)) begin : gen_real
-                    assign req_pad[i*P + j] = i_req_flat[i*M + j] & rst_n
+                    // System contract: all request/backpressure inputs are 0
+                    // while rst_n=0, so no combinational reset AND is needed
+                    // on the request path.  Reset only clears state registers.
+                    assign req_pad[i*P + j] = i_req_flat[i*M + j]
                                             & ~i_src_bp[i] & ~i_dest_bp[j];
                 end else begin : gen_dummy
                     assign req_pad[i*P + j] = 1'b0;
@@ -97,7 +100,7 @@ module wfa_core #(
     //=========================================================================
     // Rotating column offset.  delta is the only sequential state.
     //
-    // The enable is |req_pad (any effective request), not |match_accept.  For
+    // The enable is |req_pad (any effective request), not |match_raw.  For
     // a maximal WFA any request produces at least one grant, so this is
     // functionally equivalent, but it removes the long input -> wavefront ->
     // any_req -> delta path from the delta D input.
@@ -268,20 +271,10 @@ module wfa_core #(
         end
     endgenerate
 
-    wire [NM-1:0] match_accept;
-    generate
-        if (PTR_RESET) begin : gen_match_rst
-            assign match_accept = match_raw;
-        end else begin : gen_match_norst
-            assign match_accept = match_raw & {NM{rst_n}};
-        end
-    endgenerate
-
-
     //=========================================================================
     // Outputs.
     //=========================================================================
-    assign o_grant_flat = match_accept;
+    assign o_grant_flat = match_raw;
 
     generate
         if (P >= 10) begin : gen_out_src_vld_fused
@@ -295,7 +288,7 @@ module wfa_core #(
             end
         end else begin : gen_out_src_vld
             for (i = 0; i < N; i = i + 1) begin : gen_out_src_vld_bit
-                assign o_src_vld[i] = |(match_accept[i*M +: M]);
+                assign o_src_vld[i] = |(match_raw[i*M +: M]);
             end
         end
     endgenerate
@@ -316,7 +309,7 @@ module wfa_core #(
             for (j = 0; j < M; j = j + 1) begin : gen_out_dest_vld_row
                 wire [N-1:0] col;
                 for (i = 0; i < N; i = i + 1) begin : gen_out_dest_vld_bit
-                    assign col[i] = match_accept[i*M + j];
+                    assign col[i] = match_raw[i*M + j];
                 end
                 assign o_dest_vld[j] = |col;
             end

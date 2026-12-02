@@ -189,7 +189,7 @@ keeps strict iSLIP fairness and is still maximal thanks to the fill.
    reference reaches 97-98% at 8x8/10x10, but costs 300 levels at 10x10 versus
    31 for the default single WFA.
 
-3. **Depth/area (10x10)**: 2100 cells / 31 levels for the default single
+3. **Depth/area (10x10)**: 2115 cells / 31 levels for the default single
    WFA; the replicate/bank reference is 9882 / 30; legacy rotating NSCHED=1
    is 5366 / 35; NSCHED=4 is 11255 / 36; bare WFA core is 2062/35, versus
    11821 cells / 300 levels / 80 flops for iSLIP+fill.  The single core uses

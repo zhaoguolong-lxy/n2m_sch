@@ -1,0 +1,19 @@
+verified GD-sl1-w2-R3-b3-g2-global
+verified GD-sl1-w3-R3-b3-g2-global
+verified GD-sl2-w3-R3-b3-g2-global
+verified GD-sl2-w2-R3-b3-g2-global
+verified GD-sl2-w1-R3-b3-g2-global
+verified GD-sl1-w2-R3-b2-g2-global
+verified GD-sl1-w3-R3-b2-g2-global
+verified GD-sl2-w3-R3-b2-g2-global
+baseline SHIFT
+baseline SHIFT-K
+baseline WINDEF-G1-rot-b2
+baseline WINDEF-G2-rot-b2
+baseline WINDEF-A7-b2
+baseline WPROP-R2-b2-p1-fwd-rank
+baseline GD-sl0-w1-R2-b2-g2-global
+baseline GD-sl1-w1-R2-b2-g2-global
+baseline GD-sl1-w1-R3-b2-g2-global
+baseline GD-sl1-w1-R3-b3-g2-global
+wrote results/verify_*.csv results/baselines.csv

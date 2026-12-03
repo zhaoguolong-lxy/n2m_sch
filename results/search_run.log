@@ -1,0 +1,48 @@
+policy configurations: 232
+screen: 32 seeds x 1000 cycles
+  screened 25/232
+  screened 50/232
+  screened 75/232
+  screened 100/232
+  screened 125/232
+  screened 150/232
+  screened 175/232
+  screened 200/232
+  screened 225/232
+eligible after dest screen: 219
+top evaluation: 1000 seeds x 1000 cycles
+  GD-sl1-w2-R3-b3-g2-global        dest  99.80/ 99.62 src    2.08/   3.60 bits  324
+  GD-sl1-w3-R3-b3-g2-global        dest  99.80/ 99.62 src    2.08/   3.60 bits  324
+  GD-sl2-w3-R3-b3-g2-global        dest  99.79/ 99.46 src    2.08/   3.47 bits  324
+  GD-sl2-w2-R3-b3-g2-global        dest  99.79/ 99.46 src    2.08/   3.47 bits  324
+  GD-sl2-w1-R3-b3-g2-global        dest  99.80/ 99.62 src    2.08/   4.25 bits  324
+  GD-sl1-w2-R3-b2-g2-global        dest  99.80/ 99.62 src    2.10/   3.83 bits  224
+  GD-sl1-w3-R3-b2-g2-global        dest  99.80/ 99.62 src    2.10/   3.83 bits  224
+  GD-sl2-w3-R3-b2-g2-global        dest  99.79/ 99.46 src    2.11/   3.70 bits  224
+  GD-sl2-w1-R3-b2-g2-global        dest  99.80/ 99.62 src    2.10/   4.16 bits  224
+  GD-sl2-w2-R3-b2-g2-global        dest  99.79/ 99.46 src    2.11/   3.70 bits  224
+  GD-sl1-w1-R3-b3-g2-global        dest  99.80/ 99.62 src    2.11/   3.56 bits  324
+  GD-sl1-w1-R3-b3-g2               dest  99.80/ 99.62 src    2.11/   3.56 bits  324
+  GD-sl0-w1-R3-b3-g2-global        dest  99.83/ 99.63 src    2.18/   3.96 bits  324
+  GD-sl1-w1-R3-b2-g2-global        dest  99.80/ 99.62 src    2.13/   3.75 bits  224
+  GD-sl1-w1-R3-b2-g2               dest  99.80/ 99.62 src    2.13/   3.75 bits  224
+  GD-sl0-w1-R3-b2-g2-global        dest  99.83/ 99.63 src    2.22/   3.96 bits  224
+  GD-sl0-w2-R3-b3-g2-global        dest  99.83/ 99.63 src    2.19/   3.56 bits  324
+  GD-sl0-w3-R3-b3-g2-global        dest  99.83/ 99.63 src    2.19/   3.56 bits  324
+  GD-sl0-w2-R3-b2-g2-global        dest  99.83/ 99.63 src    2.22/   3.67 bits  224
+  GD-sl0-w3-R3-b2-g2-global        dest  99.83/ 99.63 src    2.22/   3.67 bits  224
+  GD-sl2-w2-R2-b3-g2-global        dest  99.79/ 99.45 src    2.61/   4.68 bits  324
+  GD-sl2-w3-R2-b3-g2-global        dest  99.79/ 99.45 src    2.60/   4.99 bits  324
+  GD-sl1-w2-R2-b3-g2-global        dest  99.79/ 99.62 src    2.60/   5.76 bits  324
+  GD-sl1-w3-R2-b3-g2-global        dest  99.79/ 99.62 src    2.60/   5.76 bits  324
+  fixed GD-sl1-w2-R3-b3-g2-global        dest  99.51 src    0.14 max    8.00
+  fixed GD-sl1-w3-R3-b3-g2-global        dest  99.51 src    0.14 max    8.00
+  fixed GD-sl2-w3-R3-b3-g2-global        dest  99.53 src    0.14 max    8.00
+  fixed GD-sl2-w2-R3-b3-g2-global        dest  99.53 src    0.14 max    8.00
+  fixed GD-sl2-w1-R3-b3-g2-global        dest  99.59 src    0.16 max    8.00
+  fixed GD-sl1-w2-R3-b2-g2-global        dest  99.51 src    0.14 max    8.20
+  fixed GD-sl1-w3-R3-b2-g2-global        dest  99.51 src    0.14 max    8.20
+  fixed GD-sl2-w3-R3-b2-g2-global        dest  99.53 src    0.14 max    8.20
+  fixed GD-sl2-w1-R3-b2-g2-global        dest  99.59 src    0.17 max    8.20
+  fixed GD-sl2-w2-R3-b2-g2-global        dest  99.53 src    0.14 max    8.20
+wrote results

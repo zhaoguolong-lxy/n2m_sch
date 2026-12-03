@@ -1,0 +1,4 @@
+policy: GD-sl1-w2-R3-b3-g2-global
+subsets: 1023 cycles/subset: 1000
+dest ratio mean/min/max: 99.954 / 99.601 / 100.000
+src var mean/max: 0.148 / 6.200

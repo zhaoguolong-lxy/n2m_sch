@@ -1,0 +1,12 @@
+policy configurations: 232
+screen: 32 seeds x 1000 cycles
+  screened 25/232
+  screened 50/232
+  screened 75/232
+  screened 100/232
+  screened 125/232
+  screened 150/232
+  screened 175/232
+  screened 200/232
+  screened 225/232
+wrote results\screen.csv

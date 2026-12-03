@@ -1,0 +1,37 @@
+  fixed/adv done GD-sl1-w1-R3-b3-g2-global
+  fixed/adv done GD-sl1-w2-R3-b3-g2-global
+  fixed/adv done GD-sl0-w1-R3-b3-g2-global
+  fixed/adv done GD-sl0-w2-R3-b3-g2-global
+  fixed/adv done GD-sl1-w1-R3-b2-g2-global
+  fixed/adv done GD-sl1-w2-R3-b2-g2-global
+  fixed/adv done GD-sl0-w1-R3-b2-g2-global
+evaluated GD-sl1-w1-R2-b3-g2-global
+  fixed/adv done GD-sl1-w1-R2-b3-g2-global
+  fixed/adv done GD-sl1-w2-R2-b3-g2-global
+evaluated GD-sl0-w1-R2-b3-g2-global
+  fixed/adv done GD-sl0-w1-R2-b3-g2-global
+evaluated GD-sl1-w1-R2-b2-g2-global
+  fixed/adv done GD-sl1-w1-R2-b2-g2-global
+evaluated WPROP-R3-b3-p2-fwd-rank
+  fixed/adv done WPROP-R3-b3-p2-fwd-rank
+evaluated WPROP-R2-b2-p2-fwd-rank
+  fixed/adv done WPROP-R2-b2-p2-fwd-rank
+evaluated WINDEF-G1-rot-b3
+  fixed/adv done WINDEF-G1-rot-b3
+evaluated WINDEF-G1-rot-b2
+  fixed/adv done WINDEF-G1-rot-b2
+evaluated WINDEF-A8-b3
+  fixed/adv done WINDEF-A8-b3
+evaluated SHIFT-K
+  fixed/adv done SHIFT-K
+evaluated SHIFT
+  fixed/adv done SHIFT
+evaluated LRU3-rot
+  fixed/adv done LRU3-rot
+evaluated MASK-rot
+  fixed/adv done MASK-rot
+evaluated ISLIP-I2-ptr
+  fixed/adv done ISLIP-I2-ptr
+evaluated BANK2-ROT-rot
+  fixed/adv done BANK2-ROT-rot
+wrote results/final_ranked.csv/md

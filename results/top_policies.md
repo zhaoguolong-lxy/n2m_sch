@@ -1,0 +1,26 @@
+| rank | policy | family | dest max/min % (mean/min) | dest var | src var (mean/max) | state bits | sketch |
+|---:|---|---|---:|---:|---:|---:|---|
+| 1 | GD-sl1-w2-R3-b3-g2-global | deficit | 99.80 / 99.62 | 0.198 | 2.08 / 3.60 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 2 | GD-sl1-w3-R3-b3-g2-global | deficit | 99.80 / 99.62 | 0.198 | 2.08 / 3.60 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 3 | GD-sl2-w3-R3-b3-g2-global | deficit | 99.79 / 99.46 | 0.209 | 2.08 / 3.47 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 4 | GD-sl2-w2-R3-b3-g2-global | deficit | 99.79 / 99.46 | 0.210 | 2.08 / 3.47 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 5 | GD-sl2-w1-R3-b3-g2-global | deficit | 99.80 / 99.62 | 0.202 | 2.08 / 4.25 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 6 | GD-sl1-w2-R3-b2-g2-global | deficit | 99.80 / 99.62 | 0.196 | 2.10 / 3.83 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 7 | GD-sl1-w3-R3-b2-g2-global | deficit | 99.80 / 99.62 | 0.196 | 2.10 / 3.83 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 8 | GD-sl2-w3-R3-b2-g2-global | deficit | 99.79 / 99.46 | 0.211 | 2.11 / 3.70 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 9 | GD-sl2-w1-R3-b2-g2-global | deficit | 99.80 / 99.62 | 0.201 | 2.10 / 4.16 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 10 | GD-sl2-w2-R3-b2-g2-global | deficit | 99.79 / 99.46 | 0.212 | 2.11 / 3.70 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 11 | GD-sl1-w1-R3-b3-g2-global | deficit | 99.80 / 99.62 | 0.202 | 2.11 / 3.56 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 12 | GD-sl1-w1-R3-b3-g2 | deficit | 99.80 / 99.62 | 0.202 | 2.11 / 3.56 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 13 | GD-sl0-w1-R3-b3-g2-global | deficit | 99.83 / 99.63 | 0.172 | 2.18 / 3.96 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 14 | GD-sl1-w1-R3-b2-g2-global | deficit | 99.80 / 99.62 | 0.201 | 2.13 / 3.75 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 15 | GD-sl1-w1-R3-b2-g2 | deficit | 99.80 / 99.62 | 0.201 | 2.13 / 3.75 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 16 | GD-sl0-w1-R3-b2-g2-global | deficit | 99.83 / 99.63 | 0.170 | 2.22 / 3.96 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 17 | GD-sl0-w2-R3-b3-g2-global | deficit | 99.83 / 99.63 | 0.172 | 2.19 / 3.56 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 18 | GD-sl0-w3-R3-b3-g2-global | deficit | 99.83 / 99.63 | 0.172 | 2.19 / 3.56 | 324 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 19 | GD-sl0-w2-R3-b2-g2-global | deficit | 99.83 / 99.63 | 0.172 | 2.22 / 3.67 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 20 | GD-sl0-w3-R3-b2-g2-global | deficit | 99.83 / 99.63 | 0.172 | 2.22 / 3.67 | 224 | global 2-bit deficit vector; weighted per-source/global score; 3 proposal rounds + dest RR + parallel fill; no fixed window |
+| 21 | GD-sl2-w2-R2-b3-g2-global | deficit | 99.79 / 99.45 | 0.208 | 2.61 / 4.68 | 324 | global 2-bit deficit vector; weighted per-source/global score; 2 proposal rounds + dest RR + parallel fill; no fixed window |
+| 22 | GD-sl2-w3-R2-b3-g2-global | deficit | 99.79 / 99.45 | 0.206 | 2.60 / 4.99 | 324 | global 2-bit deficit vector; weighted per-source/global score; 2 proposal rounds + dest RR + parallel fill; no fixed window |
+| 23 | GD-sl1-w2-R2-b3-g2-global | deficit | 99.79 / 99.62 | 0.205 | 2.60 / 5.76 | 324 | global 2-bit deficit vector; weighted per-source/global score; 2 proposal rounds + dest RR + parallel fill; no fixed window |
+| 24 | GD-sl1-w3-R2-b3-g2-global | deficit | 99.79 / 99.62 | 0.205 | 2.60 / 5.76 | 324 | global 2-bit deficit vector; weighted per-source/global score; 2 proposal rounds + dest RR + parallel fill; no fixed window |

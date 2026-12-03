@@ -334,6 +334,12 @@ budget. This is the exact blocking path.
   swap layers; no RTL under 1360 was found (synthesis exceeds the budget and
   the probe scale is 3768-8221 cells).
 
+Round-2 files: `scripts/srcfair_search.py` (policy sweep), 
+`scripts/srcfair_grot.py` (reproducible winning global-rotation model),
+`rtl/srcfair_core_{mask,mask2,serial,cnt_serial}.v` and the matching
+`rtl/fair_arbiter_srcfair_*.v` tops (area probes; the counter/mask probes are
+not functionally verified beyond the model).
+
 The source-fairness target is therefore **not met inside the requested area
 and depth**. The model and probes are committed for a future round with a
 larger area budget or a memory-macro/selector redesign.

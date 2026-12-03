@@ -18,7 +18,7 @@ worktree; logs and CSVs are in `sim/` and `synth/`.
   99.715 % / 1.80.
 * **The area and depth targets are not met.**  The robust R2 point is
   **11 008 generic cells / 186 levels**; the one-round area point is
-  **7 876 / 131**; the maximum-fairness R3 point is **14 140 / 241**.  The
+  **7 871 / 131** (R1-b3-g01); the maximum-fairness R3 point is **14 140 / 241**.  The
   targets were `<= 35` levels and ideally `< 1360` cells.
 * This is not a tuning gap.  A single 10-way 4-bit selection (`gd_pref10`)
   alone synthesises to **35 generic levels / 181 cells**; the policy needs one
@@ -29,7 +29,7 @@ worktree; logs and CSVs are in `sim/` and `synth/`.
 * Delivered Pareto points:
   * **R2-b3-g0** (recommended): meets *every* fairness check, 11 008 / 186.
   * **R1-b3-g01** (area): meets the 50-seed and adversarial targets,
-    7 862 / 129, but one fixed-subset src outlier (23.6) at 1000 cycles.
+    7 871 / 131, but one fixed-subset src outlier (23.6) at 1000 cycles.
   * **R3-b3-g0** (maximum fairness): 14 140 / 241, fixed-subset
     99.715 % / 1.80.
 
@@ -128,9 +128,9 @@ library; "cells" = mapped gate count, "levels" = `ltp` longest path).
 | R1-b3-g0 | 1 | 3 | `g==0` | 334 | 7 876 | 131 (100 cmos) |
 | **R2-b3-g0** | 2 | 3 | `g==0` | 334 | **11 008** | **186** |
 | R3-b3-g0 | 3 | 3 | `g==0` | 334 | 14 140 | 241 |
-| R1-b3-g01 | 1 | 3 | `g<2` | 334 | 7 862 | 129 |
-| R2-b3-g01 | 2 | 3 | `g<2` | 334 | 10 994 | 184 |
-| R3-b3-g01 | 3 | 3 | `g<2` | 334 | 14 139 | 241 |
+| R1-b3-g01 | 1 | 3 | `g<2` | 334 | 7 871 | 131 |
+| R2-b3-g01 | 2 | 3 | `g<2` | 334 | 10 996 | 184 |
+| R3-b3-g01 | 3 | 3 | `g<2` | 334 | 14 128 | 239 |
 | R1-b2-g01 | 1 | 2 | `g<2` | 234 | 6 734 | 123 |
 | R2-b2-g01 | 2 | 2 | `g<2` | 234 | 9 387 | 170 |
 | R3-b2-g01 | 3 | 2 | `g<2` | 234 | 12 133 | 217 |
@@ -267,7 +267,7 @@ worse.
   all fairness checks pass with margin (uniform 99.818/99.634 %,
   src var 2.24/3.00; fixed-1000 99.667 % / 3.00; patterns 1.93).
 * Use **R1-b3-g01** only when area/depth dominate and the acceptance test is
-  the 50-seed + adversarial battery: 7 876 / 131, src var 4.12/7.27,
+  the 50-seed + adversarial battery: 7 871 / 131, src var 4.12/7.27,
   destination 99.789/99.629.  It has one fixed-subset source outlier (23.6)
   at 1000 cycles.
 * Use **R3-b3-g0** for maximum fixed-subset fairness: 14 140 / 241,

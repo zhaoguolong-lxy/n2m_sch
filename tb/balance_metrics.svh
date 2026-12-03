@@ -181,6 +181,17 @@ task automatic balance_metrics(
 
         $display("BAL dest_all    mean=%8.4f var=%10.4f std=%8.4f cv=%6.3f",
                  dmean, dvar, dstd, dcv);
+        begin : minmax
+            integer dmin, dmax;
+            dmin = dest_total[0];
+            dmax = dest_total[0];
+            for (j = 1; j < ndst; j = j + 1) begin
+                if (dest_total[j] < dmin) dmin = dest_total[j];
+                if (dest_total[j] > dmax) dmax = dest_total[j];
+            end
+            $display("BAL dest_minmax min=%0d max=%0d ratio=%7.3f%%",
+                     dmin, dmax, (dmax > 0) ? 100.0 * dmin / dmax : 100.0);
+        end
         $display("BAL dest_req    mean=%8.4f var=%10.4f std=%8.4f cv=%6.3f",
                  drmean, drvar, drstd, drcv);
         $display("BAL src_total   mean=%8.4f var=%10.4f std=%8.4f cv=%6.3f",

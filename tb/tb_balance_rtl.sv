@@ -5,6 +5,12 @@
 // Python prototype and checks one grant per active source / orthogonal match.
 //=============================================================================
 `timescale 1ns/1ps
+`ifndef BAL2_CW
+`define BAL2_CW 5
+`endif
+`ifndef BAL2_FILL
+`define BAL2_FILL 0
+`endif
 module tb_balance_rtl;
     localparam integer N=10, M=10, NM=100;
 
@@ -35,6 +41,26 @@ module tb_balance_rtl;
     fair_arbiter_shift_comb2 #(.N(N),.M(M),.PTR_RESET(1)) dut (
 `elsif PAR_DUT
     fair_arbiter_balance_par #(.N(N),.M(M),.PTR_RESET(1)) dut (
+`elsif BAL2_DUT
+    fair_arbiter_bal2 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW),.FILL(`BAL2_FILL)) dut (
+`elsif BAL3_DUT
+    fair_arbiter_bal3 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW),.FILL(`BAL2_FILL)) dut (
+`elsif BAL4_DUT
+    fair_arbiter_bal4 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL5_DUT
+    fair_arbiter_bal5 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL5B_DUT
+    fair_arbiter_bal5b #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL6_DUT
+    fair_arbiter_bal6 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL7_DUT
+    fair_arbiter_bal7 #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL7B_DUT
+    fair_arbiter_bal7b #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL7C_DUT
+    fair_arbiter_bal7c #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
+`elsif BAL7D_DUT
+    fair_arbiter_bal7d #(.N(N),.M(M),.PTR_RESET(1),.CW(`BAL2_CW)) dut (
 `elsif BANK_DUT
     fair_arbiter_bank #(.N(N),.M(M),.PTR_RESET(1)) dut (
 `else

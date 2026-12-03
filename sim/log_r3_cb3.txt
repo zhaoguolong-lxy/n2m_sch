@@ -77,4 +77,3 @@ pattern  n=9 dest_mean=99.9821 dest_min=99.8392 srcvar_mean=0.3478 srcvar_max=1.
 === GD RTL checks PASS ===
 tb/tb_gd_rtl.sv:319: $finish called at 1636456000 (1ps)
  1636456000 (1ps)
-sim/run_gd.sh: line 14: round.sv: command not found

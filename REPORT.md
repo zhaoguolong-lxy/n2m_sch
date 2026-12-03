@@ -203,6 +203,27 @@ pattern  n=9    dest_mean=99.9821 dest_min=99.8392 srcvar_mean=0.3478 srcvar_max
 R2-b3-g0 is running in `sim/log_r2_cb3_g0.txt`; its golden trace and the
 1000-cycle fixed spot check already pass.
 
+### 5.4 Explored and rejected (model, 50-100 seeds x 1000 cycles)
+
+| family / tweak | dest mean/min % | src var mean/max | verdict |
+|---|---:|---:|---|
+| rank/window, source rotation `K+1` | 99.836/99.811 | 423/648 | dest perfect, src fails |
+| window + per-source slot pointer | 99.836/99.811 | 455/607 | src fails |
+| move-to-back queue, 3 rounds | 99.678/99.263 | 18.9/27.9 | src fails |
+| hand + 10-bit used mask, 2 rounds | 99.68/99.29 | 34.8/50.6 | src fails |
+| MASK-rot (search) | 99.83/99.81 | 123.8/197.5 | src fails |
+| LRU-6 (search) | 99.83/99.81 | 54/... | src fails |
+| GD with frozen `g` in rounds | 38.5/29.8 | 4656/5998 | dest fails |
+| GD R1 c-only (no `g!=0` tie) | 99.728/99.629 | 2.44/3.54 | fixed dest 99.336 |
+| GD R2 2-bit counters | 99.782/99.629 | 6.88/11.73 | pattern 55 |
+| GD R1 2-bit counters | 99.800/99.629 | 139/250 | fails |
+| GD R2/R3 with plain fill | 99.775/99.623 | 2.29/3.93 | pattern 168.8 |
+| GD with a per-source updated hand | 99.807/99.623 | 3.66/5.78 | passes, but +40 flops/update |
+
+Only the GD family with per-source least-count counters reaches source
+variance below 10; every cheap state-light family is an order of magnitude
+worse.
+
 ## 6. Why the 35-level / 1360-cell target is not reachable
 
 1. **One 10-way selection is already 35 levels.**  `gd_pref10` (the

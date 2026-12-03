@@ -191,8 +191,17 @@ pattern  n=9    dest_mean=99.9267 dest_min=99.5012 srcvar_mean=1.7256 srcvar_max
 The fixed-100-cycle destination min (93.55 %) is quantisation (a one-grant gap
 on a 100-cycle, small-K run); the meaningful convergence check is section 5.2.
 
-R2-b3-g0 and R3-b3-g01 full-corpus logs are `sim/log_r2_cb3_g0.txt` and
-`sim/log_r3_cb3.txt` (filled below when the runs complete).
+R3-b3-g01 (`sim/log_r3_cb3.txt`, 160 400 cycles; all structural checks pass,
+golden trace exact):
+
+```text
+uniform  n=50   dest_mean=99.8145 dest_min=99.6234 srcvar_mean=1.9478 srcvar_max=2.6100
+fixed    n=1023 dest_mean=99.5880 dest_min=96.0784 srcvar_mean=0.0637 srcvar_max=1.4000
+pattern  n=9    dest_mean=99.9821 dest_min=99.8392 srcvar_mean=0.3478 srcvar_max=1.9300
+```
+
+R2-b3-g0 is running in `sim/log_r2_cb3_g0.txt`; its golden trace and the
+1000-cycle fixed spot check already pass.
 
 ## 6. Why the 35-level / 1360-cell target is not reachable
 

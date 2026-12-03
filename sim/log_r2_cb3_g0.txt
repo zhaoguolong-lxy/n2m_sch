@@ -1,0 +1,79 @@
+wrote 1000 cycles
+GD RTL verification: 1082 tests, ROUNDS=2 CB=3 CAND_ALL=1 CAND_ZERO=1
+DBG mask=0fd k=7 cand=3ff gflat=0000080004081000081000001
+UNIFORM 0 dest=99.816 srcvar=2.930
+--- tb/balance_metrics.svh report (uniform seed 0) ---
+BAL dest_all    mean=543.5000 var=    0.2500 std=  0.5000 cv= 0.001
+BAL dest_req    mean=543.5000 var=    0.2500 std=  0.5000 cv= 0.001
+BAL src_total   mean=543.5000 var=  307.4500 std= 17.5343 cv= 0.032
+BAL src_fanout  mean= 10.0000 var=    0.0000
+BAL src_dest_var sum=    2.9300 mean=  0.2930 max=  0.4400
+BAL src_req_var  sum=    2.9300 mean=  0.2930
+BAL dest_src_var sum=   33.6500 mean=  3.3650
+BAL coverage     zero_pairs=0 valid_pairs=100
+UNIFORM 1 dest=100.000 srcvar=1.980
+UNIFORM 2 dest=99.820 srcvar=2.160
+UNIFORM 3 dest=99.811 srcvar=1.640
+UNIFORM 4 dest=100.000 srcvar=1.960
+UNIFORM 5 dest=99.821 srcvar=2.090
+UNIFORM 6 dest=99.821 srcvar=2.930
+UNIFORM 7 dest=99.818 srcvar=1.860
+UNIFORM 8 dest=99.818 srcvar=1.830
+UNIFORM 9 dest=99.818 srcvar=2.260
+UNIFORM 10 dest=99.819 srcvar=2.650
+UNIFORM 11 dest=99.817 srcvar=2.400
+UNIFORM 12 dest=99.821 srcvar=1.960
+UNIFORM 13 dest=99.819 srcvar=2.210
+UNIFORM 14 dest=99.634 srcvar=2.160
+UNIFORM 15 dest=99.818 srcvar=1.840
+UNIFORM 16 dest=99.813 srcvar=1.880
+UNIFORM 17 dest=99.821 srcvar=2.670
+UNIFORM 18 dest=99.819 srcvar=1.610
+UNIFORM 19 dest=99.819 srcvar=2.370
+UNIFORM 20 dest=99.818 srcvar=2.370
+UNIFORM 21 dest=99.818 srcvar=3.000
+UNIFORM 22 dest=99.820 srcvar=2.460
+UNIFORM 23 dest=99.819 srcvar=1.940
+UNIFORM 24 dest=100.000 srcvar=2.700
+UNIFORM 25 dest=99.814 srcvar=2.930
+UNIFORM 26 dest=99.641 srcvar=2.570
+UNIFORM 27 dest=99.820 srcvar=2.200
+UNIFORM 28 dest=99.814 srcvar=2.270
+UNIFORM 29 dest=99.634 srcvar=2.140
+UNIFORM 30 dest=99.822 srcvar=1.960
+UNIFORM 31 dest=99.822 srcvar=2.140
+UNIFORM 32 dest=99.815 srcvar=2.420
+UNIFORM 33 dest=99.820 srcvar=2.050
+UNIFORM 34 dest=99.821 srcvar=1.970
+UNIFORM 35 dest=99.816 srcvar=2.190
+UNIFORM 36 dest=99.815 srcvar=2.440
+UNIFORM 37 dest=99.647 srcvar=2.010
+UNIFORM 38 dest=99.822 srcvar=2.620
+UNIFORM 39 dest=99.820 srcvar=2.210
+UNIFORM 40 dest=99.819 srcvar=2.490
+UNIFORM 41 dest=99.818 srcvar=1.590
+UNIFORM 42 dest=99.822 srcvar=2.170
+UNIFORM 43 dest=100.000 srcvar=2.160
+UNIFORM 44 dest=99.812 srcvar=2.340
+UNIFORM 45 dest=99.819 srcvar=1.930
+UNIFORM 46 dest=99.814 srcvar=2.470
+UNIFORM 47 dest=99.817 srcvar=2.400
+UNIFORM 48 dest=99.820 srcvar=2.080
+UNIFORM 49 dest=99.816 srcvar=2.180
+PATTERN pat_all dest=100.000 dvar=0.000 srcvar=0.000
+PATTERN pat_pair_repeat dest=100.000 dvar=0.000 srcvar=0.000
+PATTERN pat_src1_all dest=100.000 dvar=0.000 srcvar=0.000
+PATTERN pat_odd_even dest=100.000 dvar=0.000 srcvar=0.000
+PATTERN pat_sweep1 dest=100.000 dvar=0.000 srcvar=0.000
+PATTERN pat_sweep5 dest=100.000 dvar=0.000 srcvar=1.000
+PATTERN pat_complement dest=100.000 dvar=0.000 srcvar=1.600
+PATTERN pat_rot_window dest=99.637 dvar=0.400 srcvar=1.000
+PATTERN pat_burst7 dest=99.839 dvar=0.090 srcvar=1.930
+GOLDEN: exact match on 1000 cycles (seed 0)
+
+=== GD RTL summary (ROUNDS=2) ===
+uniform  n=50 dest_mean=99.8184 dest_min=99.6337 srcvar_mean=2.2358 srcvar_max=3.0000 destvar=0.1886
+fixed    n=1023 dest_mean=99.9552 dest_min=96.7213 srcvar_mean=0.4929 srcvar_max=3.0000
+pattern  n=9 dest_mean=99.9418 dest_min=99.6370 srcvar_mean=0.6144 srcvar_max=1.9300
+=== GD RTL checks PASS ===
+tb/tb_gd_rtl.sv:322: $finish called at 1636456000 (1ps)

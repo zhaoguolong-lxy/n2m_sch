@@ -200,8 +200,19 @@ fixed    n=1023 dest_mean=99.5880 dest_min=96.0784 srcvar_mean=0.0637 srcvar_max
 pattern  n=9    dest_mean=99.9821 dest_min=99.8392 srcvar_mean=0.3478 srcvar_max=1.9300
 ```
 
-R2-b3-g0 is running in `sim/log_r2_cb3_g0.txt`; its golden trace and the
-1000-cycle fixed spot check already pass.
+R2-b3-g0 (`sim/log_r2_cb3_g0.txt`, 160 400 cycles; all structural checks pass,
+golden trace exact):
+
+```text
+uniform  n=50   dest_mean=99.8184 dest_min=99.6337 srcvar_mean=2.2358 srcvar_max=3.0000 destvar=0.1886
+fixed    n=1023 dest_mean=99.9552 dest_min=96.7213 srcvar_mean=0.4929 srcvar_max=3.0000
+pattern  n=9    dest_mean=99.9418 dest_min=99.6370 srcvar_mean=0.6144 srcvar_max=1.9300
+=== GD RTL checks PASS ===
+```
+
+The R2 RTL summary is identical to the Python model (99.818/99.634,
+2.236/3.000), confirming the bit-exactness of the fixed-subset/fixed-horizon
+model projections.
 
 ### 5.4 Explored and rejected (model, 50-100 seeds x 1000 cycles)
 
@@ -240,7 +251,7 @@ worse.
 4. **Cheap source-fair alternatives fail.**  Rank/window and pointer policies
    are 1.0-1.2 k cells and 25-35 levels but produce source variance 50-500
    (`scripts/rank_policy.py`, `scripts/winptr_policy.py`); a per-source
-   hand+used-mask prototype (`scripts/hand_policy.py`) still gives 33; a
+   hand+used-mask prototype (`scripts/hand_policy.py`) still gives 34.8; a
    move-to-back queue (`scripts/gd_queue.py`) gives 19.  Only per-source
    service counters reach src var < 10, and the 10-way selection is the cost.
 5. **The gap is 5.8x, not a mapping tweak.**  Removing the hand state and

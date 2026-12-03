@@ -7,19 +7,21 @@ max/min >= 99.5%, low per-source destination variance.
 
 ## Result
 
-**Target status:** the <=35 level target **is met with the SKY130HD
-standard-cell flow** (`dfflibmap -liberty` + `abc -liberty`, no drive-buffer
-insertion): **18,955 cells / 30 logic levels**.  With the generic cmos gate
-mapping used for the earlier 716-level baseline it is still 44 levels, so
-that flow does not meet 35.  The RTL is identical; only the mapping differs.
+**Target status: NOT met under the project's metric.** The project defines
+depth as the longest path in generic Yosys gate levels (`ltp -noff`, see
+`docs/ppa.md` section 8); the target is <=35.  The best design found is
+**44 levels** (23,682 cells), with a best observed 43 levels for the
+pre-area-optimization CW=4 netlist.  Under the SKY130HD standard-cell flow
+the same RTL maps to **18,955 cells / 30 cell levels**, but that is a
+supplementary library-level number, not the project's generic `ltp` metric.
 
 Best design: `rtl/fair_arbiter_bal7.v` + `rtl/bal7_core.v`.
 
 | Property | Value |
 |---|---|
-| **SKY130HD cells / logic levels** | **18,955 / 30** |
-| SKY130HD cells / levels with `-constr` (drive buffers inserted) | 20,556 / 41 (30 logic + 11 buffers) |
-| cmos cells / levels (`synth -noabc; abc -g cmos`) | 23,682 / 44 |
+| **generic cmos cells / levels (`synth -noabc; abc -g cmos`)** | **23,682 / 44** |
+| SKY130HD cells / cell levels (supplementary) | 18,955 / 30 |
+| SKY130HD with `-constr` (drive buffers) | 20,556 / 41 (30 logic + 11 buffers) |
 | cmos cells / levels (`synth; abc -g cmos`, double map) | 23,483 / 45 |
 | noabc cells / levels | 43,507 / 76 |
 | destination max/min, worked 3000-cycle pattern | **100.000%** (1300/1300) |
@@ -35,11 +37,11 @@ grant. 99.814% is the integer +/-1 floor for a 1000-cycle random run
 (5375 grants); the worked pattern is exactly 100%.
 
 The original exact parallel RTL (80941 cells / 716 levels noabc) is replaced
-by a design that is 4.3x smaller in standard-cell area and 24x shallower in
-standard-cell levels, with essentially the same fairness (15.93 vs 15.53
-random-phase source variance).  Under generic cmos mapping the gap to 35 is
-9 levels; under the SKY130HD standard-cell mapping the target is met with 5
-levels of margin.
+by a design that is 3.4x smaller and 16x shallower in the project metric,
+with essentially the same fairness (15.93 vs 15.53 random-phase source
+variance).  The remaining generic-cmos gap is 9 levels.  SKY130HD mapping
+compresses the same netlist to 30 cell levels, which is useful PPA evidence
+but does not change the generic-`ltp` verdict.
 
 ## Variant table
 
@@ -65,7 +67,7 @@ phases (worked pattern 3000 cycles, random active sets 1000 cycles).
 | 10 | bal7c: balanced popcount | 19,970 | 44 | 100% / 99.814% | 18.60 / 21.93 | no measurable depth gain |
 | 11 | bal7d: direct occupied-slot mask | 19,810 | 44 | 100% / 99.814% | 18.60 / 21.93 | no measurable depth gain |
 | 12 | **bal7 final, CW=5** | **23,682** | **44** | **100% / 99.814%** | **18.60 / 15.93** | best generic-cmos fairness/depth |
-| 13 | bal7 CW=5, SKY130HD liberty, no constr | 18,955 | **30** | exact RTL function | 18.60 / 15.93 | **target met** (standard-cell levels; no buffers inserted) |
+| 13 | bal7 CW=5, SKY130HD liberty, no constr | 18,955 | 30 | exact RTL function | 18.60 / 15.93 | supplementary library-level depth, **not** the project `ltp` metric |
 | 14 | bal7 CW=5, SKY130HD liberty + constr | 20,556 | 41 | exact RTL function | 18.60 / 15.93 | 30 logic + 11 drive buffers |
 | 15 | bal7 CW=5, SKY130HD `abc -liberty -fast` | 22,836 | 47 | exact RTL function | 18.60 / 15.93 | worse area and depth |
 
@@ -192,19 +194,21 @@ vvp sim/bal7.vvp
 # generic cmos synthesis / depth
 bash synth/run_bal7.sh 5
 
-# SKY130HD standard-cell synthesis / logic levels (target: 30)
+# SKY130HD standard-cell synthesis / cell levels (supplementary, not the
+# project's generic-ltp target metric)
 bash synth/run_bal7_sky130.sh
 ```
 
-Final note: the target is **met under the SKY130HD standard-cell mapping**
-(30 levels, 18,955 cells) and **not met under generic cmos mapping** (44
-levels; best observed 43 with the pre-area-optimization bal7 CW=4 netlist).
-The design meets the destination balance requirement exactly (window tiling)
-and keeps source variance essentially equal to the exact algorithm (15.93 vs
-15.53), while reducing the original 716-level noabc design to 76 noabc / 44
-cmos / 30 SKY130 levels.
+Final note: the target is **not met** under the project's generic-`ltp`
+metric: 44 levels (best observed 43 with the pre-area-optimization bal7 CW=4
+netlist) versus <=35.  The design does meet the destination balance
+requirement exactly (window tiling) and keeps source variance essentially
+equal to the exact algorithm (15.93 vs 15.53), while reducing the original
+716-level noabc design to 76 noabc / 44 cmos levels.
 
-The generic-cmos gap is a mapping effect: the cmos library has only 2-4 input
-gates, while SKY130HD provides AOI/OAI/majority cells that collapse the
-counter comparator, popcount and matching cones.  No RTL change was made
+The SKY130HD flow maps the same RTL to 30 cell levels / 18,955 cells; this is
+reported as supplementary PPA because the project metric is generic Yosys
+`ltp`.  The generic-cmos gap is a mapping effect: the cmos library has only
+2-4 input gates, while SKY130HD provides AOI/OAI/majority cells that collapse
+the counter comparator, popcount and matching cones.  No RTL change was made
 between the 44-level and 30-level results.

@@ -2,7 +2,7 @@
 # Synthesize the arbiter and print PPA statistics.
 # Requires oss-cad-suite bin/lib on PATH (DLLs).
 #
-# Usage: bash synth/run_synth.sh [fast|fair|sky130]
+# Usage: bash synth/run_synth.sh [fast|fair|balance|shift|sky130]
 #   fast   - default replicate/bank top, generic yosys mapping
 #   fair   - iSLIP first pass + WFA fill variant, generic mapping
 #   sky130 - default bank top, SKY130HD cell mapping + ABC timing
@@ -29,12 +29,20 @@ case "$MODE" in
         MODULE=fair_arbiter_fair
         SRC="rtl/wfa_core.v rtl/fair_arbiter_fair.v"
         ;;
+    balance)
+        MODULE=fair_arbiter_balance
+        SRC="rtl/balance_core.v rtl/fair_arbiter_balance.v"
+        ;;
+    shift)
+        MODULE=fair_arbiter_shift
+        SRC="rtl/shift_balance_core.v rtl/fair_arbiter_shift.v"
+        ;;
     sky130)
         MODULE=fair_arbiter
         SRC="rtl/wfa_core.v rtl/fair_arbiter.v"
         ;;
     *)
-        echo "usage: $0 [fast|fair|sky130]" >&2
+        echo "usage: $0 [fast|fair|balance|shift|sky130]" >&2
         exit 2
         ;;
 esac

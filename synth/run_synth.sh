@@ -5,6 +5,8 @@
 # Usage: bash synth/run_synth.sh [fast|fair|balance|shift|sky130]
 #   fast   - default replicate/bank top, generic yosys mapping
 #   fair   - iSLIP first pass + WFA fill variant, generic mapping
+#   comb22 - best exact all-destination balance top (rtl/fair_arbiter_shift_comb22.v)
+#   comb26 - exact balance top with balanced valid tree (alternative mapping)
 #   sky130 - default bank top, SKY130HD cell mapping + ABC timing
 #
 # Environment:
@@ -37,12 +39,20 @@ case "$MODE" in
         MODULE=fair_arbiter_shift
         SRC="rtl/shift_balance_core.v rtl/fair_arbiter_shift.v"
         ;;
+    comb22)
+        MODULE=fair_arbiter_shift_comb22
+        SRC="rtl/shift_balance_core_comb22.v rtl/fair_arbiter_shift_comb22.v"
+        ;;
+    comb26)
+        MODULE=fair_arbiter_shift_comb26
+        SRC="rtl/shift_balance_core_comb26.v rtl/fair_arbiter_shift_comb26.v"
+        ;;
     sky130)
         MODULE=fair_arbiter
         SRC="rtl/wfa_core.v rtl/fair_arbiter.v"
         ;;
     *)
-        echo "usage: $0 [fast|fair|balance|shift|sky130]" >&2
+        echo "usage: $0 [fast|fair|balance|shift|comb22|comb26|sky130]" >&2
         exit 2
         ;;
 esac

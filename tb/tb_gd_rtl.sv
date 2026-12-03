@@ -25,7 +25,10 @@
 `define GD_CAND_ALL 1
 `endif
 `ifndef GD_CB
-`define GD_CB 2
+`define GD_CB 3
+`endif
+`ifndef GD_CAND_ZERO
+`define GD_CAND_ZERO 1
 `endif
 
 module tb_gd_rtl;
@@ -51,7 +54,7 @@ module tb_gd_rtl;
 
     `include "tb/balance_metrics.svh"
 
-    gd_core #(.ROUNDS(ROUNDS), .CB(`GD_CB), .CAND_ALL(`GD_CAND_ALL)) dut (
+    gd_core #(.ROUNDS(ROUNDS), .CB(`GD_CB), .CAND_ALL(`GD_CAND_ALL), .CAND_ZERO(`GD_CAND_ZERO)) dut (
         .clk(clk), .rst_n(rst_n), .i_active(active), .o_grant(grant),
         .o_src_vld(src_vld), .o_dst_vld(dst_vld), .o_k(k_out),
         .o_g_dbg(g_dbg), .o_hand_dbg(hand_dbg)
@@ -239,8 +242,8 @@ module tb_gd_rtl;
         if (ntests_run > ntest) ntests_run = ntest;
         gfd = $fopen("sim/gd_golden.txt", "r");
         gerr = 0;
-        $display("GD RTL verification: %0d tests, ROUNDS=%0d CB=%0d CAND_ALL=%0d",
-                 ntest, ROUNDS, `GD_CB, `GD_CAND_ALL);
+        $display("GD RTL verification: %0d tests, ROUNDS=%0d CB=%0d CAND_ALL=%0d CAND_ZERO=%0d",
+                 ntest, ROUNDS, `GD_CB, `GD_CAND_ALL, `GD_CAND_ZERO);
         for (t = 0; t < ntests_run; t = t + 1) begin
             read_test_header(name, len);
             reset_all();

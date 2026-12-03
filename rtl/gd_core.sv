@@ -23,7 +23,8 @@
 module gd_core #(
     parameter integer ROUNDS = 3,
     parameter integer CB = 2,        // counter bits: 2 or 3
-    parameter integer CAND_ALL = 1   // 1 = g<2, fall back to all if too few
+    parameter integer CAND_ALL = 1,  // fall back to all if |C| < K
+    parameter integer CAND_ZERO = 1  // 1 = C={g==0}, 0 = C={g<2}
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -56,8 +57,13 @@ module gd_core #(
 
     wire [9:0] gbase;
     generate
-        for (j = 0; j < 10; j = j + 1)
-            assign gbase[j] = ~g_q[j][2] & ~g_q[j][1];
+        if (CAND_ZERO) begin : g_zero
+            for (j = 0; j < 10; j = j + 1)
+                assign gbase[j] = ~g_q[j][2] & ~g_q[j][1] & ~g_q[j][0];
+        end else begin : g_one
+            for (j = 0; j < 10; j = j + 1)
+                assign gbase[j] = ~g_q[j][2] & ~g_q[j][1];
+        end
     endgenerate
     wire [3:0] nbase;
     gd_popcount10 u_nb (.b(gbase), .n(nbase));

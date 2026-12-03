@@ -26,8 +26,20 @@ def trace(seq, cfg):
         k = len(act)
         if k == 0:
             continue
-        cand = [j for j in range(M) if g[j] <= 1]
-        if len(cand) < k:
+        cmode = cfg.get("cand", "g01all")
+        if cmode == "g0all":
+            base = [j for j in range(M) if g[j] == 0]
+            cand = base if len(base) >= k else list(range(M))
+        elif cmode == "g0":
+            base = [j for j in range(M) if g[j] == 0]
+            cand = base
+            while len(cand) < k:
+                nxt = min(g[j] for j in range(M) if j not in cand)
+                cand += [j for j in range(M) if g[j] == nxt and j not in cand]
+        elif cmode == "g01all":
+            base = [j for j in range(M) if g[j] <= 1]
+            cand = base if len(base) >= k else list(range(M))
+        else:
             cand = list(range(M))
         free = set(cand)
         unmatched = set(act)
@@ -72,7 +84,8 @@ if __name__ == "__main__":
     cfg = {"bits": int(sys.argv[2]) if len(sys.argv) > 2 else 3,
            "rounds": int(sys.argv[1]) if len(sys.argv) > 1 else 1,
            "arb": "global", "fill": "g", "norm": "sub1", "score": "g1",
-           "cand": "g01all", "tie": "fix7"}
+           "cand": sys.argv[3] if len(sys.argv) > 3 else "g0all",
+           "tie": "fix7"}
     seq = gen_uniform(0, 1000)
     rows = trace(seq, cfg)
     with open("sim/gd_golden.txt", "w") as f:

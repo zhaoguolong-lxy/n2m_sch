@@ -15,6 +15,7 @@ module gd_arbiter #(
     parameter integer ROUNDS = 1,
     parameter integer CB = 3,
     parameter integer CAND_ALL = 1,
+    parameter integer CAND_ZERO = 1,
     parameter integer PTR_RESET = 1
 ) (
     input  wire              clk,
@@ -41,7 +42,7 @@ module gd_arbiter #(
             assign active[i] = |i_src_dest_req[i];
     endgenerate
 
-    gd_core #(.ROUNDS(ROUNDS), .CB(CB), .CAND_ALL(CAND_ALL)) u_core (
+    gd_core #(.ROUNDS(ROUNDS), .CB(CB), .CAND_ALL(CAND_ALL), .CAND_ZERO(CAND_ZERO)) u_core (
         .clk(clk), .rst_n(rst_n), .i_active(active), .o_grant(core_grant),
         .o_src_vld(core_sv), .o_dst_vld(core_dv), .o_k(k),
         .o_g_dbg(g_dbg), .o_hand_dbg(hand_dbg)

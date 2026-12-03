@@ -11,11 +11,14 @@ BASE = {"bits": 3, "rounds": 1, "slack": 1, "arb": "global",
         "tie": "fix7", "gfreeze": 0}
 
 VARIANTS = [
-    ("R1-b3-fix7", {}),
-    ("R2-b3-fix7", {"rounds": 2}),
-    ("R3-b3-fix7", {"rounds": 3}),
-    ("R1-b2-fix7", {"bits": 2}),
-    ("R2-b2-fix7", {"bits": 2, "rounds": 2}),
+    ("R1-b3-g0", {"cand": "g0all"}),
+    ("R2-b3-g0", {"cand": "g0all", "rounds": 2}),
+    ("R3-b3-g0", {"cand": "g0all", "rounds": 3}),
+    ("R1-b3-g01", {}),
+    ("R2-b3-g01", {"rounds": 2}),
+    ("R3-b3-g01", {"rounds": 3}),
+    ("R1-b2-g01", {"bits": 2}),
+    ("R2-b2-g01", {"bits": 2, "rounds": 2}),
     ("R1-b3-hand", {"tie": "hand"}),
     ("R3-b3-hand", {"rounds": 3, "tie": "hand"}),
 ]

@@ -14,3 +14,6 @@ docs/superpowers/
 __pycache__/
 *.pyc
 .DS_Store
+
+# ---- GD calibration logs (large) ----
+synth/log_*.txt

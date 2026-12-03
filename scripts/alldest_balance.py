@@ -192,6 +192,54 @@ def worked_example():
             print(f"    cycle {step[0]}: active={step[1]} window={step[2]} assign={step[3]}")
 
 
+def random_bench(seeds=50, cycles=1000):
+    """Random source counts and subsets: uniform K, probability, bursts."""
+    import random
+    import statistics
+
+    def make_seq(seed, mode):
+        rnd = random.Random(seed)
+        seq = []
+        if mode == "uniformK":
+            for _ in range(cycles):
+                k = rnd.randint(1, N)
+                comb = rnd.sample(range(N), k)
+                seq.append(sum(1 << i for i in comb))
+        elif mode == "prob":
+            p = rnd.choice([0.1, 0.25, 0.5, 0.75, 0.9])
+            for _ in range(cycles):
+                seq.append(sum(1 << i for i in range(N) if rnd.random() < p))
+        else:  # burst
+            i = 0
+            while i < cycles:
+                k = rnd.randint(1, N)
+                active = sum(1 << x for x in rnd.sample(range(N), k))
+                length = rnd.randint(1, 100)
+                for _ in range(min(length, cycles - i)):
+                    seq.append(active)
+                i += length
+        return seq
+
+    print("\n== random active-set benchmark (50 seeds x 1000 cycles) ==")
+    for mode in ("uniformK", "prob", "burst"):
+        print(f"  mode={mode}")
+        for name, fn in (
+            ("WFA", lambda s: run_wfa(s)),
+            ("WINDOW", lambda s: run_window(s)),
+            ("WIN-DEF", lambda s: run_window_deficit(s)[0]),
+        ):
+            dvs, svs = [], []
+            for seed in range(seeds):
+                cnt = fn(make_seq(seed, mode))
+                dv, sv = metrics(cnt, all_valid())
+                dvs.append(dv)
+                svs.append(sv)
+            print(f"    {name:8s} dest_var mean/max="
+                  f"{statistics.mean(dvs):8.2f}/{max(dvs):8.2f}  "
+                  f"src_dest_var mean/max={statistics.mean(svs):8.2f}/{max(svs):8.2f}")
+
+
 if __name__ == "__main__":
     main()
     worked_example()
+    random_bench()

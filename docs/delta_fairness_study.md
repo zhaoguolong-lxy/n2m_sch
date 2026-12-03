@@ -16,6 +16,9 @@ The short answer is:
   after `delta`, so wide gaps between requested destinations receive
   proportionally more grants.  In the current round-held schedule the whole
   gap vector is invariant, and a unit gap makes exact equality impossible.
+- **All active sources requesting all destinations, with a fixed active set**:
+  the current WFA schedule is already exact: every active source visits every
+  destination equally.  This is the important distinction from sparse masks.
 - **Strict per-port or max-min fairness** under arbitrary multi-source traffic
   needs per-port state (iSLIP pointers, age, deficit counters) and is outside
   what a single global `delta` can represent.
@@ -325,6 +328,150 @@ unchanged.  Multi-source cycles keep the legacy every-cycle `+1`, because
   not directly apply.  The default regression covers N>M for maximality, not
   for this fairness property.
 
+### 4.5 Balance metrics
+
+`tb/tb_balance.sv` and `tb/balance_metrics.svh` add count-based metrics so
+different schedules can be compared without relying only on min/max.  Let
+`g[i][j]` be the number of grants from source i to destination j over the
+measurement window.
+
+**Destination load (metric 1).**  For each destination, total grants:
+
+```text
+D[j] = sum_i g[i][j]
+```
+
+Then report the mean and population variance of the M values `D[j]`:
+
+```text
+dest_mean = (1/M) sum_j D[j]
+dest_var  = (1/M) sum_j (D[j] - dest_mean)^2
+dest_std  = sqrt(dest_var)
+dest_cv   = dest_std / dest_mean
+```
+
+`dest_all` includes all M destinations, including unrequested ones (zeros are
+part of the balance).  `dest_req` repeats the calculation over only the
+destinations requested by at least one source, which is more useful when
+comparing masks of different sizes.
+
+**Source fan-out (metric 2).**  For each source, the number of distinct
+destinations it actually reached:
+
+```text
+F[i] = |{ j : g[i][j] > 0 }|
+src_fanout_mean = (1/N) sum_i F[i]
+src_fanout_var  = (1/N) sum_i (F[i] - mean)^2
+```
+
+**Per-source destination variance.**  For each source, take its M destination
+counts and compute their variance; sum the N variances:
+
+```text
+V[i] = (1/M) sum_j (g[i][j] - S[i]/M)^2
+src_dest_var_sum  = sum_i V[i]
+src_dest_var_mean = src_dest_var_sum / N
+src_dest_var_max  = max_i V[i]
+```
+
+`src_req_var` is the same but restricts the variance to the destinations that
+source actually requested; this is the cleanest gap-fairness metric for sparse
+masks (unrequested zeros do not inflate it).
+
+**Symmetric and coverage metrics.**  `src_total_var` is the variance of the N
+source totals `S[i] = sum_j g[i][j]`.  `dest_src_var` is the sum over
+destinations of the variance of the grants from the sources that requested
+that destination; it is the destination-side counterpart of `src_dest_var`
+and is useful for multi-source patterns.  `zero_pairs` counts requested
+source-destination pairs with zero grants.
+
+The dedicated 10x10 test runs 1000 cycles per scenario.  Representative values
+from the current default:
+
+| Scenario | dest_all var | dest_req var | src_fanout var | src_dest_var sum | src_req_var sum |
+|---|---:|---:|---:|---:|---:|
+| K=10, all destinations | 0 | 0 | 0 | 0 | 0 |
+| K=10, first five | 30000 | 40000 | 0 | 3000 | 4000 |
+| K=10, {0,1,9} | 56000 | 108888.9 | 0 | 5600 | 10888.9 |
+| K=5, first five | 30000 | 40000 | 0 | 6000 | 8000 |
+| K=1, {0,1,9} | 56000 | 108888.9 | 0 | 56000 | 108888.9 |
+| K=10, even destinations | 10000 | 0 | 0 | 1000 | 0 |
+
+The zero `src_fanout_var` means every source reached the same number of
+distinct destinations; it does not mean the counts are equal.  The
+`src_req_var` column exposes the gap imbalance directly: even destinations
+have uniform gaps and score zero, while `{0,1,9}` has a unit-gap pair and a
+large variance.  These metrics are raw-count dependent on window length; use
+CV when comparing different lengths or loads.
+
+
+### 4.6 All-destination active sets (the current target)
+
+The metrics in Section 4.5 matter most for the actual target stimulus:
+
+```text
+a source is either inactive, or it requests ALL M destinations.
+```
+
+**Fixed active set.**  `tb/tb_alldest_active.sv` exhaustively drives all
+`2^10 - 1 = 1023` nonempty active-source subsets for 20 cycles.  For every
+subset and every active source-destination pair it checks exactly
+`20/M = 2` grants.  RTL result:
+
+```text
+1023/1023 PASS, max deviation = 0
+```
+
+Equivalently, for a fixed active set, all four count metrics are exactly zero:
+destination total variance, source total variance, source fan-out variance,
+and the summed per-source destination variance.  This is stronger than a
+"roughly equal" result: the fixed-active-set WFA schedule is a Latin
+rectangle, not just a low-variance schedule.  No `a_ptr` or `g_ptr` is needed
+for this case.
+
+**Changing active set.**  When the active-source set changes cycle by cycle,
+the global `delta` no longer guarantees a Latin rectangle.  Two RTL/model
+measurements at 1000 cycles:
+
+| Stimulus | dest_all variance | dest_all CV | src_dest_var sum |
+|---|---:|---:|---:|
+| random active mask, seed 3 | 389.49 | 0.039 | 222.09 |
+| random active mask, seed 5 | 311.24 | 0.035 | 210.26 |
+
+That is close but not a guarantee.  The adversarial case is decisive: choose
+one active source per cycle so that the WFA always grants destination 0.  With
+one source active per cycle, all destinations are requested, yet the current
+WFA gives:
+
+```text
+dest0 = 1000, all other destinations = 0
+dest variance = 90000
+```
+
+So the current WFA has **no global destination guarantee under arbitrary
+active-set changes**.  The fixed-set result is exact, but it does not extend to
+an adversarial changing set.
+
+**Algorithmic fix if dynamic changes must be guaranteed.**  A global
+destination token works even when the active set changes:
+
+```text
+dp = next destination
+K = number of active sources
+each cycle grant the window dp, dp+1, ..., dp+K-1
+dp = (dp + K) mod M
+```
+
+The selected destinations are consecutive windows whose lengths sum to the
+number of grants, so every destination receives either floor(G/M) or
+ceil(G/M) grants after G total grants, independent of the active-set sequence.
+The model gives destination variance 0 in the adversarial case above (each
+destination exactly 100) versus 90000 for the WFA.  The remaining issue is
+assigning the K window slots to active sources so that the per-source
+destination variance also stays low; a rotating slot assignment is needed
+there.  This is the right direction if "one source or many, changing
+arbitrarily" is a hard requirement.
+
 ## 5. Practical rules
 
 1. **All destinations, single-source round-robin, K=1..10**: use
@@ -348,6 +495,13 @@ unchanged.  Multi-source cycles keep the legacy every-cycle `+1`, because
 6. **Fixed step/hold shortcuts**: a fixed step requires `gcd(K*S,P)=1`; a
    fixed hold requires H to match K.  Neither is universal.  For P even and K
    even, no history-free per-source delta rule works at all (Section 3.3).
+7. **All-destination, fixed active set**: the current WFA is already exact;
+   do not add per-port state for this case.
+8. **All-destination, arbitrary active-set changes**: use a global
+   destination token/window if global destination balance is a hard
+   guarantee; the current `delta` schedule is not sufficient.  If per-source
+   destination variance is also hard, pair the window with a rotating slot
+   assignment.
 
 ## 6. Test lesson
 
@@ -369,8 +523,12 @@ The directed regressions now close those gaps:
 - `tb/tb_alt_src.sv`: K=1..10, all phases, all destinations, equal-count
   check.
 - `tb/tb_alt_mask.sv`: K=1..10, all phases, six masks, coverage/no-zero check.
+- `tb/tb_alldest_active.sv`: all 1023 nonempty fixed active subsets, all-
+  destination requests, exact per-pair balance check.
 - `scripts/delta_fairness_model.py`: reproduces the fixed-step/hold/round
   model, the sparse gap table, and the even-P parity check.
+- `scripts/alldest_balance.py`: fixed-subset / random / adversarial all-
+  destination model and the destination-token comparison.
 
 Reproduce the study:
 
@@ -378,10 +536,12 @@ Reproduce the study:
 python scripts/delta_fairness_model.py
 iverilog -g2012 -s tb_alt_src -o /tmp/alt_src.vvp   rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alt_src.sv && vvp /tmp/alt_src.vvp
 iverilog -g2012 -s tb_alt_mask -o /tmp/alt_mask.vvp   rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alt_mask.sv && vvp /tmp/alt_mask.vvp
+iverilog -g2012 -s tb_balance -o /tmp/balance.vvp   rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_balance.sv && vvp /tmp/balance.vvp
 ```
 
-The full regression (`bash sim/run_all.sh`, 14 steps) also includes both
-directed tests.
+The full regression (`bash sim/run_all.sh`, 17 steps) also includes both
+directed tests, the balance-metrics test, and the all-destination active-set
+sweep.
 
 ## 7. References
 

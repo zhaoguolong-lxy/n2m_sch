@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""All-destination global-balance study for the 10x10 WFA.
+
+Stimulus: each active source requests ALL destinations.  We compare:
+
+  WFA      - rotating-delta wavefront matching (the current default)
+  WINDOW   - global destination token: each cycle grant the next K
+             destinations, where K is the number of active sources
+
+The WINDOW schedule guarantees global destination balance even when the
+active-source set changes arbitrarily.  The WFA is perfect for a fixed active
+set (see the all-subset check) but not for an adversarial changing set.
+"""
+import itertools
+
+N = M = 10
+P = 10
+
+
+def wfa_all(active, delta):
+    """Grants for the all-destination request matrix and active-source mask."""
+    req = [[0] * M for _ in range(N)]
+    for i in range(N):
+        if (active >> i) & 1:
+            req[i] = [1] * M
+    reqw = [[0] * P for _ in range(P)]
+    for i in range(N):
+        for j in range(M):
+            reqw[i][(j - delta) % P] = req[i][j]
+    rf = [1] * P
+    cf = [1] * P
+    g = [[0] * M for _ in range(N)]
+    for d in range(P):
+        for i in range(P):
+            J = (i + d) % P
+            if reqw[i][J] and rf[i] and cf[J]:
+                j = (J + delta) % P
+                if i < N and j < M:
+                    g[i][j] = 1
+                rf[i] = 0
+                cf[J] = 0
+    return g
+
+
+def run_wfa(active_seq):
+    cnt = [[0] * M for _ in range(N)]
+    for t, active in enumerate(active_seq):
+        g = wfa_all(active, t % P)
+        for i in range(N):
+            for j in range(M):
+                cnt[i][j] += g[i][j]
+    return cnt
+
+
+def run_window(active_seq):
+    """Global destination token + active-source order."""
+    cnt = [[0] * M for _ in range(N)]
+    dp = 0
+    for active in active_seq:
+        act = [i for i in range(N) if (active >> i) & 1]
+        k = len(act)
+        if k == 0:
+            continue
+        q = min(k, M)
+        for r in range(q):
+            cnt[act[r]][(dp + r) % M] += 1
+        dp = (dp + q) % M
+    return cnt
+
+
+def metrics(cnt, valid):
+    dest = [0] * M
+    vals = []
+    for i in range(N):
+        for j in range(M):
+            if valid[i][j]:
+                dest[j] += cnt[i][j]
+                vals.append(cnt[i][j])
+    dm = sum(dest) / M
+    dvar = sum((x - dm) ** 2 for x in dest) / M
+    sv = 0.0
+    for i in range(N):
+        row = [cnt[i][j] for j in range(M) if valid[i][j]]
+        if len(row) > 1:
+            m = sum(row) / len(row)
+            sv += sum((x - m) ** 2 for x in row) / len(row)
+    return dvar, sv
+
+
+def all_valid():
+    return [[1] * M for _ in range(N)]
+
+
+def main():
+    print("== fixed active set: all 1023 nonempty subsets, 10-cycle period ==")
+    worst_d = 0.0
+    worst_s = 0.0
+    bad = 0
+    for k in range(1, N + 1):
+        for comb in itertools.combinations(range(N), k):
+            active = sum(1 << i for i in comb)
+            cnt = run_wfa([active] * P)
+            dv, sv = metrics(cnt, all_valid())
+            worst_d = max(worst_d, dv)
+            worst_s = max(worst_s, sv)
+            bad += (dv != 0.0 or sv != 0.0)
+    print(f"  subsets=1023 bad={bad} max_dest_var={worst_d:.3f} "
+          f"max_src_dest_var_sum={worst_s:.3f}")
+
+    print("\n== adversarial changing active set (force destination 0) ==")
+    seq = []
+    for t in range(1000):
+        active = 1
+        for s in range(N):
+            g = wfa_all(1 << s, t % P)
+            if g[s][0]:
+                active = 1 << s
+                break
+        seq.append(active)
+    for name, fn in (("WFA", run_wfa), ("WINDOW", run_window)):
+        cnt = fn(seq)
+        dv, sv = metrics(cnt, all_valid())
+        dest = [sum(cnt[i][j] for i in range(N)) for j in range(M)]
+        print(f"  {name:6s} dest_var={dv:10.3f} src_dest_var_sum={sv:11.3f} "
+              f"dest0={dest[0]} dest_minmax={min(dest)}/{max(dest)}")
+
+    print("\n== random changing active set, 1000 cycles ==")
+    for seed in (3, 5):
+        rnd = __import__("random").Random(seed)
+        seq = []
+        for _ in range(1000):
+            seq.append(sum((1 << i) for i in range(N) if rnd.getrandbits(1)))
+        for name, fn in (("WFA", run_wfa), ("WINDOW", run_window)):
+            cnt = fn(seq)
+            dv, sv = metrics(cnt, all_valid())
+            print(f"  seed={seed} {name:6s} dest_var={dv:8.3f} "
+                  f"src_dest_var_sum={sv:9.3f}")
+
+
+if __name__ == "__main__":
+    main()

@@ -6,7 +6,7 @@ WFA 对**已覆盖的单源轮询模式**提供相对公平：稀疏掩码按对
 
 **硬保证：每拍都是极大匹配（maximal matching），对任意 N/M 都成立。** 只要某个请求 `(i,j)` 的源 i 和目的 j 都空闲却没有被调度，就是错误——本设计不允许这种情况。10x10、N<M、N>M、非 2 的幂全部覆盖；默认回归上限为 10x10。
 
-**验证汇总**：17 种配置 / 192,857 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过；交替单源公平测试（K=1..10 源、所有起始相位、× 10 目的 × 1000 拍）每个源到每个目的接近均匀；稀疏目的掩码覆盖测试（K=1..10、所有相位、6 种掩码、每种 200 拍）保证每个请求对至少被选中一次，计数按对角线间隔加权。算法推导、不可行性证明和适用边界见 [docs/delta_fairness_study.md](docs/delta_fairness_study.md)。可选 fair 变体仍保留严格公平测试 24/24。
+**验证汇总**：17 种配置 / 192,857 项检查全部通过；11 种 N/M 配置（2x2 ... 10x10，含 3 个 10x10 变体）每种 773 拍，0 非极大拍、0 浪费对、0 正交违规；长跑随机 soak（3 种配置，最大 10x10，× 1500 拍带随机反压，另加 10x10 × 20,000 拍 / 720,096 个请求瞬间）0 非极大拍、0 不变量违规；WFA 算法级脚本 94,475 例（小规模穷举 + 2..16 全形状 + 所有 δ）0 失败；WFA 相对公平由 `tb/tb_jain.sv` 实测（随机 Jain 0.821-0.887 src / 0.805-0.871 dst，K-regular 1.000）；复位 / X 态检查通过；交替单源公平测试（K=1..10 源、所有起始相位、× 10 目的 × 1000 拍）每个源到每个目的接近均匀；稀疏目的掩码覆盖测试（K=1..10、所有相位、6 种掩码、每种 200 拍）保证每个请求对至少被选中一次，计数按对角线间隔加权；均衡性指标测试（10x10、6 种场景 × 1000 拍）输出目的总数方差、每源目的计数方差、源扇出方差和覆盖数。针对实际的“每个活跃源请求全部目的”激励，1023 个非空固定活跃源子集全部通过，20 拍内每个活跃源-目的对恰好 2 次、最大偏差 0。任意逐拍变化的活跃源集合不受单 WFA 保证；对抗反例和目的令牌替代方案见 [docs/delta_fairness_study.md](docs/delta_fairness_study.md)。可选 fair 变体仍保留严格公平测试 24/24。
 
 [English](README.md) · [WFA 电路图](diagram/circuit/README.md) · [δ 公平性研究](docs/delta_fairness_study.md) · [旧 iSLIP 方案图](diagram/fair_arbiter_scheme.svg)
 
@@ -120,9 +120,13 @@ tb/tb_perf.sv               吞吐基准
 tb/tb_x_check.sv            复位 / X 态检查
 tb/tb_alt_src.sv            交替单源公平测试（全目的）
 tb/tb_alt_mask.sv           交替单源稀疏掩码覆盖测试
+tb/tb_balance.sv            均衡性指标（方差 / CV / 扇出 / 覆盖）
+tb/tb_alldest_active.sv     全目的固定活跃源子集扫描（1023 个 mask）
+tb/balance_metrics.svh      可复用的 10x10 均衡性指标 task
 scripts/verify_wfa.py       WFA 算法级穷举极大性 / 正交性验证
 scripts/fairness_compare.py  多源 Jain 模型：WFAx1/x2/x4 vs fair
 scripts/delta_fairness_model.py  δ 公平性模型 / 奇偶性 / 间隔分析
+scripts/alldest_balance.py      全目的固定/对抗/窗口模型
 scripts/queue_drain.py      共享队列排空模型（窗口扫描）
 scripts/verify_maximal.py   旧 iSLIP+fill 参考实现的同类验证
 diagram/circuit/            WFA 电路级 PNG 方案图（总 / 分）

@@ -12,57 +12,68 @@ cd "$ROOT"
 
 mkdir -p sim
 
-echo "=== 1/14 main regression (17 configs, 17 scenarios) ==="
+echo "=== 1/17 main regression (17 configs, 17 scenarios) ==="
 iverilog -g2012 -Wall -s tb_top -o sim/sim.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_fair_arbiter.sv
 vvp sim/sim.vvp
 
-echo "=== 2/14 fair-variant main regression (17 configs, iSLIP first + WFA fill) ==="
+echo "=== 2/17 fair-variant main regression (17 configs, iSLIP first + WFA fill) ==="
 iverilog -g2012 -Wall -DFAIR_DUT -s tb_top -o sim/sim_fair.vvp rtl/wfa_core.v rtl/fair_arbiter_fair.v tb/tb_fair_arbiter.sv
 vvp sim/sim_fair.vvp
 
-echo "=== 3/14 fair-variant strict fairness ==="
+echo "=== 3/17 fair-variant strict fairness ==="
 iverilog -g2012 -Wall -s tb_fairness_fair_top -o sim/fairness_fair.vvp rtl/wfa_core.v rtl/fair_arbiter_fair.v tb/tb_fairness_fair.sv
 vvp sim/fairness_fair.vvp
 
-echo "=== 4/14 maximality sweep (11 shapes, max 10x10, random/adversarial) ==="
+echo "=== 4/17 maximality sweep (11 shapes, max 10x10, random/adversarial) ==="
 iverilog -g2012 -Wall -s tb_maximal_top -o sim/maximal.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_maximal.sv
 vvp sim/maximal.vvp
 
-echo "=== 5/14 randomized soak (3 shapes, max 10x10, with backpressure) ==="
+echo "=== 5/17 randomized soak (3 shapes, max 10x10, with backpressure) ==="
 iverilog -g2012 -Wall -s tb_soak_top -o sim/soak.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
 vvp sim/soak.vvp
 
-echo "=== 6/14 10x10 20k-cycle soak (default config) ==="
+echo "=== 6/17 10x10 20k-cycle soak (default config) ==="
 iverilog -g2012 -Wall -s tb_soak10_top -o sim/soak10.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_soak.sv
 vvp sim/soak10.vvp
 
-echo "=== 7/14 reset / X-state checks ==="
+echo "=== 7/17 reset / X-state checks ==="
 iverilog -g2012 -s tb_x_check -o sim/xcheck.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_x_check.sv
 vvp sim/xcheck.vvp
 
-echo "=== 8/14 throughput benchmark (WFA, long run) ==="
+echo "=== 8/17 throughput benchmark (WFA, long run) ==="
 iverilog -g2012 -Wall -s tb_perf_top -o sim/perf.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_perf.sv
 vvp sim/perf.vvp
 
-echo "=== 9/14 exhaustive algorithm-level WFA check ==="
+echo "=== 9/17 exhaustive algorithm-level WFA check ==="
 python scripts/verify_wfa.py
 
-echo "=== 10/14 multi-source fairness model (WFA vs fair) ==="
+echo "=== 10/17 multi-source fairness model (WFA vs fair) ==="
 python scripts/fairness_compare.py
 
-echo "=== 11/14 multi-source Jain on the RTL (default bank) ==="
+echo "=== 11/17 multi-source Jain on the RTL (default bank) ==="
 iverilog -g2012 -s tb_jain_top -o sim/jain.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_jain.sv
 vvp sim/jain.vvp
 
-echo "=== 12/14 shared-queue drain model (window sweep) ==="
+echo "=== 12/17 shared-queue drain model (window sweep) ==="
 python scripts/queue_drain.py
 
-echo "=== 13/14 alternating single-source fairness (K=1..10, all phases) ==="
+echo "=== 13/17 alternating single-source fairness (K=1..10, all phases) ==="
 iverilog -g2012 -s tb_alt_src -o sim/alt_src.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alt_src.sv
 vvp sim/alt_src.vvp
 
-echo "=== 14/14 alternating single-source sparse-mask coverage (K=1..10, all phases) ==="
+echo "=== 14/17 alternating single-source sparse-mask coverage (K=1..10, all phases) ==="
 iverilog -g2012 -s tb_alt_mask -o sim/alt_mask.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alt_mask.sv
 vvp sim/alt_mask.vvp
+
+echo "=== 15/17 balance metrics (10x10, 6 scenarios) ==="
+iverilog -g2012 -s tb_balance -o sim/balance.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_balance.sv
+vvp sim/balance.vvp
+
+echo "=== 16/17 all-destination fixed active subsets (1023 masks) ==="
+iverilog -g2012 -s tb_alldest_active -o sim/alldest.vvp rtl/wfa_core.v rtl/fair_arbiter.v tb/tb_alldest_active.sv
+vvp sim/alldest.vvp
+
+echo "=== 17/17 all-destination balance model (fixed / adversarial / window) ==="
+python scripts/alldest_balance.py
 
 echo "ALL CHECKS PASSED"

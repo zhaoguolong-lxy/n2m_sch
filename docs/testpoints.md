@@ -147,6 +147,32 @@ on the old every-cycle `delta+1` schedule for K=4/5/8/10 and on the H=2-only
 schedule for K=4/5/8/10.  `tb_alt_mask.sv` is the directed regression for
 sparse-mask coverage.
 
+### Dimension K: balance metrics
+
+| ID | Scenario | Checks / reported metrics |
+|----|----------|---------------------------|
+| K1 | `tb/tb_balance.sv` 10x10, 1000 cycles, six single-source scenarios (K=10 all/first-five/{0,1,9}/even, K=5 first-five, K=1 {0,1,9}) | destination total mean/variance/CV (`dest_all`, `dest_req`), source total variance, source fan-out variance, per-source destination variance sum/mean/max, requested-only per-source variance sum, destination-side source variance, zero requested pairs |
+
+Definitions and formulas are in `docs/delta_fairness_study.md` section 4.5.
+The metrics are measurement-only: they expose gap-weighted imbalance that the
+min/max checks do not quantify.
+
+### Dimension L: all-destination active sets
+
+Stimulus: every active source requests **all M destinations**; a source is
+either inactive or all-destination.
+
+| ID | Scenario | Checks |
+|----|----------|--------|
+| L1 | `tb/tb_alldest_active.sv` all 1023 nonempty active-source subsets, 20 cycles | every active source-destination pair exactly 2 grants; inactive sources zero; max deviation 0 |
+
+The fixed-active-set result is exact: the WFA schedule is a Latin rectangle,
+so the destination total, source total, fan-out and per-source destination
+variance metrics are all zero.  This test does not cover arbitrary cycle-by-
+cycle changes of the active set; the adversarial counterexample and the
+destination-token alternative are in `docs/delta_fairness_study.md` section
+4.6.
+
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):
 
@@ -224,6 +250,9 @@ strict ascending order, which is the documented WFA tradeoff.
 | Strict fairness, fair (4 shapes x 6 cases) | **24/24 PASS** | 0 errors |
 | Alternating single-source fairness (10x10, K=1..10 x all phases x 1000 cycles) | **PASS** | near-equal per source-dest, 0 errors |
 | Alternating single-source sparse masks (10x10, K=1..10 x all phases x 6 masks x 200 cycles) | **PASS** | every requested pair covered, 0 errors |
+| Balance metrics (10x10, 6 scenarios x 1000 cycles) | **REPORT** | metrics printed; all-dest zero variance, sparse masks quantify gap imbalance |
+| All-destination fixed active subsets (1023 masks x 20 cycles) | **PASS** | every active pair 2 grants, max deviation 0 |
+| All-destination dynamic model (random + adversarial + destination window) | **REPORT** | WFA fixed-set exact; adversarial switching needs global destination token |
 | Fair-variant main regression (17 configs) | **ALL PASS** | 192,884 |
 | Fair-variant maximality (11 configurations) | **11/11 PASS** | 0 non-max / 0 wasted |
 | Fair-variant soak (3 configurations x 1500) | **PASS** | 0 violations |

@@ -34,9 +34,17 @@ shape 2..16) with 0 failures; WFA relative fairness is measured by
 (K=1..10 sources, all starting phases, x 10 destinations, 1000 cycles)
 gives near-equal grants to every source-destination pair; sparse-mask
 coverage (K=1..10, all phases, six masks, 200 cycles each) covers every
-requested pair, with counts gap-weighted by construction.  The optional fair
-variant still has its strict-RR test (24/24).  The algorithm study behind the
-round schedule and its limits is [docs/delta_fairness_study.md](docs/delta_fairness_study.md).
+requested pair, with counts gap-weighted by construction.  For the actual
+all-destination stimulus, all 1023 nonempty fixed active-source subsets pass
+with every active source-destination pair exactly balanced over 20 cycles
+(max deviation 0).  A balance-metrics test (10x10, six scenarios x 1000
+cycles) reports destination total variance, per-source destination variance,
+source fan-out variance and coverage; all-destination traffic scores zero
+variance and sparse masks quantify their gap imbalance.  The optional fair
+variant still has its strict-RR test (24/24).  Arbitrary cycle-by-cycle
+active-set changes are not guaranteed by the single WFA; the adversarial
+counterexample and a destination-token alternative are in
+[docs/delta_fairness_study.md](docs/delta_fairness_study.md).
 
 ## Detailed circuit-level diagrams (PNG)
 
@@ -172,9 +180,13 @@ tb/tb_perf.sv           throughput benchmark
 tb/tb_x_check.sv        reset / X-state checks
 tb/tb_alt_src.sv        alternating single-source fairness test (all destinations)
 tb/tb_alt_mask.sv       alternating single-source sparse-mask coverage test
+tb/tb_balance.sv        balance metrics (variance, CV, fan-out, coverage)
+tb/tb_alldest_active.sv all-destination active-set sweep (1023 fixed masks)
+tb/balance_metrics.svh  reusable 10x10 balance metric task
 scripts/verify_wfa.py     exhaustive WFA maximality / orthogonality check
 scripts/fairness_compare.py  multi-source Jain model: WFAx1/x2/x4, wavefront+
 scripts/delta_fairness_model.py  delta fairness model / parity / gap study
+scripts/alldest_balance.py       all-destination fixed/adversarial/window model
 scripts/queue_drain.py      shared-queue drain model (window sweep)
 scripts/verify_maximal.py  same check for the old iSLIP+fill reference
 sim/run_sim.sh          compile + run wrapper (optional)

@@ -24,7 +24,10 @@ module tree_par_least_core #(
     parameter integer PTR_RESET = 1,
     parameter integer CW = 8,
     parameter integer ROUNDS = 1,
-    parameter integer SEL_RANK = 0
+    parameter integer SEL_RANK = 0,
+    parameter integer ALLDEST = 0,
+    parameter integer KSTYLE = 0,
+    parameter integer WINSTYLE = 0
 ) (
     input  wire              clk,
     input  wire              rst_n,
@@ -49,24 +52,54 @@ module tree_par_least_core #(
                 assign eff_req[gi*M + gj] = i_req_flat[gi*M + gj]
                                           & ~i_src_bp[gi] & ~i_dest_bp[gj];
     endgenerate
+    wire [N-1:0] req_any;
     generate
         for (gi = 0; gi < N; gi = gi + 1)
-            assign active[gi] = |eff_req[gi*M +: M];
+            assign req_any[gi] = |i_req_flat[gi*M +: M];
+    endgenerate
+    wire any_free = |(~i_dest_bp);
+    generate
+        if (ALLDEST) begin : g_ad
+            for (gi = 0; gi < N; gi = gi + 1)
+                assign active[gi] = req_any[gi] & ~i_src_bp[gi] & any_free;
+        end else begin : g_gen
+            for (gi = 0; gi < N; gi = gi + 1)
+                assign active[gi] = |eff_req[gi*M +: M];
+        end
     endgenerate
 
     // K = active count
-    wire [10*5-1:0] arank;
-    tree_prefix10 #(.CW(5)) u_kcount (.i_vec(active), .o_prefix(arank));
-    wire [4:0] k_count = arank[9*5 +: 5];
+    wire [4:0] k_count;
+    generate
+        if (KSTYLE == 2) begin : g_klut
+            tree_popcount10_lut u_kcount (.i_vec(active), .o_count(k_count));
+        end else if (KSTYLE) begin : g_kpop
+            tree_popcount10_fa u_kcount (.i_vec(active), .o_count(k_count));
+        end else begin : g_kpref
+            wire [10*5-1:0] arank;
+            tree_prefix10 #(.CW(5)) u_kcount (.i_vec(active), .o_prefix(arank));
+            assign k_count = arank[9*5 +: 5];
+        end
+    endgenerate
 
     // window and free masks
     wire [M-1:0] win, free0;
     generate
-        for (gj = 0; gj < M; gj = gj + 1) begin : g_win
-            wire [4:0] dist_v;
-            assign dist_v = (gj >= dp) ? (gj - dp) : (gj + M - dp);
-            assign win[gj] = (dist_v < k_count);
-            assign free0[gj] = win[gj] & ~i_dest_bp[gj];
+        if (WINSTYLE) begin : g_winrot
+            wire [M-1:0] maskk;
+            for (gj = 0; gj < M; gj = gj + 1)
+                assign maskk[gj] = ({1'b0, k_count[3:0]} > gj[3:0]);
+            wire [3:0] dp_neg = (dp == 0) ? 4'd0 : (M - dp);
+            tree_rotate10 u_winrot (.i_mask(maskk), .i_shift(dp_neg), .o_rot(win));
+            for (gj = 0; gj < M; gj = gj + 1)
+                assign free0[gj] = win[gj] & ~i_dest_bp[gj];
+        end else begin : g_wincmp
+            for (gj = 0; gj < M; gj = gj + 1) begin : g_win
+                wire [4:0] dist_v;
+                assign dist_v = (gj >= dp) ? (gj - dp) : (gj + M - dp);
+                assign win[gj] = (dist_v < k_count);
+                assign free0[gj] = win[gj] & ~i_dest_bp[gj];
+            end
         end
     endgenerate
 

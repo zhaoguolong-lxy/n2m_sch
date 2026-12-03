@@ -28,6 +28,18 @@ module tb_tree_rtl;
 `ifndef SEL_RANK
  `define SEL_RANK 0
 `endif
+`ifndef DW
+ `define DW 4
+`endif
+`ifndef ALLDEST
+ `define ALLDEST 0
+`endif
+`ifndef KSTYLE
+ `define KSTYLE 0
+`endif
+`ifndef WINSTYLE
+ `define WINSTYLE 0
+`endif
 
 `ifdef PTR_HIST_DUT
     localparam integer CHECK_MODE = 1;   // exact pointer reference
@@ -39,6 +51,10 @@ module tb_tree_rtl;
     localparam integer CHECK_MODE = 2;   // exact serial least-count
 `elsif PAR_LEAST_DUT
     localparam integer CHECK_MODE = 3;   // exact parallel rounds reference
+`elsif PAR_REL_DUT
+    localparam integer CHECK_MODE = 3;   // relative counters preserve the order
+`elsif PAR_REL2_DUT
+    localparam integer CHECK_MODE = 3;   // 1-bit min relative counters
 `elsif LRU_DUT
     localparam integer CHECK_MODE = 0;   // valid matching + metrics
 `elsif PAIR_DUT
@@ -74,7 +90,17 @@ module tb_tree_rtl;
     tree_least_serial_core #(.N(N), .M(M), .PTR_RESET(1), .CW(8)) dut (
 `elsif PAR_LEAST_DUT
     tree_par_least_core #(.N(N), .M(M), .PTR_RESET(1), .CW(8),
-                          .ROUNDS(`ROUNDS), .SEL_RANK(`SEL_RANK)) dut (
+                          .ROUNDS(`ROUNDS), .SEL_RANK(`SEL_RANK),
+                          .ALLDEST(`ALLDEST), .KSTYLE(`KSTYLE),
+                          .WINSTYLE(`WINSTYLE)) dut (
+`elsif PAR_REL_DUT
+    tree_par_least_rel_core #(.N(N), .M(M), .PTR_RESET(1), .DW(`DW),
+                              .ROUNDS(`ROUNDS), .SEL_RANK(`SEL_RANK),
+                              .ALLDEST(`ALLDEST), .KSTYLE(`KSTYLE)) dut (
+`elsif PAR_REL2_DUT
+    tree_par_least_rel2_core #(.N(N), .M(M), .PTR_RESET(1), .DW(`DW),
+                               .ROUNDS(`ROUNDS), .SEL_RANK(`SEL_RANK),
+                               .ALLDEST(`ALLDEST), .KSTYLE(`KSTYLE)) dut (
 `elsif PAIR_DUT
     tree_pair_core #(.N(N), .M(M), .PTR_RESET(1), .CW(8)) dut (
 `elsif LRU_DUT

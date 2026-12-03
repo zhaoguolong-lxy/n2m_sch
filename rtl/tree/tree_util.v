@@ -218,3 +218,140 @@ module tree_prefix10 #(
 endmodule
 
 `default_nettype wire
+
+// 10-input minimum, parameterized width, 4-stage balanced tree.
+module tree_min10 #(
+    parameter integer CW = 4
+) (
+    input  wire [10*CW-1:0] i_val,
+    output wire [CW-1:0]    o_min
+);
+    wire [10*CW-1:0] m1, m2, m3, m4;
+    genvar i;
+    generate
+        for (i = 0; i < 10; i = i + 1) begin : g_m1
+            localparam integer I1 = (i >= 1) ? (i-1) : 0;
+            wire [CW-1:0] l = (i >= 1) ? i_val[I1*CW +: CW] : {CW{1'b1}};
+            assign m1[i*CW +: CW] = (i_val[i*CW +: CW] < l)
+                                    ? i_val[i*CW +: CW] : l;
+        end
+        for (i = 0; i < 10; i = i + 1) begin : g_m2
+            localparam integer I2 = (i >= 2) ? (i-2) : 0;
+            wire [CW-1:0] l = (i >= 2) ? m1[I2*CW +: CW] : {CW{1'b1}};
+            assign m2[i*CW +: CW] = (m1[i*CW +: CW] < l)
+                                    ? m1[i*CW +: CW] : l;
+        end
+        for (i = 0; i < 10; i = i + 1) begin : g_m3
+            localparam integer I4 = (i >= 4) ? (i-4) : 0;
+            wire [CW-1:0] l = (i >= 4) ? m2[I4*CW +: CW] : {CW{1'b1}};
+            assign m3[i*CW +: CW] = (m2[i*CW +: CW] < l)
+                                    ? m2[i*CW +: CW] : l;
+        end
+        for (i = 0; i < 10; i = i + 1) begin : g_m4
+            localparam integer I8 = (i >= 8) ? (i-8) : 0;
+            wire [CW-1:0] l = (i >= 8) ? m3[I8*CW +: CW] : {CW{1'b1}};
+            assign m4[i*CW +: CW] = (m3[i*CW +: CW] < l)
+                                    ? m3[i*CW +: CW] : l;
+        end
+    endgenerate
+    assign o_min = m4[9*CW +: CW];
+endmodule
+
+// 10-input popcount (total only), 5-bit result.  Wallace-style adder tree:
+// 5 half adders, then 3-bit, 3-bit, 4-bit combines.  Cheaper than a full
+// 10-output prefix scan when only K is needed.
+module tree_popcount10 (
+    output wire [4:0] o_count,
+    input  wire [9:0] i_vec
+);
+    wire [1:0] s2 [0:4];
+    genvar k;
+    generate
+        for (k = 0; k < 4; k = k + 1) begin : g_p2
+            assign s2[k] = {1'b0, i_vec[2*k]} + {1'b0, i_vec[2*k+1]};
+        end
+        assign s2[4] = {1'b0, i_vec[9]};
+    endgenerate
+    wire [2:0] s4 [0:2];
+    assign s4[0] = {1'b0, s2[0]} + {1'b0, s2[1]};
+    assign s4[1] = {1'b0, s2[2]} + {1'b0, s2[3]};
+    assign s4[2] = {1'b0, s2[4]};
+    wire [3:0] s6 [0:1];
+    assign s6[0] = {1'b0, s4[0]} + {1'b0, s4[1]};
+    assign s6[1] = {1'b0, s4[2]};
+    assign o_count = {1'b0, s6[0]} + {1'b0, s6[1]};
+endmodule
+
+// 10-input popcount with a 3:2 Wallace front end and a small final adder.
+module tree_popcount10_fa (
+    input  wire [9:0] i_vec,
+    output wire [4:0] o_count
+);
+    // 3:2 compressors on 9 bits, bit 9 passes through
+    wire s0,c0,s1,c1,s2,c2;
+    assign s0 = i_vec[0] ^ i_vec[1] ^ i_vec[2];
+    assign c0 = (i_vec[0] & i_vec[1]) | (i_vec[0] & i_vec[2]) | (i_vec[1] & i_vec[2]);
+    assign s1 = i_vec[3] ^ i_vec[4] ^ i_vec[5];
+    assign c1 = (i_vec[3] & i_vec[4]) | (i_vec[3] & i_vec[5]) | (i_vec[4] & i_vec[5]);
+    assign s2 = i_vec[6] ^ i_vec[7] ^ i_vec[8];
+    assign c2 = (i_vec[6] & i_vec[7]) | (i_vec[6] & i_vec[8]) | (i_vec[7] & i_vec[8]);
+    // weight-1 bits: s0,s1,s2,b9 ; weight-2 bits: c0,c1,c2
+    wire t0,t1;
+    assign t0 = c0 ^ c1 ^ c2;
+    assign t1 = (c0 & c1) | (c0 & c2) | (c1 & c2);
+    // A = sum of 4 weight-1 bits (0..4)
+    wire [2:0] a;
+    assign a = {1'b0, s0} + {1'b0, s1} + {1'b0, s2} + {2'b0, i_vec[9]};
+    // total = A + 2*t0 + 4*t1
+    assign o_count = {1'b0, a} + {3'b0, t0, 1'b0} + {2'b0, t1, 2'b0};
+endmodule
+
+// balanced binary popcount tree, 5-bit total
+module tree_popcount10_bal (
+    input  wire [9:0] i_vec,
+    output wire [4:0] o_count
+);
+    wire [1:0] p01,p23,p45,p67,p89;
+    assign p01 = {1'b0,i_vec[0]} + {1'b0,i_vec[1]};
+    assign p23 = {1'b0,i_vec[2]} + {1'b0,i_vec[3]};
+    assign p45 = {1'b0,i_vec[4]} + {1'b0,i_vec[5]};
+    assign p67 = {1'b0,i_vec[6]} + {1'b0,i_vec[7]};
+    assign p89 = {1'b0,i_vec[8]} + {1'b0,i_vec[9]};
+    wire [2:0] q03,q47;
+    assign q03 = {1'b0,p01} + {1'b0,p23};
+    assign q47 = {1'b0,p45} + {1'b0,p67};
+    wire [3:0] r07;
+    assign r07 = {1'b0,q03} + {1'b0,q47};
+    assign o_count = {1'b0,r07} + {2'b0,p89};
+endmodule
+
+// 4-bit popcount lookup (3-bit result) and a 10-bit version built from two
+// 4-bit LUTs plus the two remaining bits.
+module pc4_lut (
+    input  wire [3:0] i_v,
+    output reg  [2:0] o_c
+);
+    always @* begin
+        case (i_v)
+            4'd0: o_c = 3'd0; 4'd1: o_c = 3'd1; 4'd2: o_c = 3'd1;
+            4'd3: o_c = 3'd2; 4'd4: o_c = 3'd1; 4'd5: o_c = 3'd2;
+            4'd6: o_c = 3'd2; 4'd7: o_c = 3'd3; 4'd8: o_c = 3'd1;
+            4'd9: o_c = 3'd2; 4'd10: o_c = 3'd2; 4'd11: o_c = 3'd3;
+            4'd12: o_c = 3'd2; 4'd13: o_c = 3'd3; 4'd14: o_c = 3'd3;
+            4'd15: o_c = 3'd4;
+            default: o_c = 3'd0;
+        endcase
+    end
+endmodule
+
+module tree_popcount10_lut (
+    input  wire [9:0] i_vec,
+    output wire [4:0] o_count
+);
+    wire [2:0] c0, c1;
+    wire [1:0] c2;
+    pc4_lut u0 (.i_v(i_vec[3:0]), .o_c(c0));
+    pc4_lut u1 (.i_v(i_vec[7:4]), .o_c(c1));
+    assign c2 = {1'b0,i_vec[8]} + {1'b0,i_vec[9]};
+    assign o_count = {2'b0,c0} + {2'b0,c1} + {3'b0,c2};
+endmodule

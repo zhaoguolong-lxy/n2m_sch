@@ -51,6 +51,10 @@ large exact design was not cmos-mapped (runtime); generic is shown.
 
 Notes:
 
+- Section 7 adds a 16-variant critical-path study (relative counters, 1-bit
+  minimum tracking, K/window alternatives, all-destination active masks,
+  focused mapping variants).  Its closest full-fairness result is 40-42 cmos
+  levels; no <=35 result was found.
 - The random destination ratio for the pointer variants is ~105%, i.e. they
   fail the 99.5% target: the first-free pointer schedule is intrinsically
   biased under arbitrary changing active sets.
@@ -164,9 +168,10 @@ stages) to the writeback path, not remove depth.
 **No <=35-level tree/prefix/sorting variant was found that meets both the
 99.5% destination bound and low per-source variance.**
 
-- The closest full-fairness design is **41 cmos levels** (56 generic) for
-  one-round parallel least-count with pairwise rank selection, and 53 cmos
-  levels for two rounds.  It is 6 cmos levels over target.
+- The closest full-fairness design is **40-42 cmos levels** (56 generic) for
+  one-round parallel least-count with pairwise rank selection, and 53-54 cmos
+  levels for two rounds.  It is 5-7 cmos levels over target; section 7 isolates
+  the remaining gap to the current-cycle active-count/window generation.
 - The <=35-level designs are the rank/window/group family (20-28 levels).
   They meet destination fairness exactly (100.18%) but have
   `src_dest_var` 320-436 because they carry no per-source service history.
@@ -201,6 +206,8 @@ rtl/tree/tree_bitonic.v          16-lane bitonic network
 rtl/tree/tree_ptr_bitonic_core.v bitonic pointer sort + window rank
 rtl/tree/tree_least_round.v      one parallel least-count round (SEL_RANK 0/1)
 rtl/tree/tree_par_least_core.v   1/2-round parallel least-count core
+rtl/tree/tree_par_least_rel_core.v  relative-counter (4/5-bit) core
+rtl/tree/tree_par_least_rel2_core.v 1-bit-min relative-counter core
 rtl/tree/tree_least_serial_core.v exact WIN-DEF serial reference
 rtl/tree/tree_lru_core.v         4-bit saturating LRU approximation
 tb/tb_tree_rtl.sv                functional + balance TB (all variants)
@@ -209,10 +216,14 @@ scripts/tree_variants_model.py   algorithmic comparison / schedule search
 scripts/arc_park_check.py        arc occupancy + prefix-hand assignment proof
 scripts/least_rounds_model.py    serial vs unrolled parallel least-count
 scripts/par_least_sweep.py       50-seed robustness sweep
+scripts/run_par_focus_tb.sh      round-2 focused TB matrix
+scripts/par_focus_metrics.txt    round-2 raw metric log
 scripts/window_slot_search.py    slot-rotation search
 scripts/window_order_search.py   window order/permutation search
 scripts/window_perm_model.py     fixed leaf-order permutations
 synth/run_tree_synth.sh          generic/cmos cell+level sweep
+synth/run_par_focus.sh           round-2 focused cmos sweep
+synth/par_focus.txt              round-2 focused cell/level results
 ```
 
 Reproduce:
@@ -227,6 +238,127 @@ The TB compiles each core with its compile-time macro (`RANK_DUT`,
 `PTR_HIST_DUT`, `PAR_LEAST_DUT`, ...).  It checks the worked and random
 scenarios, destination/source backpressure smoke tests, and prints the balance
 metrics.
+
+
+## 7. Round-2 critical-path attack (follow-up)
+
+The first study left the one-round parallel least-count at 41 cmos levels.  This
+round tried 16 focused implementation variants.  All variants implement the
+same matching semantics and were checked against the parallel-round reference
+(except the generic valid-matching designs noted in section 2).
+
+### 7.1 Focused variant table (10x10, cmos unless stated)
+
+`dest` and `src` are the random 1000-cycle run (worked example in parentheses
+for the two source-order families).  R1 = one proposal round, R2 = two rounds.
+Every exact R1 variant has worked/random dest = 100.000/100.181 and
+`src_dest_var` = 17.0/17.37; every exact R2 variant has 100.000/100.181 and
+6.0/5.97.  The metrics are repeated in the table for completeness.
+
+| Variant | Change vs baseline | cells | levels | dest worked/rand | src worked/rand |
+|---|---|---:|---:|---:|---:|
+| `abs8_r1_rank` | 8-bit counters, pairwise rank, source pack | 12702 | **42** | 100.000 / 100.181 | 17.0 / 17.37 |
+| `abs8_r1_rank_kfa` | K from 3:2 Wallace popcount | 12750 | 44 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `abs8_r1_rank_ad` | all-destination active mask | 12641 | 42 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `abs8_r1_rank_winrot` | `maskK` + barrel rotate instead of `dist<K` | 12580 | 46 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `abs8_r1_tree` | 4-stage argmin tree instead of pairwise rank | 8890 | 61 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `abs8_r2_rank` | two proposal rounds | 14390 | 54 | 100.000 / 100.181 | 6.0 / 5.97 |
+| `rel4_r1_rank` | 4-bit relative counters, 4-bit min tree | 10530 | 45 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r1_tree` | relative 4-bit + argmin tree | 8551 | 60 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r2_rank` | relative 4-bit, two rounds | 12609 | 58 | 100.000 / 100.181 | 6.0 / 5.97 |
+| `rel5_r1_rank` | 5-bit relative counters | 13025 | 46 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r1_ad` | relative + all-destination active mask | 10559 | 46 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r1_kfa` | relative + Wallace popcount K | 10808 | 47 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r1_klut` | relative + nibble-LUT popcount K | 10709 | 45 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel4_r1_nosat` | relative, no 4-bit saturating writeback compare | 10013 | 45 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel2_r1_dw4` | 1-bit min tracking (AND tree) | 8634 | 44 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `rel2_r1_dw5` | 1-bit min, 5-bit relative counters (bp-safe) | 10660 | 48 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `pair` | pair sources/slots, count choice, no pack | 9459 | 59 | 100.000 / 100.181 | 0.8 / 207.0 |
+| `group2_window` | two-level group window, rank only | 1138 | 20 | 100.000 / 100.181 | 0.0 / 320.2 |
+| `rank_window` | active rank + window, no counters | 1143 | 20 | 100.000 / 100.181 | 0.0 / 436.0 |
+| `rank_shift1` | active rank, `dp+=1` | 1123 | 20 | 100.000 / **106.729** | 0.0 / 352.6 |
+| `lru1` | 4-bit saturating LRU, pairwise rank | 8324 | 45 | 100.000 / 100.181 | 4076 / 481.0 |
+| `lru2` | two LRU rounds | 10087 | 57 | 100.000 / 100.181 | 294.4 / 86.2 |
+| `ptr_hist` | exact first-free pointer, parallel histogram | 19949* | 109* | 100.154 / 105.204 | 3.6 / 100.2 |
+| `ptr_serial` | exact pointer, serial source order | 2124 | 172 | 100.154 / 105.204 | 3.6 / 100.2 |
+| `ptr_bitonic` | 16-lane bitonic pointer sort | 7013* | 130* | 100.000 / 100.181 | 41502.6 / 370.4 |
+| `least_serial` | exact WIN-DEF serial chain | 11760* | 401* | 100.000 / 100.181 | 7.2 / 6.77 |
+
+`*` generic mapping; cmos mapping was not completed for the very large designs.
+`rel2_r1_dw4` passes the two benchmark runs but needs `DW=5` for the arbitrary
+`i_dest_bp` smoke test (4-bit relative values can wrap under adversarial
+backpressure).
+
+### 7.2 What actually dominates the 41 levels
+
+The mapped critical path in `abs8_r1_rank` starts at `i_dest_bp`/`i_req_flat`,
+goes through:
+
+1. effective-request / active generation,
+2. the 10-input active-count prefix (K),
+3. the `dist < K` window/free mask,
+4. the 8-bit proposal + winner + loser-packing network,
+5. the counter writeback.
+
+Two controlled experiments isolate the split:
+
+| Design | K/window | cells | levels |
+|---|---|---:|---:|
+| `abs8_r1_rank` full | current active count | 12702 | 42 |
+| `abs8_r1_rank` with `K=5` tied | constant | ~12500 | **33** |
+| `rel2_r1_dw4` full | current active count | 8634 | 44 |
+| `rel2_r1_dw4` with `K=5` tied | constant | 8478 | **35** |
+
+Thus the **proposal + winner + loser packing + writeback is already 33-35
+levels**.  The 9-11 extra levels are the current-cycle active-count popcount
+and the window mask, not the 8-bit counter compare or the loser rank.  This is
+the exact remaining path: the window length K depends on the current request
+mask, so it cannot be precomputed from registered state without changing the
+algorithm (using a stale K breaks the one-grant-per-active-source contract).
+
+### 7.3 What did not help
+
+- **Relative counters (4/5-bit)**: the argmin compare shrank from 8 to 4 bits
+  and metrics remained exact, but the per-source minimum normalization added
+  10+ levels to the writeback path, so the full core was 44-48, not 35.
+- **1-bit minimum tracking**: removed the 4-bit min tree (constant-K core
+  becomes exactly 35), but the full K/window path still puts it at 44.
+- **K popcount alternatives**: 3:2 Wallace tree, nibble LUT, direct sum, 4-bit
+  prefix — none reduced the mapped path (42-47 vs 42).
+- **Window mask alternatives**: `maskK` + barrel rotate increased the path
+  (46 vs 42).
+- **All-destination active specialization**: 42 (no change).
+- **Argmin tree**: 60-61, much worse than pairwise rank.
+- **Two proposal rounds**: 53-58, worse; the second round cannot remove the
+  packing network.
+- **Simpler fills**: pair/group/LRU reduce the packing network but lose
+  per-source fairness (86-481 vs 17).
+- **Mapping**: generic and cmos sweeps were run; cmos is the better of the two
+  for this design.  ABC delay options (`-D 0..100000`) did not change the
+  mapped depth.
+
+### 7.4 Closest result and answer
+
+**No <=35-level single-cycle design was found that meets dest >=99.5% and
+`src_dest_var` <=20.**  The closest full-fairness result is the original
+**8-bit pairwise-rank one-round core at 40-42 cmos levels** (42 in the latest
+focused sweep; mapping noise moves it 40-42), with destination ratio 100.18%
+and `src_dest_var` 17.37.  The 4-bit relative variants are exact in fairness
+but are 44-48 levels because of normalization.
+
+The remaining gap is **9-11 levels of required K/window generation**, on top
+of a 33-35-level selection/writeback network.  To meet 35 one of these must
+change:
+
+1. a destination-fairness mechanism that does not need K current-cycle
+   (would need a different scheduling algorithm and must be re-validated);
+2. a K/window circuit with <=2 mapped levels (the 10-input popcount plus mask
+   is 9-11 in both generic and cmos mappings);
+3. allow one cycle of latency for K (pipelining, explicitly disallowed);
+4. relax the per-source or destination bound.
+
+The best committed full-fairness RTL remains
+`tree_par_least_core` with `CW=8, ROUNDS=1, SEL_RANK=1`.
 
 ## 6. Answer to the research question
 

@@ -54,7 +54,7 @@ phases (worked pattern 3000 cycles, random active sets 1000 cycles).
 
 | # | Variant | cmos cells | cmos levels | dest min/max worked / random | src var worked / random | Notes |
 |---:|---|---:|---:|---|---|---|
-| 0 | `fair_arbiter_balance_par` (baseline) | n/m | n/m | 100% / 99.814% | 17.00 / 15.53 | 80,941 cells / 716 levels **noabc**; exact reference |
+| 0 | `fair_arbiter_balance_par` (baseline) | 80,940 (ABC cmos cells; `ltp` timed out >30 min) | n/m | 100% / 99.814% | 17.00 / 15.53 | 80,941 cells / 716 levels **noabc**; exact reference |
 | 1 | bal2: 5-bit delta counters, value+index min tree, one proposal + rank fill | 8,083 | 61 | 100% / 99.814% | 17.00 / 15.53 | area win, depth fails |
 | 2 | bal3: min value + equality/priority one-hot, 5-bit | 7,320 (cmos2); 9,705 (cmos) | 70 (cmos2); 66 (cmos) | 100% / 99.814% | 17.00 / 15.53 | removing index payload did not help cmos mapping |
 | 3 | bal5: register argmin for every window length K=1..10, 5-bit, one-hot pref | 26,285 | 55 | 100% / 99.814% | 18.60 / 21.93 | preference off grant path, but Kogge-Stone update path long |

@@ -28,6 +28,13 @@ worst ratio over the 50 seeds; the percentage shown is `100 / worst_ratio`.
 (< 1360), 34 levels (<= 35), destination max/min >= 99.747% on every random
 mode, all 1023 fixed subsets exact, worked example exact, single cycle.
 
+**Round-2 update (source fairness).** A follow-up round targeting
+src-dest variance <=20 is in the last section. It did **not** find a design
+that fits <1360 cells: comb22 remains the best area-compliant design at src
+variance 370. A model-only global-rotation + 2-bit-counter + swap policy
+reaches 3.7/8.4/2.8 but needs roughly 2000+ cells; see the round-2 table and
+the exact bottleneck there.
+
 Two caveats, stated explicitly rather than hidden:
 
 - The **generic** `synth; flatten` mapping is 1284 cells / **41 levels**. It
@@ -219,3 +226,113 @@ met; the blocker is the per-source rotation required for
 `gcd(K,10)>1`, especially K=5, as detailed above. The generic mapping also
 misses the <=35-level target (41 levels) while meeting the area target
 (1284 cells).
+
+---
+
+# Round 2: source-fairness optimization (comb22 baseline)
+
+The destination tiling (`dp += K`) is kept in every variant below, so the
+granted set is still the exact window and destination max/min is unchanged.
+Only the mapping from active sources to window slots changes.
+
+## 2.1 Result
+
+**The source-fairness target (src-dest variance <= 20, ideally <= 10) was not
+met inside 1360 cells / 35 levels.** The best area-compliant design remains
+comb22 at 1311 cells / 34 levels and src variance 370. The smallest policy that
+reaches <=20 needs per-source, per-destination service counters; every RTL
+implementation tried for that class is 3768-8221 cells and 84-487 levels.
+
+A promising **model-only** policy does meet the source target while preserving
+the window tiling:
+
+* one global window rotation `h` chosen each cycle by minimizing
+  `sum_i c[i][window[(rank_i+h)%K]]`, where `c` is a 2-bit relative
+  per-source/destination counter;
+* then two odd-even adjacent-slot swap passes, choosing a swap when
+  `c[a][jb]+c[b][ja] < c[a][ja]+c[b][jb]`.
+
+Model result (25-30 random seeds x 1000 cycles, window tiling exact):
+
+| variant | src var uniform / prob / burst | fixed subsets | state |
+|---|---:|---|---:|
+| global rotation, 2-bit counters, no swaps | 15.5 / 17.1 / 6.7 | exact | 204 bits |
+| + 1 odd-even swap pass | 5.9 / 10.4 / 3.7 | exact | 204 bits |
+| + 2 odd-even swap passes | **3.7 / 8.4 / 2.8** | exact | 204 bits |
+| local 3-candidate rotation + 2 swaps | 8.0 / 11.0 / 3.6 | exact | 204 bits |
+| same with 3-bit counters + 2 swaps | 3.5 / 6.5 / 2.9 | exact | 304 bits |
+
+This policy has no per-source full matching and no serial 10-source chain: the
+rotation search is a K-way min (K <= 10), and the swaps are five independent
+2x2 decisions per pass. It is the best architecture found. However, its RTL is
+still far above the area budget: 200 flops for 2-bit counters, plus K x K cost
+lookups/rotations, a K-way min, and two swap layers. A structural RTL attempt
+did not complete synthesis within the 10-minute budget; the simpler probes
+below give the scale.
+
+## 2.2 Measured variants
+
+Model metrics are means over 25-30 seeds x 1000 cycles (`uniformK`, `prob`,
+`burst`). RTL metrics use the project flow (core-first `synth; flatten;
+abc -g cmos`) unless marked generic. `n/s` means the RTL was not synthesizable
+within the time budget or was not built.
+
+| # | Variant | State | Model src var U/P/B | RTL cells | Levels | Note |
+|---|---|---:|---:|---:|---:|---|
+| 1 | comb22 window+rank (current best) | 16 FF | 370 / 339 / 15 (TB) | **1311** | **34** | area-compliant; source target missed |
+| 2 | comb7 K=5 pair window | 16 FF | 368 / 342 / 15 (TB) | 1134 | 36 | lower area; burst dest 99.495 |
+| 3 | pointer + nearest slot (serial) | 44 bits | 434 / 347 / 1317 | n/s | n/s | pointer alone insufficient |
+| 4 | 1-bit behind mask, serial fill | 104 bits | 84 / 91 / 50 | 8551 generic | 482 | mask still >20 |
+| 5 | 1-bit mask + 1-round proposal + rank fill | 104 bits | 82 / 83 / 48 | 4242 generic | 84 | even the cheapest matching is >1360 |
+| 6 | mask + per-source debt | 120 bits | 60-100 (range) | n/s | n/s | does not reach 20 |
+| 7 | 2-bit counters, serial least-count | 204 bits | 3.2 / 11.7 / 3.4 | 8221 generic | 487 | meets fairness, far over area |
+| 8 | 3-bit counters, serial least-count | 304 bits | 3.0 / 7.7 / 3.0 | 3768 cmos | 445 | meets fairness, far over area |
+| 9 | 2-bit counters, 2-round proposal | 228 bits | 4.8 / 13.1 / 7.0 | n/s | n/s | proposal matching also over |
+| 10 | global rotation, 1-bit mask, no swaps | 104 bits | 140 / 115 / 38 | n/s | n/s | rotation alone insufficient |
+| 11 | global rotation, 1-bit mask, 2 swaps | 104 bits | 98 / 93 / 36 | n/s | n/s | still >20 |
+| 12 | global rotation, 2-bit counters, no swaps | 204 bits | 15.5 / 17.1 / 6.7 | n/s | n/s | meets <=20 in model |
+| 13 | global rotation, 2-bit counters, 2 swaps | 204 bits | **3.7 / 8.4 / 2.8** | n/s | n/s | best model fairness |
+| 14 | local 3-candidate rotation, 2-bit, 2 swaps | 204 bits | 8.0 / 11.0 / 3.6 | n/s | n/s | cheaper rotation, meets <=20 |
+| 15 | per-source grant phase (4 bits) | 40 bits | 482 / 395 / 560 | n/s | n/s | phase memory alone is not enough |
+| 16 | per-source pair counters (5 pairs) | 150 bits | 232 / 195 / 510 | n/s | n/s | loses within-pair ordering |
+
+The RTL probes 4/5/7/8 were synthesized as area probes; their functional
+fairness numbers are from the Python model, not from a full 50-seed RTL run.
+Probes 7/8 also exposed the timing convention issues in a behavioral
+least-count loop and are not proposed as deliverable RTL.
+
+## 2.3 Exact bottleneck
+
+The area target leaves about 49 cells over comb22 (1311 < 1360). A
+service-memory design needs at minimum:
+
+* 100 flops for a 1-bit per-source/destination mask, or 200 flops for 2-bit
+  relative counters (plus dp/kprev);
+* a per-cycle selector: 100 source/destination cost lookups, a K-way min for
+  the rotation, and conflict resolution / swaps. Even the simplest 1-bit-mask
+  full matcher (probe 5) maps to **4242 generic cells / 84 levels**; the
+  2-bit counter serial probe maps to **8221 generic cells / 487 levels**;
+  the 3-bit variant maps to **3768 cmos cells / 445 levels**.
+* output pointers/valid and counter/mask update logic add several hundred more
+  gates.
+
+So the selector alone is already larger than the entire 1311-cell comb22
+design. The 200-flop counter state is affordable; the per-source x
+per-destination cost network and matching are not. Fitting 1360 would require a
+RAM/ROM macro for the counters and a much cheaper selector, or a larger area
+budget. This is the exact blocking path.
+
+## 2.4 Best tradeoff
+
+* **Under <1360 cells and <=35 levels:** comb22 remains the best. Destination
+  max/min 99.747-99.810% on 50 seeds, fixed sets and worked example exact, but
+  src variance 370.
+* **Best source fairness found:** the global-rotation + 2-bit-counter +
+  2-swap policy, model src variance 3.7 / 8.4 / 2.8 with exact fixed subsets.
+  It needs about 204 state bits plus a K x K cost/rotation network and two
+  swap layers; no RTL under 1360 was found (synthesis exceeds the budget and
+  the probe scale is 3768-8221 cells).
+
+The source-fairness target is therefore **not met inside the requested area
+and depth**. The model and probes are committed for a future round with a
+larger area budget or a memory-macro/selector redesign.

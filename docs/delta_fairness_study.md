@@ -438,14 +438,15 @@ measurements at 1000 cycles:
 | random active mask, seed 3 | 389.49 | 0.039 | 222.09 |
 | random active mask, seed 5 | 311.24 | 0.035 | 210.26 |
 
-That is close but not a guarantee.  The adversarial case is decisive: choose
-one active source per cycle so that the WFA always grants destination 0.  With
-one source active per cycle, all destinations are requested, yet the current
-WFA gives:
+That is close but not a guarantee.  The adversarial case is decisive: one
+source is active per cycle, and the source is chosen so that the first grant
+of each pair locks destination 0, while the repeat advances `delta` and locks
+destination 1.  Every cycle still requests all destinations, yet the current
+WFA gives over 1000 cycles:
 
 ```text
-dest0 = 1000, all other destinations = 0
-dest variance = 90000
+dest0 = 500, dest1 = 500, other destinations = 0
+dest variance = 40000
 ```
 
 So the current WFA has **no global destination guarantee under arbitrary
@@ -466,7 +467,8 @@ The selected destinations are consecutive windows whose lengths sum to the
 number of grants, so every destination receives either floor(G/M) or
 ceil(G/M) grants after G total grants, independent of the active-set sequence.
 The model gives destination variance 0 in the adversarial case above (each
-destination exactly 100) versus 90000 for the WFA.  The remaining issue is
+destination exactly 100) versus 40000 for the WFA.  The RTL `tb_alldest_active`
+report reproduces the WFA `dest0/dest1 = 500/500` result.  The remaining issue is
 assigning the K window slots to active sources so that the per-source
 destination variance also stays low; a rotating slot assignment is needed
 there.  This is the right direction if "one source or many, changing

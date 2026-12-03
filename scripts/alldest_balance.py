@@ -43,9 +43,23 @@ def wfa_all(active, delta):
 
 
 def run_wfa(active_seq):
+    """Current RTL: exact round mode for single-row cycles, +1 otherwise."""
     cnt = [[0] * M for _ in range(N)]
-    for t, active in enumerate(active_seq):
-        g = wfa_all(active, t % P)
+    delta = 0
+    seen = 0
+    for active in active_seq:
+        single = active != 0 and (active & (active - 1)) == 0
+        if single:
+            s = active.bit_length() - 1
+            if (seen >> s) & 1:
+                delta = (delta + 1) % P
+                seen = 1 << s
+            else:
+                seen |= 1 << s
+        else:
+            seen = 0
+            delta = (delta + 1) % P
+        g = wfa_all(active, delta)
         for i in range(N):
             for j in range(M):
                 cnt[i][j] += g[i][j]
@@ -107,16 +121,13 @@ def main():
     print(f"  subsets=1023 bad={bad} max_dest_var={worst_d:.3f} "
           f"max_src_dest_var_sum={worst_s:.3f}")
 
-    print("\n== adversarial changing active set (force destination 0) ==")
+    print("\n== adversarial changing active set (pair-repeat locks dst 0/1) ==")
+    # At delta d choose source -d to grant destination 0, then repeat the
+    # same source to advance delta and grant destination 1.  Repeat phases.
     seq = []
-    for t in range(1000):
-        active = 1
-        for s in range(N):
-            g = wfa_all(1 << s, t % P)
-            if g[s][0]:
-                active = 1 << s
-                break
-        seq.append(active)
+    for d in range(500):
+        s = (-d) % N
+        seq.extend([1 << s, 1 << s])
     for name, fn in (("WFA", run_wfa), ("WINDOW", run_window)):
         cnt = fn(seq)
         dv, sv = metrics(cnt, all_valid())

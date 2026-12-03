@@ -127,6 +127,35 @@ module tb_alldest_active;
         end
     endtask
 
+    task automatic run_adversary(input integer CYCLES_A);
+        integer d, s;
+        begin
+            req = '0; sbp = '0; dbp = '0; rst_n = 0;
+            for (i = 0; i < N; i = i + 1)
+                for (j = 0; j < M; j = j + 1)
+                    cnt[i][j] = 0;
+            valid_all = {100{1'b1}};
+            repeat (2) @(posedge clk);
+            rst_n = 1;
+            @(posedge clk);
+            for (c = 0; c < CYCLES_A; c = c + 1) begin
+                @(negedge clk);
+                req = '0;
+                d = c / 2;
+                s = (N - (d % N)) % N;
+                req[s*M +: M] = 10'h3ff;
+                @(posedge clk);
+                #1;
+                for (i = 0; i < N; i = i + 1)
+                    for (j = 0; j < M; j = j + 1)
+                        if (g[i*M+j]) cnt[i][j] = cnt[i][j] + 1;
+            end
+            $display("=== adversarial changing active set, %0d cycles ===",
+                     CYCLES_A);
+            balance_metrics(N, M, valid_all);
+        end
+    endtask
+
     initial begin
         errors = 0; masks_tested = 0; max_dev = 0;
         // Every nonempty active subset, 1..1023.
@@ -139,6 +168,7 @@ module tb_alldest_active;
                  masks_tested, (1 << N) - 1, max_dev);
         run_dynamic(3, 1000);
         run_dynamic(5, 1000);
+        run_adversary(1000);
         $finish;
     end
 endmodule

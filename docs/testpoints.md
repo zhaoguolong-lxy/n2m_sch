@@ -168,10 +168,11 @@ either inactive or all-destination.
 
 The fixed-active-set result is exact: the WFA schedule is a Latin rectangle,
 so the destination total, source total, fan-out and per-source destination
-variance metrics are all zero.  This test does not cover arbitrary cycle-by-
-cycle changes of the active set; the adversarial counterexample and the
-destination-token alternative are in `docs/delta_fairness_study.md` section
-4.6.
+variance metrics are all zero.  The same test also reports dynamic random
+active sets (dest CV ~3.5-3.9%) and an adversarial changing set (dest0/dest1 =
+500/500, other destinations 0, dest variance 40000).  The adversarial
+counterexample and the destination-token alternative are in
+`docs/delta_fairness_study.md` section 4.6.
 
 `tb/tb_jain.sv` measures multi-source fairness on the RTL (10x10, 3000-cycle
 persistent patterns, three seeds):

@@ -71,7 +71,11 @@ module tree_par_least_core #(
     // K = active count
     wire [4:0] k_count;
     generate
-        if (KSTYLE == 2) begin : g_klut
+        if (KSTYLE == 3) begin : g_k4
+            wire [10*4-1:0] arank4;
+            tree_prefix10 #(.CW(4)) u_kcount4 (.i_vec(active), .o_prefix(arank4));
+            assign k_count = {1'b0, arank4[9*4 +: 4]};
+        end else if (KSTYLE == 2) begin : g_klut
             tree_popcount10_lut u_kcount (.i_vec(active), .o_count(k_count));
         end else if (KSTYLE) begin : g_kpop
             tree_popcount10_fa u_kcount (.i_vec(active), .o_count(k_count));
@@ -85,7 +89,18 @@ module tree_par_least_core #(
     // window and free masks
     wire [M-1:0] win, free0;
     generate
-        if (WINSTYLE) begin : g_winrot
+        if (WINSTYLE == 2) begin : g_winrom
+            reg [M-1:0] win_r;
+            integer jj;
+            always @* begin
+                win_r = {M{1'b0}};
+                for (jj = 0; jj < M; jj = jj + 1)
+                    if (((jj - dp + M) % M) < k_count) win_r[jj] = 1'b1;
+            end
+            assign win = win_r;
+            for (gj = 0; gj < M; gj = gj + 1)
+                assign free0[gj] = win_r[gj] & ~i_dest_bp[gj];
+        end else if (WINSTYLE) begin : g_winrot
             wire [M-1:0] maskk;
             for (gj = 0; gj < M; gj = gj + 1)
                 assign maskk[gj] = ({1'b0, k_count[3:0]} > gj[3:0]);

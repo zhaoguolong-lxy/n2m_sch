@@ -53,7 +53,7 @@ Notes:
 
 - Section 7 adds a 16-variant critical-path study (relative counters, 1-bit
   minimum tracking, K/window alternatives, all-destination active masks,
-  focused mapping variants).  Its closest full-fairness result is 40-42 cmos
+  focused mapping variants).  Its closest full-fairness result is 40 cmos (round 3; 40-42 across mappings)
   levels; no <=35 result was found.
 - The random destination ratio for the pointer variants is ~105%, i.e. they
   fail the 99.5% target: the first-free pointer schedule is intrinsically
@@ -168,9 +168,10 @@ stages) to the writeback path, not remove depth.
 **No <=35-level tree/prefix/sorting variant was found that meets both the
 99.5% destination bound and low per-source variance.**
 
-- The closest full-fairness design is **40-42 cmos levels** (56 generic) for
-  one-round parallel least-count with pairwise rank selection, and 53-54 cmos
-  levels for two rounds.  It is 5-7 cmos levels over target; section 7 isolates
+- The closest full-fairness design is **40 cmos levels** (56 generic; 40-42
+  across mapping runs) for one-round parallel least-count with pairwise rank
+  selection, and 53-54 cmos levels for two rounds.  It is 5 levels over target;
+  sections 7-8 isolate
   the remaining gap to the current-cycle active-count/window generation.
 - The <=35-level designs are the rank/window/group family (20-28 levels).
   They meet destination fairness exactly (100.18%) but have
@@ -189,7 +190,8 @@ stages) to the writeback path, not remove depth.
 If the 35-level limit is absolute, the best depth-compliant choice is
 `tree_group_core` (20 cmos levels, dest 100.18%, `src_dest_var` 320).  If the
 fairness target is the hard one, use `tree_par_least_core` with
-`ROUNDS=1,SEL_RANK=1` at 41 cmos levels; it is the only explored design that
+`ROUNDS=1,SEL_RANK=1`, plus `KSTYLE=3,WINSTYLE=2`, at 40 cmos levels; it is
+the only explored design that
 simultaneously achieves ~100.2% destination fairness and `src_dest_var` ~17.
 
 ## 5. Files
@@ -208,15 +210,18 @@ rtl/tree/tree_least_round.v      one parallel least-count round (SEL_RANK 0/1)
 rtl/tree/tree_par_least_core.v   1/2-round parallel least-count core
 rtl/tree/tree_par_least_rel_core.v  relative-counter (4/5-bit) core
 rtl/tree/tree_par_least_rel2_core.v 1-bit-min relative-counter core
+rtl/tree/kwin_variants.v         ten K/window generator prototypes
 rtl/tree/tree_least_serial_core.v exact WIN-DEF serial reference
 rtl/tree/tree_lru_core.v         4-bit saturating LRU approximation
 tb/tb_tree_rtl.sv                functional + balance TB (all variants)
+tb/tb_kwin.sv                    exhaustive K/window mask TB (1024x10x3)
 scripts/run_tree_tb.sh           run all TB variants
 scripts/tree_variants_model.py   algorithmic comparison / schedule search
 scripts/arc_park_check.py        arc occupancy + prefix-hand assignment proof
 scripts/least_rounds_model.py    serial vs unrolled parallel least-count
 scripts/par_least_sweep.py       50-seed robustness sweep
 scripts/run_par_focus_tb.sh      round-2 focused TB matrix
+scripts/run_kwin_tb.sh           round-3 K/window exhaustive TB
 scripts/par_focus_metrics.txt    round-2 raw metric log
 scripts/window_slot_search.py    slot-rotation search
 scripts/window_order_search.py   window order/permutation search
@@ -224,6 +229,8 @@ scripts/window_perm_model.py     fixed leaf-order permutations
 synth/run_tree_synth.sh          generic/cmos cell+level sweep
 synth/run_par_focus.sh           round-2 focused cmos sweep
 synth/par_focus.txt              round-2 focused cell/level results
+synth/run_kwin_focus.sh          round-3 K/window sweep
+synth/kwin_focus.txt             round-3 K/window cell/level results
 ```
 
 Reproduce:
@@ -360,13 +367,95 @@ change:
 The best committed full-fairness RTL remains
 `tree_par_least_core` with `CW=8, ROUNDS=1, SEL_RANK=1`.
 
+
+## 8. Round-3 K/window attack (follow-up)
+
+Round 2 isolated the remaining gap: the matching/writeback network is 33-35
+levels (constant-K experiment), while the full design is 40-42.  This round
+tried ten standalone K/window generators and ten integrated full-core
+configurations.  All exact full-core variants retain the reference matching:
+destination `100.000/100.181` (worked/random) and `src_dest_var` `17.0/17.37`.
+
+### 8.1 Standalone K/window generators (10x10, cmos)
+
+Interface for each: `active[9:0]`, `dp[3:0]`, `dbp[9:0]` -> `win[9:0]`,
+`free0[9:0]`.
+
+| Variant | K generation / window | cells | levels |
+|---|---|---:|---:|
+| `kwin_prefix` | 5-bit Hillis-Steele prefix, `dist<K` | 200 | 11 |
+| `kwin_fa` | 3:2 Wallace popcount, `dist<K` | 211 | 12 |
+| `kwin_bal` | balanced binary popcount, `dist<K` | 181 | 13 |
+| `kwin_lut` | nibble-LUT popcount, `dist<K` | 201 | 11 |
+| `kwin_direct` | direct 10-input sum, `dist<K` | 189 | 13 |
+| `kwin_k4` | 4-bit prefix, `dist<K` | 199 | 11 |
+| `kwin_sort` | bitonic sort of active bits -> K thermometer, barrel rotate | 166 | 13 |
+| `kwin_onehot` | binary K/dp decoded to one-hot, constant AND-OR window matrix | 472 | 15 |
+| `kwin_rom` | K prefix + procedural window mask | 192 | **10** |
+| `kwin_rot` | K prefix, comparator maskK, right barrel | 239 | 13 |
+
+The standalone K/window floor is **10 levels** (`kwin_rom`), only one better
+than the original 11.  No popcount form (Wallace, balanced tree, LUT, direct
+sum, 4-bit prefix) beats the existing prefix in this mapping.
+
+### 8.2 Integrated full-core variants
+
+| Variant | Change | cells | levels | dest worked/rand | src worked/rand |
+|---|---|---:|---:|---:|---:|
+| `core_ws0` | baseline `dist<K` window | 12732 | 42 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_ws1` | `maskK` + barrel rotate | 12620 | 44 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_ws2` | procedural/ROM window | 12814 | 41 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_ws2_kfa` | ROM window + Wallace K | 12751 | 42 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_ws2_klut` | ROM window + LUT K | 12683 | 43 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_ws2_ad` | ROM window + all-destination active mask | 12735 | 42 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_k3_ws2` | 4-bit K prefix + ROM window | 12938 | **40** | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_k3_ws2_nobp` | same, no-backpressure benchmark specialization | 12552 | 39 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_rel4_ws2` | 4-bit relative counters, ROM window | 10530 | 45 | 100.000 / 100.181 | 17.0 / 17.37 |
+| `core_rel2_ws2` | 1-bit-min relative counters, ROM window | 8634 | 44 | 100.000 / 100.181 | 17.0 / 17.37 |
+
+`core_k3_ws2_nobp` drops `src_bp`/`dest_bp` handling and is **not a general
+arbiter**; it is included only to show the floor of the no-backpressure
+benchmark.  The best general full-fairness result is **`core_k3_ws2` at 40
+cmos levels**, five levels over target.  Its TB (including the arbitrary
+`i_dest_bp` smoke test) passes.
+
+### 8.3 Exact remaining path
+
+`core_k3_ws2` still has:
+
+| Segment | levels |
+|---|---:|
+| request-row/effective-request + active generation | ~5 |
+| 4-bit K prefix + ROM window mask | ~7 |
+| proposal + winner + loser packing + grant | ~28 |
+| **total** | **40** |
+
+The standalone K/window block is 10 levels; the full path overlaps only about
+3 of them with the count-comparison network.  The constant-K core is 33
+levels, so the K/window contribution is ~7.  Meeting 35 would require the
+K/window block to contribute <=2 levels, or overlapping 5 more levels with
+the proposal/winner/packing network.  That is not possible while K is a
+function of the **current** request mask and the window mask gates the
+proposal/winner/packing network: a stale K or a speculative window would
+violate the one-grant-per-current-active-source requirement.
+
+### 8.4 Answer
+
+**No <=35-level single-cycle design was found.**  The closest general result
+is **40 cmos levels** (`core_k3_ws2`: 4-bit K prefix + procedural window),
+destination 100.18%, `src_dest_var` 17.37.  The closest specialized result is
+39 levels without backpressure support.  The remaining 5 levels are the
+current-cycle K/window generation; the standalone K/window floor is 10 levels
+and cannot be reduced by the tested popcount, thermometer, one-hot, sorting,
+barrel-rotate, or ROM forms.
+
 ## 6. Answer to the research question
 
 **Is there a <=35-level tree version?**  Not for the full greedy least-count
 semantics and the requested fairness.  The serial source chain can be removed
 (exact pointer 248 -> 109 levels via prefix histograms; exact least 401 -> 41
 levels via one parallel round), but the remaining per-source count feedback
-and loser packing cost ~41 cmos levels.  The depth bottleneck is the 8-bit
+and loser packing cost ~40 cmos levels.  The depth bottleneck is the 8-bit
 per-source least-count comparison plus the permutation packing of the losing
 proposers; the cheapest correct alternatives either lose per-source fairness
 (rank/window/group: 20-28 levels, variance 320-436) or duplicate grants.

@@ -101,6 +101,10 @@ files.  `ROUNDS=1/2/3`, `CB=2/3`, `CAND_ZERO=0/1` were all synthesised.
 * Metrics use the population definitions of `tb/balance_metrics.svh`.
 * `tb/tb_gd_arbiter.sv` verifies the standard wrapper on 1000 random cycles
   (PASS, balance report printed).
+* `tb/tb_gd_fixed.sv` runs a 1000-cycle RTL spot check of the 12 worst/edge
+  fixed masks for R2-b3-g0; all structural checks pass and the metrics match
+  the Python model (worst spot: mask `3ef`, destination 99.778 %, source
+  variance 1.60; `sim/log_fixed_r2g0.txt`).
 * Unit tests: `tb/debug/tb_pref.sv` (10k random preference cases),
   `tb/debug/tb_tree.sv` (tree vs scan), `tb/debug/tb_fill.sv`, `tb/debug/tb_fillg.sv`.
 

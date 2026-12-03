@@ -1,0 +1,15 @@
+FIXED mask=007 dest=100.000 srcvar=0.000
+FIXED mask=00e dest=100.000 srcvar=0.000
+FIXED mask=019 dest=100.000 srcvar=0.000
+FIXED mask=01a dest=100.000 srcvar=0.000
+FIXED mask=02a dest=100.000 srcvar=0.000
+FIXED mask=038 dest=100.000 srcvar=0.000
+FIXED mask=049 dest=100.000 srcvar=0.000
+FIXED mask=052 dest=100.000 srcvar=0.000
+FIXED mask=3ef dest=99.778 srcvar=1.600
+FIXED mask=1ed dest=100.000 srcvar=1.400
+FIXED mask=3ff dest=100.000 srcvar=0.000
+FIXED mask=155 dest=100.000 srcvar=0.000
+=== fixed spot check errors=9600 ===
+FATAL: tb/tb_gd_fixed.sv:89: fixed spot check failed
+       Time: 120355000  Scope: tb_gd_fixed

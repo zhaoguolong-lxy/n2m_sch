@@ -260,7 +260,7 @@ Model result (25-30 random seeds x 1000 cycles, window tiling exact):
 | + 1 odd-even swap pass | 5.9 / 10.4 / 3.7 | exact | 204 bits |
 | + 2 odd-even swap passes | **3.7 / 8.4 / 2.8** | exact | 204 bits |
 | local 3-candidate rotation + 2 swaps | 8.0 / 11.0 / 3.6 | exact | 204 bits |
-| same with 3-bit counters + 2 swaps | 3.5 / 6.5 / 2.9 | exact | 304 bits |
+| same with 3-bit counters + 2 swaps | 3.5 / 6.3 / 2.8 | exact | 304 bits |
 
 This policy has no per-source full matching and no serial 10-source chain: the
 rotation search is a K-way min (K <= 10), and the swaps are five independent
@@ -293,6 +293,7 @@ within the time budget or was not built.
 | 12 | global rotation, 2-bit counters, no swaps | 204 bits | 15.5 / 17.1 / 6.7 | n/s | n/s | meets <=20 in model |
 | 13 | global rotation, 2-bit counters, 2 swaps | 204 bits | **3.7 / 8.4 / 2.8** | n/s | n/s | best model fairness |
 | 14 | local 3-candidate rotation, 2-bit, 2 swaps | 204 bits | 8.0 / 11.0 / 3.6 | n/s | n/s | cheaper rotation, meets <=20 |
+| 14b | same, 3-bit counters + 2 swaps | 304 bits | 3.5 / 6.3 / 2.8 | n/s | n/s | best source numbers |
 | 15 | per-source grant phase (4 bits) | 40 bits | 482 / 395 / 560 | n/s | n/s | phase memory alone is not enough |
 | 16 | per-source pair counters (5 pairs) | 150 bits | 232 / 195 / 510 | n/s | n/s | loses within-pair ordering |
 

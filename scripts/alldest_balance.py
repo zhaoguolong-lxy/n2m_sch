@@ -82,6 +82,34 @@ def run_window(active_seq):
     return cnt
 
 
+def run_window_deficit(active_seq):
+    """Global destination window + per-source least-served slot alignment.
+
+    This is the 'bubble queue' prototype: the global window fixes destination
+    totals; each active source takes the free window slot it has served least.
+    """
+    cnt = [[0] * M for _ in range(N)]
+    dp = 0
+    trace = []
+    for t, active in enumerate(active_seq):
+        act = [i for i in range(N) if (active >> i) & 1]
+        k = len(act)
+        if k == 0:
+            continue
+        window = [(dp + r) % M for r in range(k)]
+        free = set(window)
+        assign = {}
+        for i in act:
+            j = min(free, key=lambda x: (cnt[i][x], x))
+            assign[i] = j
+            cnt[i][j] += 1
+            free.remove(j)
+        if t < 3:
+            trace.append((t + 1, act, window, assign))
+        dp = (dp + k) % M
+    return cnt, trace
+
+
 def metrics(cnt, valid):
     dest = [0] * M
     vals = []
@@ -148,5 +176,22 @@ def main():
                   f"src_dest_var_sum={sv:9.3f}")
 
 
+def worked_example():
+    """src1 / all sources / src3+src5, repeated."""
+    pattern = [1 << 1, (1 << N) - 1, (1 << 3) | (1 << 5)]
+    seq = [pattern[t % len(pattern)] for t in range(3000)]
+    print("\n== worked example: src1 / all / {src3,src5}, 3000 cycles ==")
+    for name, fn in (("WFA", lambda s: (run_wfa(s), [])),
+                     ("WINDOW-DEFICIT", run_window_deficit)):
+        cnt, trace = fn(seq)
+        dv, sv = metrics(cnt, all_valid())
+        dest = [sum(cnt[i][j] for i in range(N)) for j in range(M)]
+        print(f"  {name:15s} dest_var={dv:10.3f} src_dest_var_sum={sv:10.3f}")
+        print(f"  {'':15s} dest={dest}")
+        for step in trace:
+            print(f"    cycle {step[0]}: active={step[1]} window={step[2]} assign={step[3]}")
+
+
 if __name__ == "__main__":
     main()
+    worked_example()

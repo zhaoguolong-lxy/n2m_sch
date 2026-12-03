@@ -29,7 +29,7 @@ worktree; logs and CSVs are in `sim/` and `synth/`.
 * Delivered Pareto points:
   * **R2-b3-g0** (recommended): meets *every* fairness check, 11 008 / 186.
   * **R1-b3-g01** (area): meets the 50-seed and adversarial targets,
-    7 876 / 131, but one fixed-subset src outlier (23.6) at 1000 cycles.
+    7 862 / 129, but one fixed-subset src outlier (23.6) at 1000 cycles.
   * **R3-b3-g0** (maximum fairness): 14 140 / 241, fixed-subset
     99.715 % / 1.80.
 
@@ -71,8 +71,9 @@ The differences from `GD-sl1-w2-R3-b3` (search report) are deliberate and were
 measured: `w2` becomes lexicographic `(c, g!=0)`; the updated hand becomes the
 constant `7*i` rotation; the fill is the level-bucket `(g,j)` sort; and the
 candidate set is `g==0` (with a fallback to all) for the `g0` variants.  These
-changes reduce state from 324 to 334 bits (the 3-bit `g` costs 10 extra flops)
-and remove the hand update logic, while preserving the fairness targets.
+changes give 334 state bits (300 `c` + 30 `g` + 4 `gg`; the search model's
+324 bits used a 2-bit `g`) and remove the 40-bit hand state and its update
+logic, while preserving the fairness targets.
 
 ### 2.2 RTL modules
 
@@ -133,7 +134,7 @@ library; "cells" = mapped gate count, "levels" = `ltp` longest path).
 | R1-b2-g01 | 1 | 2 | `g<2` | 234 | 6 734 | 123 |
 | R2-b2-g01 | 2 | 2 | `g<2` | 234 | 9 387 | 170 |
 | R3-b2-g01 | 3 | 2 | `g<2` | 234 | 12 133 | 217 |
-| `gd_arbiter` R1-b3 | 1 | 3 | `g<2` | 334 | 8 808 | (wrapper) |
+| `gd_arbiter` R1-b3 | 1 | 3 | `g<2` | 334 | 8 810 | (wrapper) |
 
 Reference points in this repository with the same flow: default WFA
 2 267 cells / 32 levels; compact shift 1 195 / 29.

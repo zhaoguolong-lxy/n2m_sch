@@ -31,6 +31,8 @@ module tb_balance_rtl;
     fair_arbiter_shift #(.N(N),.M(M),.PTR_RESET(1)) dut (
 `elsif SHIFT_COMB_DUT
     fair_arbiter_shift_comb #(.N(N),.M(M),.PTR_RESET(1)) dut (
+`elsif SHIFT_COMB2_DUT
+    fair_arbiter_shift_comb2 #(.N(N),.M(M),.PTR_RESET(1)) dut (
 `elsif PAR_DUT
     fair_arbiter_balance_par #(.N(N),.M(M),.PTR_RESET(1)) dut (
 `elsif BANK_DUT

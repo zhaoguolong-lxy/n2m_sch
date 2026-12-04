@@ -1,7 +1,15 @@
 # Balance candidate comparison (experimental)
 
-Two single-cycle, all-destination balance tops are currently kept as
-experimental candidates.  They are **not** the default `rtl/fair_arbiter.v`.
+Two single-cycle balance candidates are kept as experimental tops.  They are
+**not** the default `rtl/fair_arbiter.v`.
+
+Both candidates are now **dual-mode**:
+
+- every active row requests all destinations -> use the balance scheduler;
+- any partial/mixed request -> fall back to the default single WFA;
+- the fallback is the repository default `rtl/fair_arbiter.v` +
+  `rtl/wfa_core.v`.  Each candidate is one top file (plus those default
+  dependencies); no candidate-specific core file is required.
 
 ## 1. `fair_arbiter_shift_comb2` (low area/depth)
 
@@ -17,7 +25,9 @@ dest = (dp + rank) mod 10
 dp = dp + 1
 ```
 
-PPA (project cmos flow): **974 cells / 27 levels**.
+All-destination path metrics are listed below.  The dual-mode top PPA
+(project cmos flow) is **4088 cells / 34 levels** because it contains both the
+balance path and the WFA fallback.
 
 Balance (50 seeds x 1000 cycles, `tb_balance_sweep.sv`):
 
@@ -51,9 +61,10 @@ Schedule:
 - state: `p`, run counter, previous K, K=10 rotation pointer (16 FFs);
 - no per-source destination counters.
 
-PPA (project cmos flow): **1311 cells / 34 levels**.  Generic mapping is
-1284 cells but 41 levels, so the cmos flow is the one that meets the level
-target.
+All-destination path metrics are listed below.  The dual-mode top PPA
+(project cmos flow) is **4495 cells / 40 levels**: it contains both the
+balance path and the WFA fallback, so the 35-level target is not met by this
+dual top.
 
 Balance (50 seeds x 1000 cycles):
 
@@ -79,9 +90,15 @@ per-source service memory, not the destination window.
 - exactly one grant for each active source and none for inactive sources;
 - `src_vld` / `dest_vld` and source/destination pointers agree with the grant.
 
-Both candidates pass **163,230 cycles** with 0 row/column violations.
-The sweep covers all 1023 fixed active subsets, the worked example, and
-50 random seeds for each of uniform-K, probability and burst modes.
+Both candidates pass **163,230 all-destination cycles** with 0 row/column
+violations.  The sweep covers all 1023 fixed active subsets, the worked
+example, and 50 random seeds for each of uniform-K, probability and burst
+modes.
+
+`tb/tb_balance_dual.sv` separately drives 3000 cycles of partial/mixed
+requests with random source and destination backpressure.  It checks
+maximality, orthogonality, request/bp qualification, and output pointer
+consistency.  Both dual tops PASS.
 
 ## 3. Source/destination separation
 

@@ -61,11 +61,12 @@ module shift_balance_core_comb2 #(
 endmodule
 
 //=============================================================================
-// fair_arbiter_shift_comb2.v - optimized source-shift top.
+// fair_arbiter_shift_comb2.v - dual-mode top.
 //
-// Same interface as rtl/fair_arbiter.v.  Assumes N==M and all active sources
-// requesting all destinations.  This is the low-depth comparison against the
-// per-source-counter balance top; it is not the default arbiter.
+// All-destination active rows: use the comb2 balance scheduler.
+// Partial/mixed requests: fall back to the default single WFA.
+// One self-contained candidate file; the WFA dependency is the repository
+// default rtl/fair_arbiter.v + rtl/wfa_core.v.
 //=============================================================================
 `default_nettype none
 module fair_arbiter_shift_comb2 #(
@@ -83,37 +84,72 @@ module fair_arbiter_shift_comb2 #(
 );
     localparam integer CWN=$clog2(N), CWM=$clog2(M), NM=N*M;
     genvar i,j,b;
-    wire [NM-1:0] core_req, core_grant;
+
+    wire [NM-1:0] eff_req;
+    wire [N-1:0] row_any, row_all;
+    wire bal_mode;
+    wire [NM-1:0] bal_req;
+    wire [N-1:0] bal_sbp;
+    wire [M-1:0] bal_dbp;
+
+    generate
+        for (i=0;i<N;i=i+1) for (j=0;j<M;j=j+1) begin : g_eff
+            assign eff_req[i*M+j] = i_src_dest_req[i][j]
+                                  & ~i_src_bp[i] & ~i_dest_bp[j];
+        end
+    endgenerate
+    generate
+        for (i=0;i<N;i=i+1) begin : g_rows
+            assign row_any[i] = |eff_req[i*M +: M];
+            assign row_all[i] = &eff_req[i*M +: M];
+        end
+    endgenerate
+    assign bal_mode = (|row_any) && ((row_any & ~row_all) == 0);
+    assign bal_req = bal_mode ? i_src_dest_req : {NM{1'b0}};
+    assign bal_sbp = bal_mode ? i_src_bp : {N{1'b0}};
+    assign bal_dbp = bal_mode ? i_dest_bp : {M{1'b0}};
+
+    wire [NM-1:0] core_req = bal_req;
+    wire [NM-1:0] core_grant;
     wire [N-1:0] core_sv;
     wire [M-1:0] core_dv;
     wire [N*CWM-1:0] core_sptr;
 
-    generate
-        for (i=0;i<N;i=i+1) for (j=0;j<M;j=j+1) begin : g_req
-            assign core_req[i*M+j] = i_src_dest_req[i][j];
-        end
-    endgenerate
-
     shift_balance_core_comb2 #(.N(N),.M(M),.PTR_RESET(PTR_RESET)) u_core (
         .clk(clk), .rst_n(rst_n), .i_req_flat(core_req),
-        .i_src_bp(i_src_bp), .i_dest_bp(i_dest_bp),
+        .i_src_bp(bal_sbp), .i_dest_bp(bal_dbp),
         .o_grant_flat(core_grant), .o_src_vld(core_sv),
         .o_dest_vld(core_dv), .o_src_ptr(core_sptr)
     );
 
-    assign o_grant_rand_vld = core_grant;
-    assign o_grant_src_vld = core_sv;
-    assign o_grant_dest_vld = core_dv;
+    wire [NM-1:0] wfa_grant;
+    wire [N-1:0] wfa_sv;
+    wire [M-1:0] wfa_dv;
+    wire [N-1:0][CWM-1:0] wfa_sptr;
+    wire [M-1:0][CWN-1:0] wfa_dptr;
+    fair_arbiter #(.N(N),.M(M),.PTR_RESET(PTR_RESET)) u_wfa (
+        .clk(clk), .rst_n(rst_n),
+        .i_src_dest_req(i_src_dest_req), .i_src_bp(i_src_bp),
+        .i_dest_bp(i_dest_bp),
+        .o_grant_rand_vld(wfa_grant), .o_grant_src_vld(wfa_sv),
+        .o_grant_src_ptr(wfa_sptr), .o_grant_dest_vld(wfa_dv),
+        .o_grant_dest_ptr(wfa_dptr)
+    );
+
+    wire [NM-1:0] sel_grant = bal_mode ? core_grant : wfa_grant;
+    assign o_grant_rand_vld = sel_grant;
+    assign o_grant_src_vld = bal_mode ? core_sv : wfa_sv;
+    assign o_grant_dest_vld = bal_mode ? core_dv : wfa_dv;
 
     generate for (i=0;i<N;i=i+1) begin : g_sp
-        for (b=0;b<CWM;b=b+1)
-            assign o_grant_src_ptr[i][b] = core_sptr[i*CWM+b];
+        assign o_grant_src_ptr[i] = bal_mode
+             ? core_sptr[i*CWM +: CWM] : wfa_sptr[i];
     end endgenerate
     generate for (j=0;j<M;j=j+1) begin : g_dp
         for (b=0;b<CWN;b=b+1) begin : g_dpb
             wire [N-1:0] terms;
             for (i=0;i<N;i=i+1)
-                assign terms[i] = core_grant[i*M+j] & ((i>>b)&1'b1);
+                assign terms[i] = sel_grant[i*M+j] & ((i>>b)&1'b1);
             assign o_grant_dest_ptr[j][b] = |terms;
         end
     end endgenerate

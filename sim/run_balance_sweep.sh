@@ -21,5 +21,5 @@ else
 fi
 
 mkdir -p sim
-iverilog -g2012 -DDUT="$DUT" -I. -o sim/balance_sweep.vvp "$TOP" tb/tb_balance_sweep.sv
+iverilog -g2012 -DDUT="$DUT" -I. -o sim/balance_sweep.vvp rtl/wfa_core.v rtl/fair_arbiter.v "$TOP" tb/tb_balance_sweep.sv
 vvp sim/balance_sweep.vvp

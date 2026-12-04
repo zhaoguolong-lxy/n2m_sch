@@ -31,19 +31,19 @@ case "$MODE" in
         ;;
     comb2)
         MODULE=fair_arbiter_shift_comb2
-        SRC="rtl/fair_arbiter_shift_comb2.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v rtl/fair_arbiter_shift_comb2.v"
         ;;
     comb22)
         MODULE=fair_arbiter_shift_comb22
-        SRC="rtl/fair_arbiter_shift_comb22.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v rtl/fair_arbiter_shift_comb22.v"
         ;;
     shift)
         MODULE=fair_arbiter_shift_comb2
-        SRC="rtl/fair_arbiter_shift_comb2.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v rtl/fair_arbiter_shift_comb2.v"
         ;;
     balance)
         MODULE=fair_arbiter_shift_comb22
-        SRC="rtl/fair_arbiter_shift_comb22.v"
+        SRC="rtl/wfa_core.v rtl/fair_arbiter.v rtl/fair_arbiter_shift_comb22.v"
         ;;
     sky130)
         MODULE=fair_arbiter

@@ -1,0 +1,10 @@
+FIXED subsets=1023 bad=0 worst_dest_range=0
+WORKED dest=1300/1300 ratio=1.000000 src_var=113353.80
+RANDOM mode=0 seeds=50 worst_maxmin=1.17485 (85.117%) src_var_mean=819.35 max=1064.26
+WARN mode=0 worst ratio above 1.005
+RANDOM mode=1 seeds=50 worst_maxmin=1.14105 (87.638%) src_var_mean=683.25 max=947.97
+WARN mode=1 worst ratio above 1.005
+RANDOM mode=2 seeds=50 worst_maxmin=1.01667 (98.361%) src_var_mean=26.75 max=44.64
+WARN mode=2 worst ratio above 1.005
+FATAL: tb/tb_balance_sweep.sv:280: BALANCE SWEEP FAILED: 1
+       Time: 1667516000  Scope: tb_balance_sweep

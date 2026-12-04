@@ -1,0 +1,2537 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+
+-- Running command `read_verilog -sv work/sep_struct_cntonly.v; chparam -set CB 3 -set KLEAD 2 fair_arbiter_sep; synth -top fair_arbiter_sep; flatten; abc -g cmos; opt_clean; stat; ltp -noff' --
+
+1. Executing Verilog-2005 frontend: work/sep_struct_cntonly.v
+Parsing SystemVerilog input from `work/sep_struct_cntonly.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter_sep'.
+Warning: Replacing memory \tot with list of registers. See work/sep_struct_cntonly.v:352
+Warning: Replacing memory \m2 with list of registers. See work/sep_struct_cntonly.v:351
+Warning: Replacing memory \m1 with list of registers. See work/sep_struct_cntonly.v:350
+Warning: Replacing memory \m0 with list of registers. See work/sep_struct_cntonly.v:349
+Warning: Replacing memory \g_l2.ei2 with list of registers. See work/sep_struct_cntonly.v:187, work/sep_struct_cntonly.v:184
+Warning: Replacing memory \g_l2.ev2 with list of registers. See work/sep_struct_cntonly.v:187, work/sep_struct_cntonly.v:184
+Warning: Replacing memory \g_l2.di2 with list of registers. See work/sep_struct_cntonly.v:184, work/sep_struct_cntonly.v:181
+Warning: Replacing memory \g_l2.dv2 with list of registers. See work/sep_struct_cntonly.v:184, work/sep_struct_cntonly.v:181
+Warning: Replacing memory \g_l2.ci2 with list of registers. See work/sep_struct_cntonly.v:181, work/sep_struct_cntonly.v:177
+Warning: Replacing memory \g_l2.cv2 with list of registers. See work/sep_struct_cntonly.v:181, work/sep_struct_cntonly.v:177
+Warning: Replacing memory \g_l2.bi2 with list of registers. See work/sep_struct_cntonly.v:177, work/sep_struct_cntonly.v:173
+Warning: Replacing memory \g_l2.bv2 with list of registers. See work/sep_struct_cntonly.v:177, work/sep_struct_cntonly.v:173
+Warning: Replacing memory \g_l2.ai2 with list of registers. See work/sep_struct_cntonly.v:173, work/sep_struct_cntonly.v:166
+Warning: Replacing memory \g_l2.av2 with list of registers. See work/sep_struct_cntonly.v:173, work/sep_struct_cntonly.v:165
+Warning: Replacing memory \iany_a with list of registers. See work/sep_struct_cntonly.v:338
+Warning: Replacing memory \d2a with list of registers. See work/sep_struct_cntonly.v:337
+Warning: Replacing memory \b1a with list of registers. See work/sep_struct_cntonly.v:337, work/sep_struct_cntonly.v:336
+Warning: Replacing memory \d1a with list of registers. See work/sep_struct_cntonly.v:335
+Warning: Replacing memory \d0a with list of registers. See work/sep_struct_cntonly.v:334
+Warning: Replacing memory \b0a with list of registers. See work/sep_struct_cntonly.v:334, work/sep_struct_cntonly.v:333
+Warning: Replacing memory \apos_a with list of registers. See work/sep_struct_cntonly.v:332
+Warning: Replacing memory \n2a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:331
+Warning: Replacing memory \n1a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:330
+Warning: Replacing memory \n0a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:329
+Warning: Replacing memory \inc_a with list of registers. See work/sep_struct_cntonly.v:329, work/sep_struct_cntonly.v:328
+Warning: Replacing memory \grow with list of registers. See work/sep_struct_cntonly.v:286, work/sep_struct_cntonly.v:283
+Warning: Replacing memory \dest with list of registers. See work/sep_struct_cntonly.v:284, work/sep_struct_cntonly.v:274
+Warning: Replacing memory \slot with list of registers. See work/sep_struct_cntonly.v:272, work/sep_struct_cntonly.v:271
+Warning: Replacing memory \pi with list of registers. See work/sep_struct_cntonly.v:260
+Warning: Replacing memory \pv with list of registers. See work/sep_struct_cntonly.v:260
+Warning: Replacing memory \oi with list of registers. See work/sep_struct_cntonly.v:260, work/sep_struct_cntonly.v:257
+Warning: Replacing memory \ov with list of registers. See work/sep_struct_cntonly.v:260, work/sep_struct_cntonly.v:257
+Warning: Replacing memory \ni with list of registers. See work/sep_struct_cntonly.v:257, work/sep_struct_cntonly.v:253
+Warning: Replacing memory \nv with list of registers. See work/sep_struct_cntonly.v:257, work/sep_struct_cntonly.v:253
+Warning: Replacing memory \mi with list of registers. See work/sep_struct_cntonly.v:253, work/sep_struct_cntonly.v:249
+Warning: Replacing memory \mv with list of registers. See work/sep_struct_cntonly.v:253, work/sep_struct_cntonly.v:249
+Warning: Replacing memory \cost_i with list of registers. See work/sep_struct_cntonly.v:233
+Warning: Replacing memory \cost with list of registers. See work/sep_struct_cntonly.v:229
+Warning: Replacing memory \q2 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \q1 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \q0 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \ei with list of registers. See work/sep_struct_cntonly.v:147, work/sep_struct_cntonly.v:144
+Warning: Replacing memory \ev with list of registers. See work/sep_struct_cntonly.v:147, work/sep_struct_cntonly.v:144
+Warning: Replacing memory \di with list of registers. See work/sep_struct_cntonly.v:144, work/sep_struct_cntonly.v:141
+Warning: Replacing memory \dv with list of registers. See work/sep_struct_cntonly.v:144, work/sep_struct_cntonly.v:141
+Warning: Replacing memory \ci with list of registers. See work/sep_struct_cntonly.v:141, work/sep_struct_cntonly.v:137
+Warning: Replacing memory \cv with list of registers. See work/sep_struct_cntonly.v:141, work/sep_struct_cntonly.v:137
+Warning: Replacing memory \bi with list of registers. See work/sep_struct_cntonly.v:137, work/sep_struct_cntonly.v:133
+Warning: Replacing memory \bv with list of registers. See work/sep_struct_cntonly.v:137, work/sep_struct_cntonly.v:133
+Warning: Replacing memory \ai with list of registers. See work/sep_struct_cntonly.v:133, work/sep_struct_cntonly.v:126
+Warning: Replacing memory \av with list of registers. See work/sep_struct_cntonly.v:133, work/sep_struct_cntonly.v:125
+Warning: Replacing memory \rank with list of registers. See work/sep_struct_cntonly.v:92
+Warning: Replacing memory \rhi with list of registers. See work/sep_struct_cntonly.v:91, work/sep_struct_cntonly.v:90
+Warning: Replacing memory \rlo with list of registers. See work/sep_struct_cntonly.v:89, work/sep_struct_cntonly.v:88
+Successfully finished Verilog frontend.
+Parameter \CB = 3
+Parameter \KLEAD = 2
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\fair_arbiter_sep'.
+Parameter \CB = 3
+Parameter \KLEAD = 2
+Generating RTLIL representation for module `$paramod$72d5d2291bfda3cbad398e032903649d92fa4508\fair_arbiter_sep'.
+Warning: Replacing memory \tot with list of registers. See work/sep_struct_cntonly.v:352
+Warning: Replacing memory \m2 with list of registers. See work/sep_struct_cntonly.v:351
+Warning: Replacing memory \m1 with list of registers. See work/sep_struct_cntonly.v:350
+Warning: Replacing memory \m0 with list of registers. See work/sep_struct_cntonly.v:349
+Warning: Replacing memory \g_l2.ei2 with list of registers. See work/sep_struct_cntonly.v:187, work/sep_struct_cntonly.v:184
+Warning: Replacing memory \g_l2.ev2 with list of registers. See work/sep_struct_cntonly.v:187, work/sep_struct_cntonly.v:184
+Warning: Replacing memory \g_l2.di2 with list of registers. See work/sep_struct_cntonly.v:184, work/sep_struct_cntonly.v:181
+Warning: Replacing memory \g_l2.dv2 with list of registers. See work/sep_struct_cntonly.v:184, work/sep_struct_cntonly.v:181
+Warning: Replacing memory \g_l2.ci2 with list of registers. See work/sep_struct_cntonly.v:181, work/sep_struct_cntonly.v:177
+Warning: Replacing memory \g_l2.cv2 with list of registers. See work/sep_struct_cntonly.v:181, work/sep_struct_cntonly.v:177
+Warning: Replacing memory \g_l2.bi2 with list of registers. See work/sep_struct_cntonly.v:177, work/sep_struct_cntonly.v:173
+Warning: Replacing memory \g_l2.bv2 with list of registers. See work/sep_struct_cntonly.v:177, work/sep_struct_cntonly.v:173
+Warning: Replacing memory \g_l2.ai2 with list of registers. See work/sep_struct_cntonly.v:173, work/sep_struct_cntonly.v:166
+Warning: Replacing memory \g_l2.av2 with list of registers. See work/sep_struct_cntonly.v:173, work/sep_struct_cntonly.v:165
+Warning: Replacing memory \iany_a with list of registers. See work/sep_struct_cntonly.v:338
+Warning: Replacing memory \d2a with list of registers. See work/sep_struct_cntonly.v:337
+Warning: Replacing memory \b1a with list of registers. See work/sep_struct_cntonly.v:337, work/sep_struct_cntonly.v:336
+Warning: Replacing memory \d1a with list of registers. See work/sep_struct_cntonly.v:335
+Warning: Replacing memory \d0a with list of registers. See work/sep_struct_cntonly.v:334
+Warning: Replacing memory \b0a with list of registers. See work/sep_struct_cntonly.v:334, work/sep_struct_cntonly.v:333
+Warning: Replacing memory \apos_a with list of registers. See work/sep_struct_cntonly.v:332
+Warning: Replacing memory \n2a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:331
+Warning: Replacing memory \n1a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:330
+Warning: Replacing memory \n0a with list of registers. See work/sep_struct_cntonly.v:332, work/sep_struct_cntonly.v:329
+Warning: Replacing memory \inc_a with list of registers. See work/sep_struct_cntonly.v:329, work/sep_struct_cntonly.v:328
+Warning: Replacing memory \grow with list of registers. See work/sep_struct_cntonly.v:286, work/sep_struct_cntonly.v:283
+Warning: Replacing memory \dest with list of registers. See work/sep_struct_cntonly.v:284, work/sep_struct_cntonly.v:274
+Warning: Replacing memory \slot with list of registers. See work/sep_struct_cntonly.v:272, work/sep_struct_cntonly.v:271
+Warning: Replacing memory \pi with list of registers. See work/sep_struct_cntonly.v:260
+Warning: Replacing memory \pv with list of registers. See work/sep_struct_cntonly.v:260
+Warning: Replacing memory \oi with list of registers. See work/sep_struct_cntonly.v:260, work/sep_struct_cntonly.v:257
+Warning: Replacing memory \ov with list of registers. See work/sep_struct_cntonly.v:260, work/sep_struct_cntonly.v:257
+Warning: Replacing memory \ni with list of registers. See work/sep_struct_cntonly.v:257, work/sep_struct_cntonly.v:253
+Warning: Replacing memory \nv with list of registers. See work/sep_struct_cntonly.v:257, work/sep_struct_cntonly.v:253
+Warning: Replacing memory \mi with list of registers. See work/sep_struct_cntonly.v:253, work/sep_struct_cntonly.v:249
+Warning: Replacing memory \mv with list of registers. See work/sep_struct_cntonly.v:253, work/sep_struct_cntonly.v:249
+Warning: Replacing memory \cost_i with list of registers. See work/sep_struct_cntonly.v:233
+Warning: Replacing memory \cost with list of registers. See work/sep_struct_cntonly.v:229
+Warning: Replacing memory \q2 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \q1 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \q0 with list of registers. See work/sep_struct_cntonly.v:199
+Warning: Replacing memory \ei with list of registers. See work/sep_struct_cntonly.v:147, work/sep_struct_cntonly.v:144
+Warning: Replacing memory \ev with list of registers. See work/sep_struct_cntonly.v:147, work/sep_struct_cntonly.v:144
+Warning: Replacing memory \di with list of registers. See work/sep_struct_cntonly.v:144, work/sep_struct_cntonly.v:141
+Warning: Replacing memory \dv with list of registers. See work/sep_struct_cntonly.v:144, work/sep_struct_cntonly.v:141
+Warning: Replacing memory \ci with list of registers. See work/sep_struct_cntonly.v:141, work/sep_struct_cntonly.v:137
+Warning: Replacing memory \cv with list of registers. See work/sep_struct_cntonly.v:141, work/sep_struct_cntonly.v:137
+Warning: Replacing memory \bi with list of registers. See work/sep_struct_cntonly.v:137, work/sep_struct_cntonly.v:133
+Warning: Replacing memory \bv with list of registers. See work/sep_struct_cntonly.v:137, work/sep_struct_cntonly.v:133
+Warning: Replacing memory \ai with list of registers. See work/sep_struct_cntonly.v:133, work/sep_struct_cntonly.v:126
+Warning: Replacing memory \av with list of registers. See work/sep_struct_cntonly.v:133, work/sep_struct_cntonly.v:125
+Warning: Replacing memory \rank with list of registers. See work/sep_struct_cntonly.v:92
+Warning: Replacing memory \rhi with list of registers. See work/sep_struct_cntonly.v:91, work/sep_struct_cntonly.v:90
+Warning: Replacing memory \rlo with list of registers. See work/sep_struct_cntonly.v:89, work/sep_struct_cntonly.v:88
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_sep
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_sep
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 16 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+Found and cleaned up 16 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+Cleaned up 32 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 10 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:98$2148 in module fair_arbiter_sep.
+Marked 16 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:122$2189 in module fair_arbiter_sep.
+Marked 6 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:198$2226 in module fair_arbiter_sep.
+Marked 112 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:209$2245 in module fair_arbiter_sep.
+Marked 15 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:247$2758 in module fair_arbiter_sep.
+Marked 20 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:267$2774 in module fair_arbiter_sep.
+Marked 10 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:281$2835 in module fair_arbiter_sep.
+Marked 16 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:162$3527 in module fair_arbiter_sep.
+Marked 1 switch rules as full_case in process $proc$work/sep_struct_cntonly.v:345$4054 in module fair_arbiter_sep.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 41 redundant assignments.
+Promoted 548 assignments to connections.
+
+3.2.4. Executing PROC_INIT pass (extract init attributes).
+
+3.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+
+3.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~205 debug messages>
+
+3.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+     1/10: $10\tmp_win[4:0]
+     2/10: $9\tmp_win[4:0]
+     3/10: $8\tmp_win[4:0]
+     4/10: $7\tmp_win[4:0]
+     5/10: $6\tmp_win[4:0]
+     6/10: $5\tmp_win[4:0]
+     7/10: $4\tmp_win[4:0]
+     8/10: $3\tmp_win[4:0]
+     9/10: $2\tmp_win[4:0]
+    10/10: $1\tmp_win[4:0]
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+     1/32: $1\l1v[6:0]
+     2/32: $1\L1[3:0]
+     3/32: $1\ei[0][3:0]
+     4/32: $1\ev[0][6:0]
+     5/32: $1\di[1][3:0]
+     6/32: $1\dv[1][6:0]
+     7/32: $1\di[0][3:0]
+     8/32: $1\dv[0][6:0]
+     9/32: $1\ci[3][3:0]
+    10/32: $1\cv[3][6:0]
+    11/32: $1\ci[2][3:0]
+    12/32: $1\cv[2][6:0]
+    13/32: $1\ci[1][3:0]
+    14/32: $1\cv[1][6:0]
+    15/32: $1\ci[0][3:0]
+    16/32: $1\cv[0][6:0]
+    17/32: $1\bi[7][3:0]
+    18/32: $1\bv[7][6:0]
+    19/32: $1\bi[6][3:0]
+    20/32: $1\bv[6][6:0]
+    21/32: $1\bi[5][3:0]
+    22/32: $1\bv[5][6:0]
+    23/32: $1\bi[4][3:0]
+    24/32: $1\bv[4][6:0]
+    25/32: $1\bi[3][3:0]
+    26/32: $1\bv[3][6:0]
+    27/32: $1\bi[2][3:0]
+    28/32: $1\bv[2][6:0]
+    29/32: $1\bi[1][3:0]
+    30/32: $1\bv[1][6:0]
+    31/32: $1\bi[0][3:0]
+    32/32: $1\bv[0][6:0]
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+     1/6: $1$mem2reg_rd$\m2$work/sep_struct_cntonly.v:200$2083_DATA[9:0]$2244
+     2/6: $1$mem2reg_rd$\m1$work/sep_struct_cntonly.v:200$2082_DATA[9:0]$2243
+     3/6: $1$mem2reg_rd$\m0$work/sep_struct_cntonly.v:200$2081_DATA[9:0]$2242
+     4/6: $1$mem2reg_rd$\m2$work/sep_struct_cntonly.v:199$2080_DATA[9:0]$2241
+     5/6: $1$mem2reg_rd$\m1$work/sep_struct_cntonly.v:199$2079_DATA[9:0]$2240
+     6/6: $1$mem2reg_rd$\m0$work/sep_struct_cntonly.v:199$2078_DATA[9:0]$2239
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+     1/304: $80\tmp_cost[4:0]
+     2/304: $79\tmp_cost[4:0]
+     3/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2115_DATA[3:0]$2747
+     4/304: $78\tmp_cost[4:0]
+     5/304: $77\tmp_cost[4:0]
+     6/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2114_DATA[3:0]$2737
+     7/304: $1\cost[15][3:0]
+     8/304: $16\cst[3:0]
+     9/304: $16\v2[2:0]
+    10/304: $16\dh2[3:0]
+    11/304: $76\tmp_cost[4:0]
+    12/304: $16\sh2[3:0]
+    13/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2115_DATA[3:0]$2736
+    14/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2115_ADDR[3:0]$2735
+    15/304: $16\v1[2:0]
+    16/304: $16\dh1[3:0]
+    17/304: $16\sh1[3:0]
+    18/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2114_DATA[3:0]$2734
+    19/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2114_ADDR[3:0]$2733
+    20/304: $75\tmp_cost[4:0]
+    21/304: $74\tmp_cost[4:0]
+    22/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2113_DATA[3:0]$2719
+    23/304: $73\tmp_cost[4:0]
+    24/304: $72\tmp_cost[4:0]
+    25/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2112_DATA[3:0]$2709
+    26/304: $1\cost[14][3:0]
+    27/304: $15\cst[3:0]
+    28/304: $15\v2[2:0]
+    29/304: $15\dh2[3:0]
+    30/304: $71\tmp_cost[4:0]
+    31/304: $15\sh2[3:0]
+    32/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2113_DATA[3:0]$2708
+    33/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2113_ADDR[3:0]$2707
+    34/304: $15\v1[2:0]
+    35/304: $15\dh1[3:0]
+    36/304: $15\sh1[3:0]
+    37/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2112_DATA[3:0]$2706
+    38/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2112_ADDR[3:0]$2705
+    39/304: $70\tmp_cost[4:0]
+    40/304: $69\tmp_cost[4:0]
+    41/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2111_DATA[3:0]$2691
+    42/304: $68\tmp_cost[4:0]
+    43/304: $67\tmp_cost[4:0]
+    44/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2110_DATA[3:0]$2681
+    45/304: $1\cost[13][3:0]
+    46/304: $14\cst[3:0]
+    47/304: $14\v2[2:0]
+    48/304: $14\dh2[3:0]
+    49/304: $66\tmp_cost[4:0]
+    50/304: $14\sh2[3:0]
+    51/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2111_DATA[3:0]$2680
+    52/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2111_ADDR[3:0]$2679
+    53/304: $14\v1[2:0]
+    54/304: $14\dh1[3:0]
+    55/304: $14\sh1[3:0]
+    56/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2110_DATA[3:0]$2678
+    57/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2110_ADDR[3:0]$2677
+    58/304: $65\tmp_cost[4:0]
+    59/304: $64\tmp_cost[4:0]
+    60/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2109_DATA[3:0]$2663
+    61/304: $63\tmp_cost[4:0]
+    62/304: $62\tmp_cost[4:0]
+    63/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2108_DATA[3:0]$2653
+    64/304: $1\cost[12][3:0]
+    65/304: $13\cst[3:0]
+    66/304: $13\v2[2:0]
+    67/304: $13\dh2[3:0]
+    68/304: $61\tmp_cost[4:0]
+    69/304: $13\sh2[3:0]
+    70/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2109_DATA[3:0]$2652
+    71/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2109_ADDR[3:0]$2651
+    72/304: $13\v1[2:0]
+    73/304: $13\dh1[3:0]
+    74/304: $13\sh1[3:0]
+    75/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2108_DATA[3:0]$2650
+    76/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2108_ADDR[3:0]$2649
+    77/304: $60\tmp_cost[4:0]
+    78/304: $59\tmp_cost[4:0]
+    79/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2107_DATA[3:0]$2635
+    80/304: $58\tmp_cost[4:0]
+    81/304: $57\tmp_cost[4:0]
+    82/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2106_DATA[3:0]$2625
+    83/304: $1\cost[11][3:0]
+    84/304: $12\cst[3:0]
+    85/304: $12\v2[2:0]
+    86/304: $12\dh2[3:0]
+    87/304: $56\tmp_cost[4:0]
+    88/304: $12\sh2[3:0]
+    89/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2107_DATA[3:0]$2624
+    90/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2107_ADDR[3:0]$2623
+    91/304: $12\v1[2:0]
+    92/304: $12\dh1[3:0]
+    93/304: $12\sh1[3:0]
+    94/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2106_DATA[3:0]$2622
+    95/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2106_ADDR[3:0]$2621
+    96/304: $55\tmp_cost[4:0]
+    97/304: $54\tmp_cost[4:0]
+    98/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2105_DATA[3:0]$2607
+    99/304: $53\tmp_cost[4:0]
+   100/304: $52\tmp_cost[4:0]
+   101/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2104_DATA[3:0]$2597
+   102/304: $1\cost[10][3:0]
+   103/304: $11\cst[3:0]
+   104/304: $11\v2[2:0]
+   105/304: $11\dh2[3:0]
+   106/304: $51\tmp_cost[4:0]
+   107/304: $11\sh2[3:0]
+   108/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2105_DATA[3:0]$2596
+   109/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2105_ADDR[3:0]$2595
+   110/304: $11\v1[2:0]
+   111/304: $11\dh1[3:0]
+   112/304: $11\sh1[3:0]
+   113/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2104_DATA[3:0]$2594
+   114/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2104_ADDR[3:0]$2593
+   115/304: $50\tmp_cost[4:0]
+   116/304: $49\tmp_cost[4:0]
+   117/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2103_DATA[3:0]$2579
+   118/304: $48\tmp_cost[4:0]
+   119/304: $47\tmp_cost[4:0]
+   120/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2102_DATA[3:0]$2569
+   121/304: $1\cost[9][3:0]
+   122/304: $10\cst[3:0]
+   123/304: $10\v2[2:0]
+   124/304: $10\dh2[3:0]
+   125/304: $46\tmp_cost[4:0]
+   126/304: $10\sh2[3:0]
+   127/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2103_DATA[3:0]$2568
+   128/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2103_ADDR[3:0]$2567
+   129/304: $10\v1[2:0]
+   130/304: $10\dh1[3:0]
+   131/304: $10\sh1[3:0]
+   132/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2102_DATA[3:0]$2566
+   133/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2102_ADDR[3:0]$2565
+   134/304: $45\tmp_cost[4:0]
+   135/304: $44\tmp_cost[4:0]
+   136/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2101_DATA[3:0]$2551
+   137/304: $43\tmp_cost[4:0]
+   138/304: $42\tmp_cost[4:0]
+   139/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2100_DATA[3:0]$2541
+   140/304: $1\cost[8][3:0]
+   141/304: $9\cst[3:0]
+   142/304: $9\v2[2:0]
+   143/304: $9\dh2[3:0]
+   144/304: $41\tmp_cost[4:0]
+   145/304: $9\sh2[3:0]
+   146/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2101_DATA[3:0]$2540
+   147/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2101_ADDR[3:0]$2539
+   148/304: $9\v1[2:0]
+   149/304: $9\dh1[3:0]
+   150/304: $9\sh1[3:0]
+   151/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2100_DATA[3:0]$2538
+   152/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2100_ADDR[3:0]$2537
+   153/304: $40\tmp_cost[4:0]
+   154/304: $39\tmp_cost[4:0]
+   155/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2099_DATA[3:0]$2523
+   156/304: $38\tmp_cost[4:0]
+   157/304: $37\tmp_cost[4:0]
+   158/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2098_DATA[3:0]$2513
+   159/304: $1\cost[7][3:0]
+   160/304: $8\cst[3:0]
+   161/304: $8\v2[2:0]
+   162/304: $8\dh2[3:0]
+   163/304: $36\tmp_cost[4:0]
+   164/304: $8\sh2[3:0]
+   165/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2099_DATA[3:0]$2512
+   166/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2099_ADDR[3:0]$2511
+   167/304: $8\v1[2:0]
+   168/304: $8\dh1[3:0]
+   169/304: $8\sh1[3:0]
+   170/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2098_DATA[3:0]$2510
+   171/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2098_ADDR[3:0]$2509
+   172/304: $35\tmp_cost[4:0]
+   173/304: $34\tmp_cost[4:0]
+   174/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2097_DATA[3:0]$2495
+   175/304: $33\tmp_cost[4:0]
+   176/304: $32\tmp_cost[4:0]
+   177/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2096_DATA[3:0]$2485
+   178/304: $1\cost[6][3:0]
+   179/304: $7\cst[3:0]
+   180/304: $7\v2[2:0]
+   181/304: $7\dh2[3:0]
+   182/304: $31\tmp_cost[4:0]
+   183/304: $7\sh2[3:0]
+   184/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2097_DATA[3:0]$2484
+   185/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2097_ADDR[3:0]$2483
+   186/304: $7\v1[2:0]
+   187/304: $7\dh1[3:0]
+   188/304: $7\sh1[3:0]
+   189/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2096_DATA[3:0]$2482
+   190/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2096_ADDR[3:0]$2481
+   191/304: $30\tmp_cost[4:0]
+   192/304: $29\tmp_cost[4:0]
+   193/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2095_DATA[3:0]$2467
+   194/304: $28\tmp_cost[4:0]
+   195/304: $27\tmp_cost[4:0]
+   196/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2094_DATA[3:0]$2457
+   197/304: $1\cost[5][3:0]
+   198/304: $6\cst[3:0]
+   199/304: $6\v2[2:0]
+   200/304: $6\dh2[3:0]
+   201/304: $26\tmp_cost[4:0]
+   202/304: $6\sh2[3:0]
+   203/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2095_DATA[3:0]$2456
+   204/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2095_ADDR[3:0]$2455
+   205/304: $6\v1[2:0]
+   206/304: $6\dh1[3:0]
+   207/304: $6\sh1[3:0]
+   208/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2094_DATA[3:0]$2454
+   209/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2094_ADDR[3:0]$2453
+   210/304: $25\tmp_cost[4:0]
+   211/304: $24\tmp_cost[4:0]
+   212/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2093_DATA[3:0]$2439
+   213/304: $23\tmp_cost[4:0]
+   214/304: $22\tmp_cost[4:0]
+   215/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2092_DATA[3:0]$2429
+   216/304: $1\cost[4][3:0]
+   217/304: $5\cst[3:0]
+   218/304: $5\v2[2:0]
+   219/304: $5\dh2[3:0]
+   220/304: $21\tmp_cost[4:0]
+   221/304: $5\sh2[3:0]
+   222/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2093_DATA[3:0]$2428
+   223/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2093_ADDR[3:0]$2427
+   224/304: $5\v1[2:0]
+   225/304: $5\dh1[3:0]
+   226/304: $5\sh1[3:0]
+   227/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2092_DATA[3:0]$2426
+   228/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2092_ADDR[3:0]$2425
+   229/304: $20\tmp_cost[4:0]
+   230/304: $19\tmp_cost[4:0]
+   231/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2091_DATA[3:0]$2411
+   232/304: $18\tmp_cost[4:0]
+   233/304: $17\tmp_cost[4:0]
+   234/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2090_DATA[3:0]$2401
+   235/304: $1\cost[3][3:0]
+   236/304: $4\cst[3:0]
+   237/304: $4\v2[2:0]
+   238/304: $4\dh2[3:0]
+   239/304: $16\tmp_cost[4:0]
+   240/304: $4\sh2[3:0]
+   241/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2091_DATA[3:0]$2400
+   242/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2091_ADDR[3:0]$2399
+   243/304: $4\v1[2:0]
+   244/304: $4\dh1[3:0]
+   245/304: $4\sh1[3:0]
+   246/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2090_DATA[3:0]$2398
+   247/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2090_ADDR[3:0]$2397
+   248/304: $15\tmp_cost[4:0]
+   249/304: $14\tmp_cost[4:0]
+   250/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2089_DATA[3:0]$2383
+   251/304: $13\tmp_cost[4:0]
+   252/304: $12\tmp_cost[4:0]
+   253/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2088_DATA[3:0]$2373
+   254/304: $1\cost[2][3:0]
+   255/304: $3\cst[3:0]
+   256/304: $3\v2[2:0]
+   257/304: $3\dh2[3:0]
+   258/304: $11\tmp_cost[4:0]
+   259/304: $3\sh2[3:0]
+   260/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2089_DATA[3:0]$2372
+   261/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2089_ADDR[3:0]$2371
+   262/304: $3\v1[2:0]
+   263/304: $3\dh1[3:0]
+   264/304: $3\sh1[3:0]
+   265/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2088_DATA[3:0]$2370
+   266/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2088_ADDR[3:0]$2369
+   267/304: $10\tmp_cost[4:0]
+   268/304: $9\tmp_cost[4:0]
+   269/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2087_DATA[3:0]$2355
+   270/304: $8\tmp_cost[4:0]
+   271/304: $7\tmp_cost[4:0]
+   272/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2086_DATA[3:0]$2345
+   273/304: $1\cost[1][3:0]
+   274/304: $2\cst[3:0]
+   275/304: $2\v2[2:0]
+   276/304: $2\dh2[3:0]
+   277/304: $6\tmp_cost[4:0]
+   278/304: $2\sh2[3:0]
+   279/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2087_DATA[3:0]$2344
+   280/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2087_ADDR[3:0]$2343
+   281/304: $2\v1[2:0]
+   282/304: $2\dh1[3:0]
+   283/304: $2\sh1[3:0]
+   284/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2086_DATA[3:0]$2342
+   285/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2086_ADDR[3:0]$2341
+   286/304: $5\tmp_cost[4:0]
+   287/304: $4\tmp_cost[4:0]
+   288/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2085_DATA[3:0]$2327
+   289/304: $3\tmp_cost[4:0]
+   290/304: $2\tmp_cost[4:0]
+   291/304: $2$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2084_DATA[3:0]$2317
+   292/304: $1\cost[0][3:0]
+   293/304: $1\cst[3:0]
+   294/304: $1\v2[2:0]
+   295/304: $1\dh2[3:0]
+   296/304: $1\tmp_cost[4:0]
+   297/304: $1\sh2[3:0]
+   298/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2085_DATA[3:0]$2316
+   299/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:220$2085_ADDR[3:0]$2315
+   300/304: $1\v1[2:0]
+   301/304: $1\dh1[3:0]
+   302/304: $1\sh1[3:0]
+   303/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2084_DATA[3:0]$2314
+   304/304: $1$mem2reg_rd$\rank$work/sep_struct_cntonly.v:212$2084_ADDR[3:0]$2313
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+     1/30: $1\pi[0][3:0]
+     2/30: $1\pv[0][3:0]
+     3/30: $1\oi[1][3:0]
+     4/30: $1\ov[1][3:0]
+     5/30: $1\oi[0][3:0]
+     6/30: $1\ov[0][3:0]
+     7/30: $1\ni[3][3:0]
+     8/30: $1\nv[3][3:0]
+     9/30: $1\ni[2][3:0]
+    10/30: $1\nv[2][3:0]
+    11/30: $1\ni[1][3:0]
+    12/30: $1\nv[1][3:0]
+    13/30: $1\ni[0][3:0]
+    14/30: $1\nv[0][3:0]
+    15/30: $1\mi[7][3:0]
+    16/30: $1\mv[7][3:0]
+    17/30: $1\mi[6][3:0]
+    18/30: $1\mv[6][3:0]
+    19/30: $1\mi[5][3:0]
+    20/30: $1\mv[5][3:0]
+    21/30: $1\mi[4][3:0]
+    22/30: $1\mv[4][3:0]
+    23/30: $1\mi[3][3:0]
+    24/30: $1\mv[3][3:0]
+    25/30: $1\mi[2][3:0]
+    26/30: $1\mv[2][3:0]
+    27/30: $1\mi[1][3:0]
+    28/30: $1\mv[1][3:0]
+    29/30: $1\mi[0][3:0]
+    30/30: $1\mv[0][3:0]
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+     1/20: $20\st[4:0]
+     2/20: $19\st[4:0]
+     3/20: $18\st[4:0]
+     4/20: $17\st[4:0]
+     5/20: $16\st[4:0]
+     6/20: $15\st[4:0]
+     7/20: $14\st[4:0]
+     8/20: $13\st[4:0]
+     9/20: $12\st[4:0]
+    10/20: $11\st[4:0]
+    11/20: $10\st[4:0]
+    12/20: $9\st[4:0]
+    13/20: $8\st[4:0]
+    14/20: $7\st[4:0]
+    15/20: $6\st[4:0]
+    16/20: $5\st[4:0]
+    17/20: $4\st[4:0]
+    18/20: $3\st[4:0]
+    19/20: $2\st[4:0]
+    20/20: $1\st[4:0]
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+     1/20: $1\grow[9][9:0]
+     2/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2125[3:0]$2918
+     3/20: $1\grow[8][9:0]
+     4/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2124[3:0]$2910
+     5/20: $1\grow[7][9:0]
+     6/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2123[3:0]$2902
+     7/20: $1\grow[6][9:0]
+     8/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2122[3:0]$2894
+     9/20: $1\grow[5][9:0]
+    10/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2121[3:0]$2886
+    11/20: $1\grow[4][9:0]
+    12/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2120[3:0]$2878
+    13/20: $1\grow[3][9:0]
+    14/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2119[3:0]$2870
+    15/20: $1\grow[2][9:0]
+    16/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2118[3:0]$2862
+    17/20: $1\grow[1][9:0]
+    18/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2117[3:0]$2854
+    19/20: $1\grow[0][9:0]
+    20/20: $1$bitselwrite$pos$work/sep_struct_cntonly.v:284$2116[3:0]$2846
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+     1/32: $1\l2v[6:0]
+     2/32: $1\L2[3:0]
+     3/32: $1\g_l2.ei2[0][3:0]
+     4/32: $1\g_l2.ev2[0][6:0]
+     5/32: $1\g_l2.di2[1][3:0]
+     6/32: $1\g_l2.dv2[1][6:0]
+     7/32: $1\g_l2.di2[0][3:0]
+     8/32: $1\g_l2.dv2[0][6:0]
+     9/32: $1\g_l2.ci2[3][3:0]
+    10/32: $1\g_l2.cv2[3][6:0]
+    11/32: $1\g_l2.ci2[2][3:0]
+    12/32: $1\g_l2.cv2[2][6:0]
+    13/32: $1\g_l2.ci2[1][3:0]
+    14/32: $1\g_l2.cv2[1][6:0]
+    15/32: $1\g_l2.ci2[0][3:0]
+    16/32: $1\g_l2.cv2[0][6:0]
+    17/32: $1\g_l2.bi2[7][3:0]
+    18/32: $1\g_l2.bv2[7][6:0]
+    19/32: $1\g_l2.bi2[6][3:0]
+    20/32: $1\g_l2.bv2[6][6:0]
+    21/32: $1\g_l2.bi2[5][3:0]
+    22/32: $1\g_l2.bv2[5][6:0]
+    23/32: $1\g_l2.bi2[4][3:0]
+    24/32: $1\g_l2.bv2[4][6:0]
+    25/32: $1\g_l2.bi2[3][3:0]
+    26/32: $1\g_l2.bv2[3][6:0]
+    27/32: $1\g_l2.bi2[2][3:0]
+    28/32: $1\g_l2.bv2[2][6:0]
+    29/32: $1\g_l2.bi2[1][3:0]
+    30/32: $1\g_l2.bv2[1][6:0]
+    31/32: $1\g_l2.bi2[0][3:0]
+    32/32: $1\g_l2.bv2[0][6:0]
+Creating decoders for process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+     1/42: $1\ii[31:0]
+     2/42: $0\tot[9][5:0]
+     3/42: $0\m2[9][9:0]
+     4/42: $0\m1[9][9:0]
+     5/42: $0\m0[9][9:0]
+     6/42: $0\tot[8][5:0]
+     7/42: $0\m2[8][9:0]
+     8/42: $0\m1[8][9:0]
+     9/42: $0\m0[8][9:0]
+    10/42: $0\tot[7][5:0]
+    11/42: $0\m2[7][9:0]
+    12/42: $0\m1[7][9:0]
+    13/42: $0\m0[7][9:0]
+    14/42: $0\tot[6][5:0]
+    15/42: $0\m2[6][9:0]
+    16/42: $0\m1[6][9:0]
+    17/42: $0\m0[6][9:0]
+    18/42: $0\tot[5][5:0]
+    19/42: $0\m2[5][9:0]
+    20/42: $0\m1[5][9:0]
+    21/42: $0\m0[5][9:0]
+    22/42: $0\tot[4][5:0]
+    23/42: $0\m2[4][9:0]
+    24/42: $0\m1[4][9:0]
+    25/42: $0\m0[4][9:0]
+    26/42: $0\tot[3][5:0]
+    27/42: $0\m2[3][9:0]
+    28/42: $0\m1[3][9:0]
+    29/42: $0\m0[3][9:0]
+    30/42: $0\tot[2][5:0]
+    31/42: $0\m2[2][9:0]
+    32/42: $0\m1[2][9:0]
+    33/42: $0\m0[2][9:0]
+    34/42: $0\tot[1][5:0]
+    35/42: $0\m2[1][9:0]
+    36/42: $0\m1[1][9:0]
+    37/42: $0\m0[1][9:0]
+    38/42: $0\tot[0][5:0]
+    39/42: $0\m2[0][9:0]
+    40/42: $0\m1[0][9:0]
+    41/42: $0\m0[0][9:0]
+    42/42: $0\p[3:0]
+
+3.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fair_arbiter_sep.\K' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\ir' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rlo[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rlo[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rlo[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rlo[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rlo[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rhi[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rhi[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rhi[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rhi[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rhi[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\rank[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+No latch inferred for signal `\fair_arbiter_sep.\win' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+No latch inferred for signal `\fair_arbiter_sep.\jw' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+No latch inferred for signal `\fair_arbiter_sep.\tmp_win' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+No latch inferred for signal `\fair_arbiter_sep.\il' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\l1v' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\L1' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\av[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ai[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bv[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\bi[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\cv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\cv[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\cv[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\cv[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ci[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ci[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ci[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ci[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\dv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\dv[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\di[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\di[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ev[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\ei[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+No latch inferred for signal `\fair_arbiter_sep.\q0[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\q0[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\q1[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\q1[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\q2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\q2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+No latch inferred for signal `\fair_arbiter_sep.\hc' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+No latch inferred for signal `\fair_arbiter_sep.\cost_i[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+Latch inferred for signal `\fair_arbiter_sep.\tmp_cost' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6254
+Latch inferred for signal `\fair_arbiter_sep.\sh1' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6257
+Latch inferred for signal `\fair_arbiter_sep.\sh2' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6260
+Latch inferred for signal `\fair_arbiter_sep.\dh1' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6263
+Latch inferred for signal `\fair_arbiter_sep.\dh2' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6266
+Latch inferred for signal `\fair_arbiter_sep.\v1' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6269
+Latch inferred for signal `\fair_arbiter_sep.\v2' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6272
+Latch inferred for signal `\fair_arbiter_sep.\cst' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245': $auto$proc_dlatch.cc:541:proc_dlatch$6275
+No latch inferred for signal `\fair_arbiter_sep.\im' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\hsel' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mv[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\mi[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\nv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\nv[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\nv[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\nv[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ni[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ni[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ni[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ni[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ov[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\ov[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\oi[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\oi[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\pv[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\pi[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+No latch inferred for signal `\fair_arbiter_sep.\isl' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\st' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\slot[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\dest[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+No latch inferred for signal `\fair_arbiter_sep.\ig' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grant_c' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\grow[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+No latch inferred for signal `\fair_arbiter_sep.\ia' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\inc_a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n0a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n1a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\n2a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\apos_a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b0a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d0a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d1a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\b1a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\d2a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\iany_a[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+No latch inferred for signal `\fair_arbiter_sep.\il' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\l2v' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\L2' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.av2[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[8]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[9]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[10]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[11]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[12]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[13]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[14]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ai2[15]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bv2[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[4]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[5]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[6]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.bi2[7]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.cv2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.cv2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.cv2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.cv2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ci2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ci2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ci2[2]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ci2[3]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.dv2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.dv2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.di2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.di2[1]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ev2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+No latch inferred for signal `\fair_arbiter_sep.\g_l2.ei2[0]' from process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+
+3.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fair_arbiter_sep.\p' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6280' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\ii' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6285' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[0]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6290' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[1]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6295' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[2]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6300' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[3]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6305' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[4]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6310' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[5]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6315' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[6]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6320' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[7]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6325' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[8]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6330' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m0[9]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6335' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[0]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6340' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[1]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6345' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[2]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6350' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[3]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6355' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[4]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6360' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[5]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6365' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[6]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6370' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[7]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6375' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[8]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6380' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m1[9]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6385' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[0]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6390' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[1]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6395' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[2]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6400' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[3]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6405' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[4]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6410' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[5]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6415' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[6]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6420' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[7]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6425' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[8]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6430' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\m2[9]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6435' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[0]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6440' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[1]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6445' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[2]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6450' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[3]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6455' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[4]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6460' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[5]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6465' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[6]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6470' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[7]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6475' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[8]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6480' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_sep.\tot[9]' using process `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+  created $adff cell `$procdff$6485' with positive edge clock and positive level reset.
+
+3.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:87$2126'.
+Found and cleaned up 10 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:98$2148'.
+Found and cleaned up 16 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:122$2189'.
+Found and cleaned up 6 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:198$2226'.
+Found and cleaned up 112 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:209$2245'.
+Found and cleaned up 15 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:247$2758'.
+Found and cleaned up 20 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:267$2774'.
+Found and cleaned up 10 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:281$2835'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:326$2926'.
+Found and cleaned up 16 empty switches in `\fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:162$3527'.
+Removing empty process `fair_arbiter_sep.$proc$work/sep_struct_cntonly.v:345$4054'.
+Cleaned up 205 empty switches.
+
+3.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+<suppressed ~714 debug messages>
+
+3.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+<suppressed ~14 debug messages>
+
+3.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 1390 unused cells and 4070 unused wires.
+<suppressed ~1540 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_sep...
+Found and reported 0 problems.
+
+3.6. Executing OPT pass (performing simple optimizations).
+
+3.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 905 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 708 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 707 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+<suppressed ~594 debug messages>
+Removed a total of 198 cells.
+
+3.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~182 debug messages>
+
+3.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$4053: { \grow[9] [9] \grow[8] [9] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$4042: { \grow[7] [9] \grow[6] [9] \grow[5] [9] \grow[4] [9] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$4031: { \grow[7] [9] \grow[6] [9] \grow[3] [9] \grow[2] [9] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$4020: { \grow[9] [9] \grow[7] [9] \grow[5] [9] \grow[3] [9] \grow[1] [9] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$4008: { \grow[9] [8] \grow[8] [8] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3997: { \grow[7] [8] \grow[6] [8] \grow[5] [8] \grow[4] [8] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3986: { \grow[7] [8] \grow[6] [8] \grow[3] [8] \grow[2] [8] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3975: { \grow[9] [8] \grow[7] [8] \grow[5] [8] \grow[3] [8] \grow[1] [8] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3963: { \grow[9] [7] \grow[8] [7] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3952: { \grow[7] [7] \grow[6] [7] \grow[5] [7] \grow[4] [7] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3941: { \grow[7] [7] \grow[6] [7] \grow[3] [7] \grow[2] [7] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3930: { \grow[9] [7] \grow[7] [7] \grow[5] [7] \grow[3] [7] \grow[1] [7] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3918: { \grow[9] [6] \grow[8] [6] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3907: { \grow[7] [6] \grow[6] [6] \grow[5] [6] \grow[4] [6] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3896: { \grow[7] [6] \grow[6] [6] \grow[3] [6] \grow[2] [6] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3885: { \grow[9] [6] \grow[7] [6] \grow[5] [6] \grow[3] [6] \grow[1] [6] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3873: { \grow[9] [5] \grow[8] [5] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3862: { \grow[7] [5] \grow[6] [5] \grow[5] [5] \grow[4] [5] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3851: { \grow[7] [5] \grow[6] [5] \grow[3] [5] \grow[2] [5] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3840: { \grow[9] [5] \grow[7] [5] \grow[5] [5] \grow[3] [5] \grow[1] [5] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3828: { \grow[9] [4] \grow[8] [4] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3817: { \grow[7] [4] \grow[6] [4] \grow[5] [4] \grow[4] [4] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3806: { \grow[7] [4] \grow[6] [4] \grow[3] [4] \grow[2] [4] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3795: { \grow[9] [4] \grow[7] [4] \grow[5] [4] \grow[3] [4] \grow[1] [4] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3783: { \grow[9] [3] \grow[8] [3] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3772: { \grow[7] [3] \grow[6] [3] \grow[5] [3] \grow[4] [3] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3761: { \grow[7] [3] \grow[6] [3] \grow[3] [3] \grow[2] [3] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3750: { \grow[9] [3] \grow[7] [3] \grow[5] [3] \grow[3] [3] \grow[1] [3] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3738: { \grow[9] [2] \grow[8] [2] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3727: { \grow[7] [2] \grow[6] [2] \grow[5] [2] \grow[4] [2] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3716: { \grow[7] [2] \grow[6] [2] \grow[3] [2] \grow[2] [2] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3705: { \grow[9] [2] \grow[7] [2] \grow[5] [2] \grow[3] [2] \grow[1] [2] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3693: { \grow[9] [1] \grow[8] [1] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3682: { \grow[7] [1] \grow[6] [1] \grow[5] [1] \grow[4] [1] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3671: { \grow[7] [1] \grow[6] [1] \grow[3] [1] \grow[2] [1] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3660: { \grow[9] [1] \grow[7] [1] \grow[5] [1] \grow[3] [1] \grow[1] [1] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3648: { \grow[9] [0] \grow[8] [0] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3637: { \grow[7] [0] \grow[6] [0] \grow[5] [0] \grow[4] [0] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3626: { \grow[7] [0] \grow[6] [0] \grow[3] [0] \grow[2] [0] }
+    New input vector for $reduce_or cell $reduce_or$work/sep_struct_cntonly.v:305$3615: { \grow[9] [0] \grow[7] [0] \grow[5] [0] \grow[3] [0] \grow[1] [0] }
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 40 changes.
+
+3.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 707 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 198 unused wires.
+<suppressed ~1 debug messages>
+
+3.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~182 debug messages>
+
+3.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 707 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.7. Executing FSM pass (extract and optimize FSM).
+
+3.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.8. Executing OPT pass (performing simple optimizations).
+
+3.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 707 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~182 debug messages>
+
+3.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 707 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+3.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:89$2128 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:89$2128 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:89$2129 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:89$2129 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:89$2130 ($add).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:91$2132 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:91$2132 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:91$2133 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:91$2133 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:91$2134 ($add).
+Removed top 3 bits (of 4) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:93$2138 ($add).
+Removed top 2 bits (of 4) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:93$2140 ($add).
+Removed top 1 bits (of 4) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:93$2142 ($add).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2776 ($ge).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2777 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2779 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2780 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2780 ($sub).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2782 ($ge).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2783 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2785 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2786 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2786 ($sub).
+Removed top 3 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2788 ($ge).
+Removed top 3 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2789 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2791 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2792 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2792 ($sub).
+Removed top 2 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2794 ($ge).
+Removed top 2 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2795 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2797 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2798 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2798 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2800 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2801 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2803 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2804 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2804 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2806 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2807 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2809 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2810 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2810 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2812 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2813 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2815 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2816 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2816 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2818 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2819 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2821 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2822 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2822 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2824 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2825 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2827 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2828 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2828 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:270$2830 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2831 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:273$2833 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2834 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2834 ($sub).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2851 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2851 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2859 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2859 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2867 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2867 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2875 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2875 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2883 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2883 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2891 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2891 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2899 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2899 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2907 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2907 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2915 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2915 ($neg).
+Converting cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2923 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$neg$work/sep_struct_cntonly.v:284$2923 ($neg).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:355$4056 ($add).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:355$4057 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$ge$work/sep_struct_cntonly.v:355$4057 ($ge).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:355$4061 ($mux).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4065 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4066 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4067 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4068 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4072 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4073 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4074 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4075 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4079 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4080 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4081 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4082 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4086 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4087 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4088 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4089 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4093 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4094 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4095 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4096 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4100 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4101 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4102 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4103 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4107 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4108 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4109 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4110 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4114 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4115 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4116 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4117 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4121 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4122 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4123 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4124 ($sub).
+Removed top 5 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4128 ($mux).
+Removed top 5 bits (of 6) from port B of cell fair_arbiter_sep.$add$work/sep_struct_cntonly.v:360$4129 ($add).
+Removed top 2 bits (of 6) from mux cell fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4130 ($mux).
+Removed top 2 bits (of 6) from port B of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:360$4131 ($sub).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5909 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5912 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5915 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5918 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5921 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5924 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5927 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5930 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5933 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5936 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5939 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5942 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5945 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5948 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5951 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5954 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5957 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5960 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5963 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_sep.$procmux$5966 ($mux).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2777 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2780 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2780 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2783 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2786 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2786 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2789 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2792 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2792 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2795 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2798 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2798 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2801 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2804 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2804 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2807 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2810 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2810 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2813 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2816 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2816 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2819 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2822 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2822 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2825 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2828 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2828 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2831 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2834 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2834 ($sub).
+Removed top 2 bits (of 6) from port Y of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+Removed top 1 bits (of 4) from wire fair_arbiter_sep.rank[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_sep.rank[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_sep.rank[1].
+Removed top 1 bits (of 4) from wire fair_arbiter_sep.rhi[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_sep.rhi[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_sep.rhi[1].
+Removed top 1 bits (of 4) from wire fair_arbiter_sep.rlo[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_sep.rlo[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_sep.rlo[1].
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[9].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[9].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[8].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[8].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[7].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[7].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[6].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[6].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[5].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[5].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[4].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[4].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[3].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[3].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[2].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[2].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[1].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[1].g_dp[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[0].g_dp[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_sep.g_dv[0].g_dp[1].terms.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2816_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2819_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2813_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2822_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2825_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2810_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2828_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2807_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2831_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2834_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2804_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2801_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2777_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2798_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2780_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2783_Y.
+Removed top 27 bits (of 32) from wire fair_arbiter_sep.$add$work/sep_struct_cntonly.v:355$4056_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2795_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:355$4059_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4065_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4067_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4072_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4074_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4079_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4081_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2786_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4086_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4088_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4093_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4095_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4100_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4102_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4107_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4109_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:273$2792_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_sep.$sub$work/sep_struct_cntonly.v:270$2789_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4114_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4116_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4121_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4123_Y.
+Removed top 5 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:360$4128_Y.
+Removed top 2 bits (of 6) from wire fair_arbiter_sep.$ternary$work/sep_struct_cntonly.v:361$4130_Y.
+
+3.10. Executing PEEPOPT pass (run peephole optimizers).
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 91 unused wires.
+<suppressed ~1 debug messages>
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fair_arbiter_sep:
+  creating $macc model for $add$work/sep_struct_cntonly.v:89$2129 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:89$2128 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:93$2141 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2798 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2795 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2778 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2792 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:93$2144 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2789 ($sub).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2851 ($neg).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2786 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2796 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2801 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2780 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2802 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:94$2147 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2859 ($neg).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2883 ($neg).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2777 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2831 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2832 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:93$2140 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2891 ($neg).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2783 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2834 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2784 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2828 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2826 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2808 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2825 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2807 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2822 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2790 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2820 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2819 ($sub).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2875 ($neg).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2816 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:272$2814 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2923 ($neg).
+  creating $macc model for $add$work/sep_struct_cntonly.v:89$2130 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:93$2142 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:270$2813 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:91$2132 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2915 ($neg).
+  creating $macc model for $add$work/sep_struct_cntonly.v:91$2133 ($add).
+  creating $macc model for $add$work/sep_struct_cntonly.v:91$2134 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2907 ($neg).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2810 ($sub).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:273$2804 ($sub).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2899 ($neg).
+  creating $macc model for $add$work/sep_struct_cntonly.v:93$2138 ($add).
+  creating $macc model for $neg$work/sep_struct_cntonly.v:284$2867 ($neg).
+  creating $macc model for $add$work/sep_struct_cntonly.v:355$4056 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:355$4059 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4066 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4068 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4073 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4075 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4080 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4082 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4087 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4089 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4094 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4096 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4101 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4103 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4108 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4110 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4115 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4117 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4122 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4124 ($sub).
+  creating $macc model for $add$work/sep_struct_cntonly.v:360$4129 ($add).
+  creating $macc model for $sub$work/sep_struct_cntonly.v:360$4131 ($sub).
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4129 into $sub$work/sep_struct_cntonly.v:360$4131.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4122 into $sub$work/sep_struct_cntonly.v:360$4124.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4115 into $sub$work/sep_struct_cntonly.v:360$4117.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4108 into $sub$work/sep_struct_cntonly.v:360$4110.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4101 into $sub$work/sep_struct_cntonly.v:360$4103.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4094 into $sub$work/sep_struct_cntonly.v:360$4096.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4087 into $sub$work/sep_struct_cntonly.v:360$4089.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4080 into $sub$work/sep_struct_cntonly.v:360$4082.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4073 into $sub$work/sep_struct_cntonly.v:360$4075.
+  merging $macc model for $add$work/sep_struct_cntonly.v:360$4066 into $sub$work/sep_struct_cntonly.v:360$4068.
+  merging $macc model for $add$work/sep_struct_cntonly.v:91$2134 into $add$work/sep_struct_cntonly.v:93$2144.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:355$4059.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:355$4056.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2867.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:93$2138.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2899.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2804.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2810.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2907.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:91$2133.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2915.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:91$2132.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2813.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:93$2142.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:89$2130.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2923.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2814.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2816.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2875.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2819.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2820.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2790.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2822.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2807.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2825.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2808.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2826.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2828.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2784.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2834.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2783.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2891.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:93$2140.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2832.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2831.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2777.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2883.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2859.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:94$2147.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2802.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2780.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2801.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2796.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2786.
+  creating $alu model for $macc $neg$work/sep_struct_cntonly.v:284$2851.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2789.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:93$2144.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2792.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:272$2778.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:270$2795.
+  creating $alu model for $macc $sub$work/sep_struct_cntonly.v:273$2798.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:93$2141.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:89$2128.
+  creating $alu model for $macc $add$work/sep_struct_cntonly.v:89$2129.
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4131: $auto$alumacc.cc:382:replace_macc$6557
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4096: $auto$alumacc.cc:382:replace_macc$6558
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4068: $auto$alumacc.cc:382:replace_macc$6559
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4124: $auto$alumacc.cc:382:replace_macc$6560
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4075: $auto$alumacc.cc:382:replace_macc$6561
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4110: $auto$alumacc.cc:382:replace_macc$6562
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4082: $auto$alumacc.cc:382:replace_macc$6563
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4117: $auto$alumacc.cc:382:replace_macc$6564
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4089: $auto$alumacc.cc:382:replace_macc$6565
+  creating $macc cell for $sub$work/sep_struct_cntonly.v:360$4103: $auto$alumacc.cc:382:replace_macc$6566
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2794 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2795.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2800 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2801.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2806 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2807.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2779 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2803 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2782 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2783.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2776 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2777.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2788 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2789.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2797 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2791 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2833 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2830 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2831.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2809 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2785 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2827 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2824 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2825.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2821 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2818 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2819.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:273$2815 ($ge): new $alu
+  creating $alu model for $ge$work/sep_struct_cntonly.v:270$2812 ($ge): merged with $sub$work/sep_struct_cntonly.v:270$2813.
+  creating $alu model for $ge$work/sep_struct_cntonly.v:355$4057 ($ge): new $alu
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:355$4057: $auto$alumacc.cc:512:replace_alu$6578
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2815: $auto$alumacc.cc:512:replace_alu$6591
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2821: $auto$alumacc.cc:512:replace_alu$6604
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2827: $auto$alumacc.cc:512:replace_alu$6617
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2785: $auto$alumacc.cc:512:replace_alu$6630
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2809: $auto$alumacc.cc:512:replace_alu$6643
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2833: $auto$alumacc.cc:512:replace_alu$6656
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2791: $auto$alumacc.cc:512:replace_alu$6669
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2797: $auto$alumacc.cc:512:replace_alu$6682
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2803: $auto$alumacc.cc:512:replace_alu$6695
+  creating $alu cell for $ge$work/sep_struct_cntonly.v:273$2779: $auto$alumacc.cc:512:replace_alu$6708
+  creating $alu cell for $add$work/sep_struct_cntonly.v:89$2129: $auto$alumacc.cc:512:replace_alu$6721
+  creating $alu cell for $add$work/sep_struct_cntonly.v:89$2128: $auto$alumacc.cc:512:replace_alu$6724
+  creating $alu cell for $add$work/sep_struct_cntonly.v:93$2141: $auto$alumacc.cc:512:replace_alu$6727
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2798: $auto$alumacc.cc:512:replace_alu$6730
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2795, $ge$work/sep_struct_cntonly.v:270$2794: $auto$alumacc.cc:512:replace_alu$6733
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2778: $auto$alumacc.cc:512:replace_alu$6746
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2792: $auto$alumacc.cc:512:replace_alu$6749
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2789, $ge$work/sep_struct_cntonly.v:270$2788: $auto$alumacc.cc:512:replace_alu$6752
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2851: $auto$alumacc.cc:512:replace_alu$6765
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2786: $auto$alumacc.cc:512:replace_alu$6768
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2796: $auto$alumacc.cc:512:replace_alu$6771
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2801, $ge$work/sep_struct_cntonly.v:270$2800: $auto$alumacc.cc:512:replace_alu$6774
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2780: $auto$alumacc.cc:512:replace_alu$6787
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2802: $auto$alumacc.cc:512:replace_alu$6790
+  creating $alu cell for $add$work/sep_struct_cntonly.v:94$2147: $auto$alumacc.cc:512:replace_alu$6793
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2859: $auto$alumacc.cc:512:replace_alu$6796
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2883: $auto$alumacc.cc:512:replace_alu$6799
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2777, $ge$work/sep_struct_cntonly.v:270$2776: $auto$alumacc.cc:512:replace_alu$6802
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2831, $ge$work/sep_struct_cntonly.v:270$2830: $auto$alumacc.cc:512:replace_alu$6815
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2832: $auto$alumacc.cc:512:replace_alu$6828
+  creating $alu cell for $add$work/sep_struct_cntonly.v:93$2140: $auto$alumacc.cc:512:replace_alu$6831
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2891: $auto$alumacc.cc:512:replace_alu$6834
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2783, $ge$work/sep_struct_cntonly.v:270$2782: $auto$alumacc.cc:512:replace_alu$6837
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2834: $auto$alumacc.cc:512:replace_alu$6850
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2784: $auto$alumacc.cc:512:replace_alu$6853
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2828: $auto$alumacc.cc:512:replace_alu$6856
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2826: $auto$alumacc.cc:512:replace_alu$6859
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2808: $auto$alumacc.cc:512:replace_alu$6862
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2825, $ge$work/sep_struct_cntonly.v:270$2824: $auto$alumacc.cc:512:replace_alu$6865
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2807, $ge$work/sep_struct_cntonly.v:270$2806: $auto$alumacc.cc:512:replace_alu$6878
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2822: $auto$alumacc.cc:512:replace_alu$6891
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2790: $auto$alumacc.cc:512:replace_alu$6894
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2820: $auto$alumacc.cc:512:replace_alu$6897
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2819, $ge$work/sep_struct_cntonly.v:270$2818: $auto$alumacc.cc:512:replace_alu$6900
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2875: $auto$alumacc.cc:512:replace_alu$6913
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2816: $auto$alumacc.cc:512:replace_alu$6916
+  creating $alu cell for $add$work/sep_struct_cntonly.v:272$2814: $auto$alumacc.cc:512:replace_alu$6919
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2923: $auto$alumacc.cc:512:replace_alu$6922
+  creating $alu cell for $add$work/sep_struct_cntonly.v:89$2130: $auto$alumacc.cc:512:replace_alu$6925
+  creating $alu cell for $add$work/sep_struct_cntonly.v:93$2144: $auto$alumacc.cc:512:replace_alu$6928
+  creating $alu cell for $add$work/sep_struct_cntonly.v:93$2142: $auto$alumacc.cc:512:replace_alu$6931
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:270$2813, $ge$work/sep_struct_cntonly.v:270$2812: $auto$alumacc.cc:512:replace_alu$6934
+  creating $alu cell for $add$work/sep_struct_cntonly.v:91$2132: $auto$alumacc.cc:512:replace_alu$6947
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2915: $auto$alumacc.cc:512:replace_alu$6950
+  creating $alu cell for $add$work/sep_struct_cntonly.v:91$2133: $auto$alumacc.cc:512:replace_alu$6953
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2907: $auto$alumacc.cc:512:replace_alu$6956
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2810: $auto$alumacc.cc:512:replace_alu$6959
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:273$2804: $auto$alumacc.cc:512:replace_alu$6962
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2899: $auto$alumacc.cc:512:replace_alu$6965
+  creating $alu cell for $add$work/sep_struct_cntonly.v:93$2138: $auto$alumacc.cc:512:replace_alu$6968
+  creating $alu cell for $neg$work/sep_struct_cntonly.v:284$2867: $auto$alumacc.cc:512:replace_alu$6971
+  creating $alu cell for $add$work/sep_struct_cntonly.v:355$4056: $auto$alumacc.cc:512:replace_alu$6974
+  creating $alu cell for $sub$work/sep_struct_cntonly.v:355$4059: $auto$alumacc.cc:512:replace_alu$6977
+  created 64 $alu and 10 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 802 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~182 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 802 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 11 unused cells and 32 unused wires.
+<suppressed ~13 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~182 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 791 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.15. Executing MEMORY pass.
+
+3.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.17. Executing OPT pass (performing simple optimizations).
+
+3.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+<suppressed ~32 debug messages>
+
+3.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 803 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 792 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+3.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+3.17.5. Finished fast OPT passes.
+
+3.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 792 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~162 debug messages>
+
+3.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+    Consolidated identical input bits for $mux cell $procmux$5963:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2778_Y [3:0], B={ $auto$wreduce.cc:514:run$6529 [3:1] $add$work/sep_struct_cntonly.v:272$2778_Y [0] }, Y=\dest[0]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2778_Y [3:1], B=$auto$wreduce.cc:514:run$6529 [3:1], Y=\dest[0] [3:1]
+      New connections: \dest[0] [0] = $add$work/sep_struct_cntonly.v:272$2778_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5957:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2784_Y [3:0], B={ $auto$wreduce.cc:514:run$6540 [3:1] $add$work/sep_struct_cntonly.v:272$2784_Y [0] }, Y=\dest[1]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2784_Y [3:1], B=$auto$wreduce.cc:514:run$6540 [3:1], Y=\dest[1] [3:1]
+      New connections: \dest[1] [0] = $add$work/sep_struct_cntonly.v:272$2784_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5951:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2790_Y [3:0], B={ $auto$wreduce.cc:514:run$6549 [3:1] $add$work/sep_struct_cntonly.v:272$2790_Y [0] }, Y=\dest[2]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2790_Y [3:1], B=$auto$wreduce.cc:514:run$6549 [3:1], Y=\dest[2] [3:1]
+      New connections: \dest[2] [0] = $add$work/sep_struct_cntonly.v:272$2790_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5945:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2796_Y [3:0], B={ $auto$wreduce.cc:514:run$6528 [3:1] $add$work/sep_struct_cntonly.v:272$2796_Y [0] }, Y=\dest[3]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2796_Y [3:1], B=$auto$wreduce.cc:514:run$6528 [3:1], Y=\dest[3] [3:1]
+      New connections: \dest[3] [0] = $add$work/sep_struct_cntonly.v:272$2796_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5939:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2802_Y [3:0], B={ $auto$wreduce.cc:514:run$6525 [3:1] $add$work/sep_struct_cntonly.v:272$2802_Y [0] }, Y=\dest[4]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2802_Y [3:1], B=$auto$wreduce.cc:514:run$6525 [3:1], Y=\dest[4] [3:1]
+      New connections: \dest[4] [0] = $add$work/sep_struct_cntonly.v:272$2802_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5933:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2808_Y [3:0], B={ $auto$wreduce.cc:514:run$6520 [3:1] $add$work/sep_struct_cntonly.v:272$2808_Y [0] }, Y=\dest[5]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2808_Y [3:1], B=$auto$wreduce.cc:514:run$6520 [3:1], Y=\dest[5] [3:1]
+      New connections: \dest[5] [0] = $add$work/sep_struct_cntonly.v:272$2808_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5927:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2814_Y [3:0], B={ $auto$wreduce.cc:514:run$6515 [3:1] $add$work/sep_struct_cntonly.v:272$2814_Y [0] }, Y=\dest[6]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2814_Y [3:1], B=$auto$wreduce.cc:514:run$6515 [3:1], Y=\dest[6] [3:1]
+      New connections: \dest[6] [0] = $add$work/sep_struct_cntonly.v:272$2814_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5921:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2820_Y [3:0], B={ $auto$wreduce.cc:514:run$6518 [3:1] $add$work/sep_struct_cntonly.v:272$2820_Y [0] }, Y=\dest[7]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2820_Y [3:1], B=$auto$wreduce.cc:514:run$6518 [3:1], Y=\dest[7] [3:1]
+      New connections: \dest[7] [0] = $add$work/sep_struct_cntonly.v:272$2820_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5915:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2826_Y [3:0], B={ $auto$wreduce.cc:514:run$6521 [3:1] $add$work/sep_struct_cntonly.v:272$2826_Y [0] }, Y=\dest[8]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2826_Y [3:1], B=$auto$wreduce.cc:514:run$6521 [3:1], Y=\dest[8] [3:1]
+      New connections: \dest[8] [0] = $add$work/sep_struct_cntonly.v:272$2826_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5909:
+      Old ports: A=$add$work/sep_struct_cntonly.v:272$2832_Y [3:0], B={ $auto$wreduce.cc:514:run$6524 [3:1] $add$work/sep_struct_cntonly.v:272$2832_Y [0] }, Y=\dest[9]
+      New ports: A=$add$work/sep_struct_cntonly.v:272$2832_Y [3:1], B=$auto$wreduce.cc:514:run$6524 [3:1], Y=\dest[9] [3:1]
+      New connections: \dest[9] [0] = $add$work/sep_struct_cntonly.v:272$2832_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:355$4061:
+      Old ports: A=$add$work/sep_struct_cntonly.v:355$4056_Y [3:0], B={ $auto$wreduce.cc:514:run$6533 [3:1] $add$work/sep_struct_cntonly.v:355$4056_Y [0] }, Y=$0\p[3:0]
+      New ports: A=$add$work/sep_struct_cntonly.v:355$4056_Y [3:1], B=$auto$wreduce.cc:514:run$6533 [3:1], Y=$0\p[3:0] [3:1]
+      New connections: $0\p[3:0] [0] = $add$work/sep_struct_cntonly.v:355$4056_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4067:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6535 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6535 [1]
+      New connections: { $auto$wreduce.cc:514:run$6535 [3:2] $auto$wreduce.cc:514:run$6535 [0] } = { $auto$wreduce.cc:514:run$6535 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4074:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6537 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6537 [1]
+      New connections: { $auto$wreduce.cc:514:run$6537 [3:2] $auto$wreduce.cc:514:run$6537 [0] } = { $auto$wreduce.cc:514:run$6537 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4081:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6539 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6539 [1]
+      New connections: { $auto$wreduce.cc:514:run$6539 [3:2] $auto$wreduce.cc:514:run$6539 [0] } = { $auto$wreduce.cc:514:run$6539 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4088:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6542 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6542 [1]
+      New connections: { $auto$wreduce.cc:514:run$6542 [3:2] $auto$wreduce.cc:514:run$6542 [0] } = { $auto$wreduce.cc:514:run$6542 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4095:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6544 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6544 [1]
+      New connections: { $auto$wreduce.cc:514:run$6544 [3:2] $auto$wreduce.cc:514:run$6544 [0] } = { $auto$wreduce.cc:514:run$6544 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4102:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6546 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6546 [1]
+      New connections: { $auto$wreduce.cc:514:run$6546 [3:2] $auto$wreduce.cc:514:run$6546 [0] } = { $auto$wreduce.cc:514:run$6546 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4109:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6548 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6548 [1]
+      New connections: { $auto$wreduce.cc:514:run$6548 [3:2] $auto$wreduce.cc:514:run$6548 [0] } = { $auto$wreduce.cc:514:run$6548 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4116:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6552 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6552 [1]
+      New connections: { $auto$wreduce.cc:514:run$6552 [3:2] $auto$wreduce.cc:514:run$6552 [0] } = { $auto$wreduce.cc:514:run$6552 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4123:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6554 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6554 [1]
+      New connections: { $auto$wreduce.cc:514:run$6554 [3:2] $auto$wreduce.cc:514:run$6554 [0] } = { $auto$wreduce.cc:514:run$6554 [1] 2'00 }
+    Consolidated identical input bits for $mux cell $ternary$work/sep_struct_cntonly.v:361$4130:
+      Old ports: A=4'0000, B=4'1010, Y=$auto$wreduce.cc:514:run$6556 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$6556 [1]
+      New connections: { $auto$wreduce.cc:514:run$6556 [3:2] $auto$wreduce.cc:514:run$6556 [0] } = { $auto$wreduce.cc:514:run$6556 [1] 2'00 }
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 21 changes.
+
+3.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 792 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.19.6. Executing OPT_SHARE pass.
+
+3.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+<suppressed ~10 debug messages>
+
+3.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+3.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 782 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.19.14. Executing OPT_SHARE pass.
+
+3.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+3.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_sep..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~142 debug messages>
+
+3.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_sep.
+Performed a total of 0 changes.
+
+3.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 782 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.19.22. Executing OPT_SHARE pass.
+
+3.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+
+3.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$b3c20b05d9b1fc2c940ef2f6c917486aead042e8\_90_alu for cells of type $alu.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$b85fbb3374a1d9ba7ee4f4d6323c30f939df3ada\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$3ace65afedd5f6a6849996376b6c02262a5f23eb\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \tot[5] (6 bits, unsigned)
+  sub { \apos_a[5] 1'0 \apos_a[5] 1'0 } (4 bits, unsigned)
+  add \iany_a[5] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[3] (6 bits, unsigned)
+  sub { \apos_a[3] 1'0 \apos_a[3] 1'0 } (4 bits, unsigned)
+  add \iany_a[3] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[7] (6 bits, unsigned)
+  sub { \apos_a[7] 1'0 \apos_a[7] 1'0 } (4 bits, unsigned)
+  add \iany_a[7] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[2] (6 bits, unsigned)
+  sub { \apos_a[2] 1'0 \apos_a[2] 1'0 } (4 bits, unsigned)
+  add \iany_a[2] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[6] (6 bits, unsigned)
+  sub { \apos_a[6] 1'0 \apos_a[6] 1'0 } (4 bits, unsigned)
+  add \iany_a[6] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[1] (6 bits, unsigned)
+  sub { \apos_a[1] 1'0 \apos_a[1] 1'0 } (4 bits, unsigned)
+  add \iany_a[1] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[8] (6 bits, unsigned)
+  sub { \apos_a[8] 1'0 \apos_a[8] 1'0 } (4 bits, unsigned)
+  add \iany_a[8] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[0] (6 bits, unsigned)
+  sub { \apos_a[0] 1'0 \apos_a[0] 1'0 } (4 bits, unsigned)
+  add \iany_a[0] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[4] (6 bits, unsigned)
+  sub { \apos_a[4] 1'0 \apos_a[4] 1'0 } (4 bits, unsigned)
+  add \iany_a[4] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+  add \tot[9] (6 bits, unsigned)
+  sub { \apos_a[9] 1'0 \apos_a[9] 1'0 } (4 bits, unsigned)
+  add \iany_a[9] (1 bits, unsigned)
+  packed 1 (1) bits / 1 words into adder tree
+Using template $paramod$constmap:2f1dcdf95cfeb2dd53cecf1483fbec7e74856a1b$paramod$1563d53d379463e43ffed4c707a38efc520349a7\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000110 for cells of type $fa.
+Using template $paramod$00298f3f8094950cb9a5ff2fda48d0d8bde8806c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3752 debug messages>
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+<suppressed ~3533 debug messages>
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 5089 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 4911 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 4874 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 4863 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Computing hashes of 4841 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+<suppressed ~744 debug messages>
+Removed a total of 248 cells.
+
+3.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 640 unused cells and 3822 unused wires.
+<suppressed ~641 debug messages>
+
+3.21.5. Finished fast OPT passes.
+
+3.22. Executing ABC pass (technology mapping using ABC).
+
+3.22.1. Extracting gate netlist of module `\fair_arbiter_sep' to `<abc-temp-dir>/input.blif'..
+
+3.22.1.1. Executed ABC.
+Extracted 3887 gates and 4322 wires to a netlist network with 434 inputs and 514 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      852
+ABC RESULTS:            ANDNOT cells:      280
+ABC RESULTS:               MUX cells:       79
+ABC RESULTS:              NAND cells:      465
+ABC RESULTS:               NOR cells:      200
+ABC RESULTS:               NOT cells:       43
+ABC RESULTS:                OR cells:      296
+ABC RESULTS:             ORNOT cells:      139
+ABC RESULTS:              XNOR cells:      322
+ABC RESULTS:               XOR cells:       98
+ABC RESULTS:        internal signals:     3374
+ABC RESULTS:           input signals:      434
+ABC RESULTS:          output signals:      514
+Removing temp directory.
+Removing global temp directory.
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_sep.
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_sep'.
+Computing hashes of 3088 cells of `\fair_arbiter_sep'.
+Finding duplicate cells in `\fair_arbiter_sep'.
+Removed a total of 0 cells.
+
+3.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 1928 unused wires.
+<suppressed ~146 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fair_arbiter_sep'. Setting top module to fair_arbiter_sep.
+
+3.24.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_sep
+
+3.24.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_sep
+Removed 0 unused modules.
+
+3.25. Printing statistics.
+
+=== fair_arbiter_sep ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2507 wires
+     4629 wire bits
+      205 public wires
+     2000 public wire bits
+       10 ports
+      322 port bits
+     3088 cells
+      280   $_ANDNOT_
+      852   $_AND_
+      314   $_DFF_PN0_
+       79   $_MUX_
+      465   $_NAND_
+      200   $_NOR_
+       43   $_NOT_
+      139   $_ORNOT_
+      296   $_OR_
+      322   $_XNOR_
+       98   $_XOR_
+
+3.26. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_sep...
+Found and reported 0 problems.
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing ABC pass (technology mapping using ABC).
+
+5.1. Extracting gate netlist of module `\fair_arbiter_sep' to `<abc-temp-dir>/input.blif'..
+
+5.1.1. Executed ABC.
+Extracted 2774 gates and 3208 wires to a netlist network with 434 inputs and 514 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.1.2. Re-integrating ABC results.
+ABC RESULTS:              AOI3 cells:      339
+ABC RESULTS:              AOI4 cells:       65
+ABC RESULTS:               MUX cells:        5
+ABC RESULTS:              NAND cells:      595
+ABC RESULTS:              NMUX cells:       14
+ABC RESULTS:               NOR cells:      820
+ABC RESULTS:               NOT cells:      428
+ABC RESULTS:              OAI3 cells:      190
+ABC RESULTS:              OAI4 cells:       21
+ABC RESULTS:              XNOR cells:      309
+ABC RESULTS:               XOR cells:       81
+ABC RESULTS:        internal signals:     2260
+ABC RESULTS:           input signals:      434
+ABC RESULTS:          output signals:      514
+Removing temp directory.
+Removing global temp directory.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_sep..
+Removed 0 unused cells and 3208 unused wires.
+<suppressed ~1 debug messages>
+
+7. Printing statistics.
+
+=== fair_arbiter_sep ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2600 wires
+     4722 wire bits
+      205 public wires
+     2000 public wire bits
+       10 ports
+      322 port bits
+     3181 cells
+      339   $_AOI3_
+       65   $_AOI4_
+      314   $_DFF_PN0_
+        5   $_MUX_
+      595   $_NAND_
+       14   $_NMUX_
+      820   $_NOR_
+      428   $_NOT_
+      190   $_OAI3_
+       21   $_OAI4_
+      309   $_XNOR_
+       81   $_XOR_
+
+8. Executing LTP pass (find longest path).
+
+Longest topological path in fair_arbiter_sep (length=34):
+    0: \i_dest_bp [9]
+    1: $abc$19195$new_n950 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19197)
+    2: $abc$19195$new_n1171 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19418)
+    3: $abc$19195$new_n1173 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19420)
+    4: $abc$19195$new_n1174 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19421)
+    5: $abc$19195$new_n1175 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19422)
+    6: $abc$19195$new_n1176 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19423)
+    7: \o_grant_src_vld [2] (via $abc$19195$auto$blifparse.cc:397:parse_blif$19424)
+    8: $abc$19195$new_n1204 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19451)
+    9: $abc$19195$new_n1209 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19456)
+   10: $abc$19195$new_n1213 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19460)
+   11: $abc$19195$new_n1222 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19469)
+   12: $abc$19195$new_n1230 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19477)
+   13: $abc$19195$new_n1258 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19505)
+   14: $abc$19195$new_n1264 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19511)
+   15: $abc$19195$new_n1596 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19843)
+   16: $abc$19195$new_n1666 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19913)
+   17: $abc$19195$new_n1671 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19918)
+   18: $abc$19195$new_n1674 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19921)
+   19: $abc$19195$new_n1681 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19928)
+   20: $abc$19195$new_n1693 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19940)
+   21: $abc$19195$new_n1701 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19948)
+   22: $abc$19195$new_n1720 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19967)
+   23: \o_grant_src_ptr [14] (via $abc$19195$auto$blifparse.cc:397:parse_blif$19968)
+   24: $abc$19195$new_n1722 (via $abc$19195$auto$blifparse.cc:397:parse_blif$19969)
+   25: \o_grant_rand_vld [34] (via $abc$19195$auto$blifparse.cc:397:parse_blif$19970)
+   26: $abc$19195$new_n2879 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21126)
+   27: $abc$19195$new_n2884 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21131)
+   28: $abc$19195$new_n2890 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21137)
+   29: $abc$19195$new_n2891 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21138)
+   30: $abc$19195$new_n2892 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21139)
+   31: $abc$19195$new_n2898 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21145)
+   32: $abc$19195$new_n2899 (via $abc$19195$auto$blifparse.cc:397:parse_blif$21146)
+   33: $abc$19195$new_n3756 (via $abc$19195$auto$blifparse.cc:397:parse_blif$22003)
+   34: $0\m2[3][9:0] [9] (via $abc$19195$auto$blifparse.cc:397:parse_blif$22008)
+   ff: \m2[3] [9] (via $auto$ff.cc:337:slice$10788)
+
+Warnings: 54 unique messages, 108 total
+End of script. Logfile hash: 4f46abe942
+Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+Time spent: 1% 29x opt_expr (0 sec), 1% 23x opt_clean (0 sec), ...

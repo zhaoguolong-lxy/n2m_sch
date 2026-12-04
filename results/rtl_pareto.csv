@@ -1,0 +1,7 @@
+design,policy,cells,levels,dff,src_uniform,src_prob,src_burst,src_seed_max,dest_min_pct,fixed_10_bad
+comb22_ref,window rank+K,1344,35,12,370.23,338.67,14.97,596.18,99.747,0
+sep_k1,leader1 full rotation b3,5916,95,364,37.12,37.26,24.40,62.50,99.747,0
+sep_k2,leader2 full rotation b3,7621,129,364,17.50,17.15,13.73,26.68,99.747,0
+sep_lite,leader1+RR leader2 local +-2 b3,7585,143,364,18.75,18.60,16.01,34.72,99.747,715
+counter_only,no selector evidence,3181,34,314,,,,,99.81,-
+baseline,rank/window/slot/dest/grant,1123,30,4,,,,,99.81,-

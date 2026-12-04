@@ -1,0 +1,7 @@
+FIXED subsets=1023 bad=0 worst_dest_range=0
+WORKED dest=1300/1300 ratio=1.000000 src_var=0.80
+RANDOM mode=0 seeds=50 worst_maxmin=1.00190 (99.810%) src_var_mean=37.12 max=62.46
+RANDOM mode=1 seeds=50 worst_maxmin=1.00214 (99.786%) src_var_mean=37.26 max=62.50
+RANDOM mode=2 seeds=50 worst_maxmin=1.00254 (99.747%) src_var_mean=24.40 max=54.35
+=== balance sweep PASS ===
+tb/tb_sep_sweep.sv:284: $finish called at 1667515000 (1ps)

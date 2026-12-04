@@ -1,0 +1,49 @@
+policy,mode,src_sum_mean,src_sum_max,dest_min_pct
+win_rank,uniformK,496.096,617.910,99.810
+win_rank,prob,475.570,624.970,99.795
+win_rank,burst,11610.638,17734.300,99.787
+# win_rank: fixed_10_bad=763 worst_src_var=90.000
+win_xor,uniformK,426.496,585.910,99.810
+win_xor,prob,367.250,502.570,99.795
+win_xor,burst,17.078,25.880,99.787
+# win_xor: fixed_10_bad=0 worst_src_var=0.000
+win_add,uniformK,408.856,583.110,99.810
+win_add,prob,495.090,754.620,99.795
+win_add,burst,2675.318,6872.810,99.787
+# win_add: fixed_10_bad=715 worst_src_var=48.000
+win_step,uniformK,406.496,542.510,99.810
+win_step,prob,414.170,514.570,99.795
+win_step,burst,1660.438,3530.100,99.787
+# win_step: fixed_10_bad=385 worst_src_var=8.800
+phase_vote,uniformK,452.536,821.110,99.810
+phase_vote,prob,298.570,414.620,99.795
+phase_vote,burst,46.758,74.810,99.787
+# phase_vote: fixed_10_bad=967 worst_src_var=7.200
+phase_sort,uniformK,456.096,543.130,99.810
+phase_sort,prob,425.650,601.220,99.795
+phase_sort,burst,2875.998,3398.410,99.787
+# phase_sort: fixed_10_bad=967 worst_src_var=12.400
+group_2half,uniformK,480.856,518.930,99.810
+group_2half,prob,478.090,687.270,99.795
+group_2half,burst,7584.878,15572.610,99.787
+# group_2half: fixed_10_bad=738 worst_src_var=40.000
+group_5pair,uniformK,353.616,529.370,99.810
+group_5pair,prob,411.010,458.820,99.795
+group_5pair,burst,5894.398,7789.700,99.787
+# group_5pair: fixed_10_bad=981 worst_src_var=23.600
+leader1_b3,uniformK,35.056,48.110,99.810
+leader1_b3,prob,31.890,40.330,99.795
+leader1_b3,burst,25.238,37.010,99.787
+# leader1_b3: fixed_10_bad=0 worst_src_var=0.000
+leader2_b3,uniformK,19.816,24.910,99.810
+leader2_b3,prob,19.770,25.220,99.795
+leader2_b3,burst,12.718,17.410,99.787
+# leader2_b3: fixed_10_bad=0 worst_src_var=0.000
+leader_local_b3,uniformK,18.976,23.310,99.810
+leader_local_b3,prob,19.690,25.820,99.795
+leader_local_b3,burst,16.518,22.500,99.787
+# leader_local_b3: fixed_10_bad=715 worst_src_var=3.000
+argmin_swaps_b2,uniformK,3.736,4.930,99.810
+argmin_swaps_b2,prob,3.610,4.460,99.795
+argmin_swaps_b2,burst,2.918,3.880,99.787
+# argmin_swaps_b2: fixed_10_bad=0 worst_src_var=0.000

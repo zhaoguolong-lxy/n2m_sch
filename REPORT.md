@@ -26,6 +26,7 @@ Two separable points were built and verified:
 | area+fairness | `fair_arbiter_sep` `KLEAD=1` | 5916 | 95 | 364 | 99.747% | 37.1 / 37.3 / 24.4 | 62.5 | exact |
 | **recommended fairness** | **`fair_arbiter_sep` `KLEAD=2`** | **7621** | **129** | **364** | **99.747%** | **17.5 / 17.2 / 13.7** | **26.7** | **exact** |
 | local-search variant | `fair_arbiter_sep_lite` | 7585 | 143 | 364 | 99.747% | 18.8 / 18.6 / 16.0 | 34.7 | dest exact, src varies |
+| one-swap probe | `fair_arbiter_sep_swap` | 6792 | 129 | 364 | 99.747% | 29.4 / 31.0 / 12.8 | 74.5 | dest exact, src varies |
 | evidence only | counter memory + no selector | 3181 | 34 | 314 | 99.7% | not fair | - | - |
 
 `src var` is `src_dest_var_sum` from `tb/balance_metrics.svh`: the sum over the
@@ -186,6 +187,7 @@ Project cmos flow, 10x10, `PTR_RESET=1`, top module `fair_arbiter_sep`.
 | `fair_arbiter_sep` `KLEAD=1` | one leader, full rotation | 5916 | 95 | 364 | src 37/37/24 |
 | **`fair_arbiter_sep` `KLEAD=2`** | **two leaders, full rotation** | **7621** | **129** | **364** | **recommended** |
 | `fair_arbiter_sep_lite` | leader1 + RR leader2 + local +-2 | 7585 | 143 | 364 | fixed src not exact |
+| `fair_arbiter_sep_swap` | leader1 zero-priority + one directed swap | 6792 | 129 | 364 | probe; dominated |
 | counter-only build | counters + window, no selector | 3181 | 34 | 314 | area/depth probe |
 | baseline, counters unused | rank/window/slot/dest/grant | 1123 | 30 | 4 | area probe |
 
@@ -219,6 +221,7 @@ saved in `results/separation_experiments.csv`.
 | 10 | leader 2, full rotation | 3-bit x 10 counters | top-2 leader rotation | **18.7 / 17.9 / 13.0** | 99.747 | **yes** |
 | 11 | leader local +-2 | 3-bit x 10 counters | leader1 + RR leader2 local search | 19.4 / 18.3 / 14.9 | 99.747 | yes (lite) |
 | 12 | all-source argmin + 2 swaps | 2-bit x 10 counters | K-way rotation + 5 swaps | **3.73 / 3.79 / 2.96** | 99.747 | not buildable |
+| 13 | leader1 zero + one directed swap | 3-bit x 10 counters | first-zero rotation + one counter-cost swap | 29.4 / 31.0 / 12.8 | 99.747 | probe (6792/129) |
 
 Rows 1-8 confirm the central negative result: **window-only source policies
 cannot decouple a source's destination from the global window when the active
@@ -321,6 +324,8 @@ Deliverables:
 * `rtl/fair_arbiter_sep.v` - recommended self-contained design (`KLEAD=1/2`,
   `CB=3`, window + counters + leader rotation).
 * `rtl/fair_arbiter_sep_lite.v` - self-contained local-search variant.
+* `rtl/fair_arbiter_sep_swap.v` - self-contained one-directed-swap probe
+  (dominated by the recommended point; kept for the experiment record).
 * `rtl/fair_arbiter_shift_comb22.v`, `rtl/shift_balance_core_comb22.v` -
   imported r1 area reference (core/top split, comparison only).
 * `tb/tb_sep_sweep.sv` - corrected pre-edge evaluation bench (1023 fixed
@@ -330,9 +335,11 @@ Deliverables:
 * `scripts/separable_model.py` - cycle model for all separations in Section 5.
 * `results/separation_experiments.csv` - model table.
 * `synth/log_sep_k2_cmos.txt`, `synth/log_sep_k1_cmos.txt`,
-  `synth/log_sep_lite_cmos.txt`, `synth/log_sep_cntonly_cmos.txt`,
-  `synth/log_comb22_cmos.txt` - exact PPA logs.
+  `synth/log_sep_lite_cmos.txt`, `synth/log_sep_swap_cmos.txt`,
+  `synth/log_sep_cntonly_cmos.txt`, `synth/log_comb22_cmos.txt` - exact PPA
+  logs.
 * `sim/log_sep_k2_sweep.txt`, `sim/log_sep_k1_sweep.txt`,
+  `sim/log_sep_lite_sweep.txt`, `sim/log_sep_swap_sweep.txt`,
   `sim/log_sep_k2_postedge.txt` - fairness logs.
 
 Reproduce:

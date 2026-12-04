@@ -7,8 +7,7 @@ experimental candidates.  They are **not** the default `rtl/fair_arbiter.v`.
 
 Files:
 
-- `rtl/fair_arbiter_shift_comb2.v`
-- `rtl/shift_balance_core_comb2.v`
+- `rtl/fair_arbiter_shift_comb2.v` (self-contained single file)
 
 Schedule:
 
@@ -38,8 +37,7 @@ missing.
 
 Files:
 
-- `rtl/fair_arbiter_shift_comb22.v`
-- `rtl/shift_balance_core_comb22.v`
+- `rtl/fair_arbiter_shift_comb22.v` (self-contained single file)
 
 Schedule:
 
@@ -99,20 +97,18 @@ combiner:          rank/barrel/permutation   -> conflict-free pairing
 # low area/depth
 bash sim/run_balance_sweep.sh \
   fair_arbiter_shift_comb2 \
-  rtl/shift_balance_core_comb2.v \
   rtl/fair_arbiter_shift_comb2.v
 
 # destination-fair
 bash sim/run_balance_sweep.sh \
   fair_arbiter_shift_comb22 \
-  rtl/shift_balance_core_comb22.v \
   rtl/fair_arbiter_shift_comb22.v
 ```
 
 Synthesis (project cmos flow):
 
 ```sh
-yosys -p "read_verilog -sv rtl/shift_balance_core_comb22.v rtl/fair_arbiter_shift_comb22.v; \
+yosys -p "read_verilog -sv rtl/fair_arbiter_shift_comb22.v; \
   chparam -set N 10 -set M 10 fair_arbiter_shift_comb22; \
   synth -top fair_arbiter_shift_comb22; flatten; abc -g cmos; opt_clean; stat; ltp -noff"
 ```

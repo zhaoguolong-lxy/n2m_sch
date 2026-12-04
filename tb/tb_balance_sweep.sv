@@ -16,7 +16,7 @@
 //=============================================================================
 `timescale 1ns/1ps
 `ifndef DUT
-`define DUT fair_arbiter_shift_comb7
+`define DUT fair_arbiter_shift_comb22
 `endif
 
 module tb_balance_sweep;

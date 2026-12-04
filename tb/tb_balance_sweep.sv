@@ -34,6 +34,7 @@ module tb_balance_sweep;
 
     integer cnt[0:9][0:9];
     integer i,j,c,K,seed,errors;
+    integer orth_cycles, orth_errors;
     integer tseed, mode, nseed;
     logic [9:0] amask;
     logic [99:0] valid;
@@ -57,9 +58,10 @@ module tb_balance_sweep;
     endtask
 
     task automatic check_cycle(input integer A);
-        integer kk, gg, colcnt, ppos;
+        integer kk, gg, colcnt, ppos, rowcnt;
         begin
             kk=0; for(i=0;i<N;i=i+1) if(A[i]) kk=kk+1;
+            orth_cycles=orth_cycles+1;
             gg=$countones(g);
             if(gg!=kk) begin
                 $display("ERROR K=%0d grants=%0d mask=%b",kk,gg,A);
@@ -69,6 +71,12 @@ module tb_balance_sweep;
                 if((|(g[i*M +: M])) !== A[i]) begin
                     $display("ERROR source grant mismatch src=%0d mask=%b",i,A);
                     errors=errors+1;
+                end
+                rowcnt=0;
+                for(j=0;j<M;j=j+1) rowcnt=rowcnt+g[i*M+j];
+                if(rowcnt > 1) begin
+                    $display("ERROR row orthogonality src=%0d grant=%b",i,g[i*M +: M]);
+                    errors=errors+1; orth_errors=orth_errors+1;
                 end
                 if(sv[i] !== A[i]) begin
                     $display("ERROR src_vld mismatch src=%0d",i);
@@ -91,7 +99,7 @@ module tb_balance_sweep;
                 for(i=0;i<N;i=i+1) colcnt=colcnt+g[i*M+j];
                 if(colcnt>1) begin
                     $display("ERROR column %0d count=%0d",j,colcnt);
-                    errors=errors+1;
+                    errors=errors+1; orth_errors=orth_errors+1;
                 end
                 if(dv[j] !== (colcnt!=0)) begin
                     $display("ERROR dest_vld j=%0d",j);
@@ -271,12 +279,16 @@ module tb_balance_sweep;
     endtask
 
     initial begin
-        errors=0;
+        errors=0; orth_cycles=0; orth_errors=0;
         run_fixed();
         run_worked();
         run_random(0,50);
         run_random(1,50);
         run_random(2,50);
+        if(orth_errors==0)
+            $display("ORTHO PASS cycles=%0d row/column violations=0", orth_cycles);
+        else
+            $display("ORTHO FAIL cycles=%0d violations=%0d", orth_cycles, orth_errors);
         if(errors!=0) $fatal(1,"BALANCE SWEEP FAILED: %0d",errors);
         $display("=== balance sweep PASS ===");
         $finish;

@@ -70,6 +70,19 @@ within target on the cmos flow, but per-source destination distribution is
 still poor for dynamic uniform/probability traffic.  The missing piece is
 per-source service memory, not the destination window.
 
+### Orthogonality / protocol checks
+
+`tb/tb_balance_sweep.sv` checks, every cycle:
+
+- at most one grant per source row;
+- at most one grant per destination column;
+- exactly one grant for each active source and none for inactive sources;
+- `src_vld` / `dest_vld` and source/destination pointers agree with the grant.
+
+Both candidates pass **163,230 cycles** with 0 row/column violations.
+The sweep covers all 1023 fixed active subsets, the worked example, and
+50 random seeds for each of uniform-K, probability and burst modes.
+
 ## 3. Source/destination separation
 
 The experiments support a clean decomposition:

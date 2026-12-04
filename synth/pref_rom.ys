@@ -1,0 +1,7 @@
+read_verilog -sv rtl/rom_tables.v
+synth -top pref_rom
+flatten
+abc -g cmos
+opt_clean
+stat
+ltp -noff

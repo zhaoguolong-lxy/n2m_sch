@@ -1,0 +1,30 @@
+ABC RESULTS:               AND cells:      284
+ABC RESULTS:            ANDNOT cells:       53
+ABC RESULTS:               MUX cells:       73
+ABC RESULTS:              NAND cells:      521
+ABC RESULTS:               NOR cells:       38
+ABC RESULTS:               NOT cells:        4
+ABC RESULTS:                OR cells:      117
+ABC RESULTS:             ORNOT cells:       45
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        2
+ABC RESULTS:        internal signals:      747
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        4
+     1140 cells
+ABC RESULTS:              AOI3 cells:      205
+ABC RESULTS:              AOI4 cells:       37
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:      146
+ABC RESULTS:              NMUX cells:        6
+ABC RESULTS:               NOR cells:      172
+ABC RESULTS:               NOT cells:       26
+ABC RESULTS:              OAI3 cells:      217
+ABC RESULTS:              OAI4 cells:       32
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:        internal signals:     1136
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        4
+      848 cells
+Longest topological path in rand_rom4k (length=10):

@@ -1,0 +1,16 @@
+variant,family,rom_bits,cells,levels,dest_worst_pct,src_uniform,src_prob,src_burst,fixed_dest_exact,notes
+fair_arbiter_shift_comb22,window+run-rotation,0,1290,35,99.747,370.23,338.67,14.97,yes,core; dual top 4495/40
+tree_par_least_core_R1_SEL_RANK1,parallel least-count,0,12781,43,100.18,17.37,-,-,n/a,r4 reference; dest ratio 100.18%; src random
+fair_arbiter_lz,rank+least-zero+slot packing,0,9605,79,99.747,9.53,9.66,12.27,yes,slot-order loser pack; fixed src var nonzero 968
+fair_arbiter_lz1h_core,one-hot absolute least-zero,0,5699,67,99.747,12.20,13.10,17.26,yes,core WITH_WFA=0 WITH_PTR=1
+fair_arbiter_lz1h_core_noptr,one-hot absolute least-zero,0,5475,63,99.747,12.20,13.10,17.26,yes,core WITH_WFA=0 WITH_PTR=0
+fair_arbiter_lz1h_dual,one-hot absolute least-zero+WFA,0,7849,68,99.747,12.20,13.10,17.26,yes,partial/mixed fallback PASS 3000 cycles
+fair_arbiter_table_MODE0,K/phase permutation formula,0,1638,37,99.747,513.08,456.65,9852.02,yes,no service state
+fair_arbiter_table_MODE1,K x phase rotation LUT,400,2244,49,99.747,460.13,451.46,3552.89,yes,no service state
+fair_arbiter_table_MODE2,active-mask rotation ROM,4096,3965,48,99.747,490.27,483.53,9440.15,yes,no service state
+fair_arbiter_table_MODE3,active-mask permutation ROM,40960,8916,44,99.747,489.45,461.18,9469.26,yes,no service state
+rand_rom4k,generic 4 kbit ROM calibration,4096,848,10,-,-,-,-,n/a,standalone random ROM
+rand_rom40k,generic 40 kbit ROM calibration,40960,5566,10,-,-,-,-,n/a,standalone random ROM
+rand_rom64k,generic 64 kbit ROM calibration,65536,8144,14,-,-,-,-,n/a,standalone random ROM
+pref_rom,structured zero-mask -> lowest dest,4096,23,6,-,-,-,-,n/a,priority-encoder contents; table is cheap
+win_rom,structured (p,K) -> window mask,1000,90,7,-,-,-,-,n/a,structured window mask

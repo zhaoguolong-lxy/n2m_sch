@@ -1,0 +1,2022 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+
+-- Executing script file `synth/table_m1.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/fair_arbiter_table.v
+Parsing SystemVerilog input from `rtl/fair_arbiter_table.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter_table'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_table.v:2258, rtl/fair_arbiter_table.v:2257
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_table.v:57
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_table.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_table.v:55
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fair_arbiter.v
+Parsing SystemVerilog input from `rtl/fair_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/wfa_core.v
+Parsing SystemVerilog input from `rtl/wfa_core.v' to AST representation.
+Generating RTLIL representation for module `\wfa_core'.
+Successfully finished Verilog frontend.
+Parameter \N = 10
+Parameter \M = 10
+Parameter \MODE = 1
+Parameter \WITH_WFA = 0
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\fair_arbiter_table'.
+Parameter \N = 10
+Parameter \M = 10
+Parameter \MODE = 1
+Parameter \WITH_WFA = 0
+Generating RTLIL representation for module `$paramod$b7df5d76f412d35a320cb666d863d11cc51b11bd\fair_arbiter_table'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_table.v:2258, rtl/fair_arbiter_table.v:2257
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_table.v:57
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_table.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_table.v:55
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+Removing unused module `\wfa_core'.
+Removing unused module `\fair_arbiter'.
+Removed 2 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+Found and cleaned up 1 empty switch in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+Cleaned up 2 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2234$3950 in module fair_arbiter_table.
+Marked 39 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2246$3958 in module fair_arbiter_table.
+Marked 1 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2262$4951 in module fair_arbiter_table.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 56 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$4951'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~39 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+     1/1: $2\f1_lut$func$rtl/fair_arbiter_table.v:2240$3908.$result[3:0]$3957
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+     1/49: $10\grant_c[99:0]
+     2/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3918[31:0]$4110
+     3/49: $30\tsum[4:0]
+     4/49: $29\tsum[4:0]
+     5/49: $28\tsum[4:0]
+     6/49: $9\grant_c[99:0]
+     7/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3917[31:0]$4095
+     8/49: $27\tsum[4:0]
+     9/49: $26\tsum[4:0]
+    10/49: $25\tsum[4:0]
+    11/49: $8\grant_c[99:0]
+    12/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3916[31:0]$4080
+    13/49: $24\tsum[4:0]
+    14/49: $23\tsum[4:0]
+    15/49: $22\tsum[4:0]
+    16/49: $7\grant_c[99:0]
+    17/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3915[31:0]$4065
+    18/49: $21\tsum[4:0]
+    19/49: $20\tsum[4:0]
+    20/49: $19\tsum[4:0]
+    21/49: $6\grant_c[99:0]
+    22/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3914[31:0]$4050
+    23/49: $18\tsum[4:0]
+    24/49: $17\tsum[4:0]
+    25/49: $16\tsum[4:0]
+    26/49: $5\grant_c[99:0]
+    27/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3913[31:0]$4035
+    28/49: $15\tsum[4:0]
+    29/49: $14\tsum[4:0]
+    30/49: $13\tsum[4:0]
+    31/49: $4\grant_c[99:0]
+    32/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3912[31:0]$4020
+    33/49: $12\tsum[4:0]
+    34/49: $11\tsum[4:0]
+    35/49: $10\tsum[4:0]
+    36/49: $3\grant_c[99:0]
+    37/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3911[31:0]$4005
+    38/49: $9\tsum[4:0]
+    39/49: $8\tsum[4:0]
+    40/49: $7\tsum[4:0]
+    41/49: $2\grant_c[99:0]
+    42/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3910[31:0]$3990
+    43/49: $6\tsum[4:0]
+    44/49: $5\tsum[4:0]
+    45/49: $4\tsum[4:0]
+    46/49: $1\grant_c[99:0]
+    47/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3909[31:0]$3975
+    48/49: $3\tsum[4:0]
+    49/49: $2\tsum[4:0]
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$4951'.
+     1/2: $0\phase[3:0]
+     2/2: $0\p[3:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fair_arbiter_table.\K' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\ir' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[5]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[6]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[7]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[8]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\rank[9]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+No latch inferred for signal `\fair_arbiter_table.\perm' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+No latch inferred for signal `\fair_arbiter_table.\fro' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+No latch inferred for signal `\fair_arbiter_table.\ir' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\slot' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\tsum' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\grant_c' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[5]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[6]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[7]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[8]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+No latch inferred for signal `\fair_arbiter_table.\dest[9]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fair_arbiter_table.\p' using process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$4951'.
+  created $adff cell `$procdff$5599' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_table.\phase' using process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$4951'.
+  created $adff cell `$procdff$5604' with positive edge clock and positive level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3928'.
+Found and cleaned up 1 empty switch in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3950'.
+Found and cleaned up 39 empty switches in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$3958'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$4951'.
+Cleaned up 40 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~417 debug messages>
+
+5.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~5 debug messages>
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 16 unused cells and 904 unused wires.
+<suppressed ~33 debug messages>
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_table...
+Found and reported 0 problems.
+
+5.6. Executing OPT pass (performing simple optimizations).
+
+5.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 1104 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 728 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 718 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~1158 debug messages>
+Removed a total of 386 cells.
+
+5.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+5.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5451: { \o_grant_rand_vld [99] \o_grant_rand_vld [89] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5440: { \o_grant_rand_vld [79] \o_grant_rand_vld [69] \o_grant_rand_vld [59] \o_grant_rand_vld [49] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5429: { \o_grant_rand_vld [79] \o_grant_rand_vld [69] \o_grant_rand_vld [39] \o_grant_rand_vld [29] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5418: { \o_grant_rand_vld [99] \o_grant_rand_vld [79] \o_grant_rand_vld [59] \o_grant_rand_vld [39] \o_grant_rand_vld [19] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5407: { \o_grant_rand_vld [98] \o_grant_rand_vld [88] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5396: { \o_grant_rand_vld [78] \o_grant_rand_vld [68] \o_grant_rand_vld [58] \o_grant_rand_vld [48] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5385: { \o_grant_rand_vld [78] \o_grant_rand_vld [68] \o_grant_rand_vld [38] \o_grant_rand_vld [28] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5374: { \o_grant_rand_vld [98] \o_grant_rand_vld [78] \o_grant_rand_vld [58] \o_grant_rand_vld [38] \o_grant_rand_vld [18] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5363: { \o_grant_rand_vld [97] \o_grant_rand_vld [87] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5352: { \o_grant_rand_vld [77] \o_grant_rand_vld [67] \o_grant_rand_vld [57] \o_grant_rand_vld [47] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5341: { \o_grant_rand_vld [77] \o_grant_rand_vld [67] \o_grant_rand_vld [37] \o_grant_rand_vld [27] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5330: { \o_grant_rand_vld [97] \o_grant_rand_vld [77] \o_grant_rand_vld [57] \o_grant_rand_vld [37] \o_grant_rand_vld [17] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5319: { \o_grant_rand_vld [96] \o_grant_rand_vld [86] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5308: { \o_grant_rand_vld [76] \o_grant_rand_vld [66] \o_grant_rand_vld [56] \o_grant_rand_vld [46] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5297: { \o_grant_rand_vld [76] \o_grant_rand_vld [66] \o_grant_rand_vld [36] \o_grant_rand_vld [26] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5286: { \o_grant_rand_vld [96] \o_grant_rand_vld [76] \o_grant_rand_vld [56] \o_grant_rand_vld [36] \o_grant_rand_vld [16] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5275: { \o_grant_rand_vld [95] \o_grant_rand_vld [85] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5264: { \o_grant_rand_vld [75] \o_grant_rand_vld [65] \o_grant_rand_vld [55] \o_grant_rand_vld [45] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5253: { \o_grant_rand_vld [75] \o_grant_rand_vld [65] \o_grant_rand_vld [35] \o_grant_rand_vld [25] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5242: { \o_grant_rand_vld [95] \o_grant_rand_vld [75] \o_grant_rand_vld [55] \o_grant_rand_vld [35] \o_grant_rand_vld [15] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5231: { \o_grant_rand_vld [94] \o_grant_rand_vld [84] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5220: { \o_grant_rand_vld [74] \o_grant_rand_vld [64] \o_grant_rand_vld [54] \o_grant_rand_vld [44] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5209: { \o_grant_rand_vld [74] \o_grant_rand_vld [64] \o_grant_rand_vld [34] \o_grant_rand_vld [24] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5198: { \o_grant_rand_vld [94] \o_grant_rand_vld [74] \o_grant_rand_vld [54] \o_grant_rand_vld [34] \o_grant_rand_vld [14] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5187: { \o_grant_rand_vld [93] \o_grant_rand_vld [83] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5176: { \o_grant_rand_vld [73] \o_grant_rand_vld [63] \o_grant_rand_vld [53] \o_grant_rand_vld [43] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5165: { \o_grant_rand_vld [73] \o_grant_rand_vld [63] \o_grant_rand_vld [33] \o_grant_rand_vld [23] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5154: { \o_grant_rand_vld [93] \o_grant_rand_vld [73] \o_grant_rand_vld [53] \o_grant_rand_vld [33] \o_grant_rand_vld [13] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5143: { \o_grant_rand_vld [92] \o_grant_rand_vld [82] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5132: { \o_grant_rand_vld [72] \o_grant_rand_vld [62] \o_grant_rand_vld [52] \o_grant_rand_vld [42] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5121: { \o_grant_rand_vld [72] \o_grant_rand_vld [62] \o_grant_rand_vld [32] \o_grant_rand_vld [22] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5110: { \o_grant_rand_vld [92] \o_grant_rand_vld [72] \o_grant_rand_vld [52] \o_grant_rand_vld [32] \o_grant_rand_vld [12] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5099: { \o_grant_rand_vld [91] \o_grant_rand_vld [81] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5088: { \o_grant_rand_vld [71] \o_grant_rand_vld [61] \o_grant_rand_vld [51] \o_grant_rand_vld [41] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5077: { \o_grant_rand_vld [71] \o_grant_rand_vld [61] \o_grant_rand_vld [31] \o_grant_rand_vld [21] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5066: { \o_grant_rand_vld [91] \o_grant_rand_vld [71] \o_grant_rand_vld [51] \o_grant_rand_vld [31] \o_grant_rand_vld [11] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5055: { \o_grant_rand_vld [90] \o_grant_rand_vld [80] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:40$3919: \eff_req
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5022: { \o_grant_rand_vld [90] \o_grant_rand_vld [70] \o_grant_rand_vld [50] \o_grant_rand_vld [30] \o_grant_rand_vld [10] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5033: { \o_grant_rand_vld [70] \o_grant_rand_vld [60] \o_grant_rand_vld [30] \o_grant_rand_vld [20] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5044: { \o_grant_rand_vld [70] \o_grant_rand_vld [60] \o_grant_rand_vld [50] \o_grant_rand_vld [40] }
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 41 changes.
+
+5.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 718 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 386 unused wires.
+<suppressed ~1 debug messages>
+
+5.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+5.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 718 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.7. Executing FSM pass (extract and optimize FSM).
+
+5.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 718 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 718 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 address bits (of 32) from memory init port fair_arbiter_table.$auto$mem.cc:351:emit$5455 ($auto$proc_rom.cc:155:do_switch$5453).
+Removed top 22 bits (of 32) from port A of cell fair_arbiter_table.$not$rtl/fair_arbiter_table.v:40$3921 ($not).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3930 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3930 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3931 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3931 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3932 ($add).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3934 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3934 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3935 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3935 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3936 ($add).
+Removed top 3 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3940 ($add).
+Removed top 2 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3942 ($add).
+Removed top 1 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3944 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$3970 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3971 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$3972 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$3972 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$3973 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3974 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3974 ($sub).
+Removed top 28 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3981 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3981 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3981 ($neg).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$3984 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$3984 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$3987 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$3987 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$3988 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3989 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3989 ($sub).
+Removed top 28 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$3991 ($add).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$3991 ($add).
+Removed top 27 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3992 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3992 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$3992 ($neg).
+Removed top 3 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$3999 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$3999 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4002 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4002 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4003 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4004 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4004 ($sub).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4006 ($add).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4006 ($add).
+Removed top 26 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4007 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4007 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4007 ($neg).
+Removed top 2 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4014 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4014 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4017 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4017 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4018 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4019 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4019 ($sub).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4021 ($add).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4021 ($add).
+Removed top 26 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4022 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4022 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4022 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4029 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4029 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4032 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4032 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4033 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4034 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4034 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4036 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4036 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4037 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4037 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4037 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4044 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4044 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4047 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4047 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4048 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4049 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4049 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4051 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4051 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4052 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4052 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4052 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4059 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4059 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4062 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4062 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4063 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4064 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4064 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4066 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4066 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4067 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4067 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4067 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4074 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4074 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4077 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4077 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4078 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4079 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4079 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4081 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4081 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4082 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4082 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4082 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4089 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4089 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4092 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4092 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4093 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4094 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4094 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4096 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4096 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4097 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4097 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4097 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4104 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2251$4104 ($add).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4107 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4107 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4108 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4109 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4109 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4111 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4111 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4112 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4112 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4112 ($neg).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4953 ($add).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2264$4954 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2264$4954 ($ge).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2264$4958 ($mux).
+Removed top 31 bits (of 32) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4960 ($add).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4960 ($add).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2264$4961 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4973 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4975 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4977 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4979 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4981 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4983 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4985 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4987 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4989 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4991 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4993 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4995 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4997 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4999 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5001 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5003 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5005 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5007 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5009 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5011 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5464 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5467 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5478 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5481 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5492 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5495 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5506 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5509 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5520 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5523 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5534 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5537 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5548 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5551 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5562 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5565 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5576 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5579 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5590 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$5593 ($mux).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3971 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3974 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3974 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3986 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3986 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3989 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3989 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4001 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4001 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4004 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4004 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4016 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4016 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4019 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4019 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4031 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4031 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4034 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4034 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4046 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4046 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4049 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4049 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4061 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4061 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4064 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4064 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4076 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4076 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4079 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4079 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4091 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4091 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4094 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4094 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4106 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4106 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4109 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4109 ($sub).
+Removed top 2 bits (of 6) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4960 ($add).
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4111_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4109_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4106_Y.
+Removed top 27 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4953_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$4956_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$4960_Y.
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4096_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4973_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4094_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4975_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4977_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4979_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4981_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4091_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4983_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4985_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4987_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4989_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$25\tsum[4:0].
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4991_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4993_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4995_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4997_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$4999_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5001_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5003_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5005_Y.
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4081_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5007_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5009_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5011_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4079_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4076_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$22\tsum[4:0].
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4066_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4064_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4061_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$19\tsum[4:0].
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4051_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4049_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4046_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$16\tsum[4:0].
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4036_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4034_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4031_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$13\tsum[4:0].
+Removed top 26 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4021_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4019_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4016_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$10\tsum[4:0].
+Removed top 26 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4006_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4004_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4001_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$7\tsum[4:0].
+Removed top 27 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$3991_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3989_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3986_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$4\tsum[4:0].
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$3974_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$3971_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$1\tsum[4:0].
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rank[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rank[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rank[1].
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rhi[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rhi[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rhi[1].
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rlo[3].
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rlo[2].
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rlo[1].
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[9].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[9].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[8].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[8].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[7].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[7].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[6].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[6].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[5].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[5].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[4].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[4].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[3].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[3].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[2].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[2].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[1].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[1].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[0].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[0].g_b[1].terms.
+
+5.10. Executing PEEPOPT pass (run peephole optimizers).
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 112 unused wires.
+<suppressed ~1 debug messages>
+
+5.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fair_arbiter_table:
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2264$4953 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2264$4956 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2264$4960 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3930 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3931 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3932 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3934 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3935 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3936 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3937 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3940 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3942 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3944 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3946 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:59$3949 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$3971 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$3972 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$3974 ($sub).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$3981 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$3984 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$3986 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$3987 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$3989 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$3991 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$3992 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$3999 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4001 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4002 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4004 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4006 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4007 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4014 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4016 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4017 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4019 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4021 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4022 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4029 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4031 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4032 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4034 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4036 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4037 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4044 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4046 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4047 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4049 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4051 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4052 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4059 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4061 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4062 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4064 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4066 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4067 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4074 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4076 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4077 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4079 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4081 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4082 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4089 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4091 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4092 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4094 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4096 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4097 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2251$4104 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4106 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4107 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4109 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4111 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4112 ($neg).
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4111 into $neg$rtl/fair_arbiter_table.v:2258$4112.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4096 into $neg$rtl/fair_arbiter_table.v:2258$4097.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4081 into $neg$rtl/fair_arbiter_table.v:2258$4082.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4066 into $neg$rtl/fair_arbiter_table.v:2258$4067.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4051 into $neg$rtl/fair_arbiter_table.v:2258$4052.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4036 into $neg$rtl/fair_arbiter_table.v:2258$4037.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4021 into $neg$rtl/fair_arbiter_table.v:2258$4022.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4006 into $neg$rtl/fair_arbiter_table.v:2258$4007.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$3991 into $neg$rtl/fair_arbiter_table.v:2258$3992.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:56$3936 into $add$rtl/fair_arbiter_table.v:58$3946.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4091.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4089.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4094.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4079.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4077.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4076.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4074.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4064.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4062.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4061.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4059.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4104.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4049.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4047.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4046.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4044.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4106.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4034.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4032.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4031.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4029.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4107.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4019.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4017.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4016.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$4014.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4109.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4004.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4002.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4001.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$3999.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4092.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$3989.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$3987.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$3986.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2251$3984.
+  creating $alu model for $macc $neg$rtl/fair_arbiter_table.v:2258$3981.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$3974.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$3972.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$3971.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:59$3949.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3946.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3944.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3942.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3940.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3937.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:56$3935.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:56$3934.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3932.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3931.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3930.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2264$4960.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2264$4956.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2264$4953.
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4112: $auto$alumacc.cc:382:replace_macc$5695
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4052: $auto$alumacc.cc:382:replace_macc$5696
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4022: $auto$alumacc.cc:382:replace_macc$5697
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4007: $auto$alumacc.cc:382:replace_macc$5698
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4037: $auto$alumacc.cc:382:replace_macc$5699
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$3992: $auto$alumacc.cc:382:replace_macc$5700
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4082: $auto$alumacc.cc:382:replace_macc$5701
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4097: $auto$alumacc.cc:382:replace_macc$5702
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4067: $auto$alumacc.cc:382:replace_macc$5703
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2264$4954 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$3970 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$3971.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$3973 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$3985 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$3988 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4000 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4003 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4015 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4018 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4030 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4033 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4045 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4048 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4060 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4063 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4075 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4078 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4090 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4093 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4105 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4108 ($ge): new $alu
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4108: $auto$alumacc.cc:512:replace_alu$5724
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4105: $auto$alumacc.cc:512:replace_alu$5737
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4093: $auto$alumacc.cc:512:replace_alu$5750
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4090: $auto$alumacc.cc:512:replace_alu$5763
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4078: $auto$alumacc.cc:512:replace_alu$5776
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4075: $auto$alumacc.cc:512:replace_alu$5789
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4063: $auto$alumacc.cc:512:replace_alu$5802
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4060: $auto$alumacc.cc:512:replace_alu$5815
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4048: $auto$alumacc.cc:512:replace_alu$5828
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4045: $auto$alumacc.cc:512:replace_alu$5841
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4033: $auto$alumacc.cc:512:replace_alu$5854
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4030: $auto$alumacc.cc:512:replace_alu$5867
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4018: $auto$alumacc.cc:512:replace_alu$5880
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4015: $auto$alumacc.cc:512:replace_alu$5893
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4003: $auto$alumacc.cc:512:replace_alu$5906
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$4000: $auto$alumacc.cc:512:replace_alu$5919
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$3988: $auto$alumacc.cc:512:replace_alu$5932
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2252$3985: $auto$alumacc.cc:512:replace_alu$5945
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$3973: $auto$alumacc.cc:512:replace_alu$5958
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2264$4954: $auto$alumacc.cc:512:replace_alu$5971
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2264$4953: $auto$alumacc.cc:512:replace_alu$5984
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2264$4956: $auto$alumacc.cc:512:replace_alu$5987
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2264$4960: $auto$alumacc.cc:512:replace_alu$5990
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3930: $auto$alumacc.cc:512:replace_alu$5993
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3931: $auto$alumacc.cc:512:replace_alu$5996
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3932: $auto$alumacc.cc:512:replace_alu$5999
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:56$3934: $auto$alumacc.cc:512:replace_alu$6002
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:56$3935: $auto$alumacc.cc:512:replace_alu$6005
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3937: $auto$alumacc.cc:512:replace_alu$6008
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3940: $auto$alumacc.cc:512:replace_alu$6011
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3942: $auto$alumacc.cc:512:replace_alu$6014
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3944: $auto$alumacc.cc:512:replace_alu$6017
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3946: $auto$alumacc.cc:512:replace_alu$6020
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:59$3949: $auto$alumacc.cc:512:replace_alu$6023
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$3971, $ge$rtl/fair_arbiter_table.v:2252$3970: $auto$alumacc.cc:512:replace_alu$6026
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$3972: $auto$alumacc.cc:512:replace_alu$6039
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$3974: $auto$alumacc.cc:512:replace_alu$6042
+  creating $alu cell for $neg$rtl/fair_arbiter_table.v:2258$3981: $auto$alumacc.cc:512:replace_alu$6045
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$3984: $auto$alumacc.cc:512:replace_alu$6048
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$3986: $auto$alumacc.cc:512:replace_alu$6051
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$3987: $auto$alumacc.cc:512:replace_alu$6054
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$3989: $auto$alumacc.cc:512:replace_alu$6057
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4092: $auto$alumacc.cc:512:replace_alu$6060
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$3999: $auto$alumacc.cc:512:replace_alu$6063
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4001: $auto$alumacc.cc:512:replace_alu$6066
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4002: $auto$alumacc.cc:512:replace_alu$6069
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4004: $auto$alumacc.cc:512:replace_alu$6072
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4109: $auto$alumacc.cc:512:replace_alu$6075
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4014: $auto$alumacc.cc:512:replace_alu$6078
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4016: $auto$alumacc.cc:512:replace_alu$6081
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4017: $auto$alumacc.cc:512:replace_alu$6084
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4019: $auto$alumacc.cc:512:replace_alu$6087
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4107: $auto$alumacc.cc:512:replace_alu$6090
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4029: $auto$alumacc.cc:512:replace_alu$6093
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4031: $auto$alumacc.cc:512:replace_alu$6096
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4032: $auto$alumacc.cc:512:replace_alu$6099
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4034: $auto$alumacc.cc:512:replace_alu$6102
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4106: $auto$alumacc.cc:512:replace_alu$6105
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4044: $auto$alumacc.cc:512:replace_alu$6108
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4046: $auto$alumacc.cc:512:replace_alu$6111
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4047: $auto$alumacc.cc:512:replace_alu$6114
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4049: $auto$alumacc.cc:512:replace_alu$6117
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4104: $auto$alumacc.cc:512:replace_alu$6120
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4059: $auto$alumacc.cc:512:replace_alu$6123
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4061: $auto$alumacc.cc:512:replace_alu$6126
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4062: $auto$alumacc.cc:512:replace_alu$6129
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4064: $auto$alumacc.cc:512:replace_alu$6132
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4074: $auto$alumacc.cc:512:replace_alu$6135
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4076: $auto$alumacc.cc:512:replace_alu$6138
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4077: $auto$alumacc.cc:512:replace_alu$6141
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4079: $auto$alumacc.cc:512:replace_alu$6144
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4094: $auto$alumacc.cc:512:replace_alu$6147
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2251$4089: $auto$alumacc.cc:512:replace_alu$6150
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4091: $auto$alumacc.cc:512:replace_alu$6153
+  created 74 $alu and 9 $macc cells.
+
+5.13. Executing SHARE pass (SAT-based resource sharing).
+
+5.14. Executing OPT pass (performing simple optimizations).
+
+5.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 822 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+5.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 822 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 10 unused cells and 31 unused wires.
+<suppressed ~12 debug messages>
+
+5.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~103 debug messages>
+
+5.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 812 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.15. Executing MEMORY pass.
+
+5.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$5453'[0] in module `\fair_arbiter_table': no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$5453'[0] in module `\fair_arbiter_table': no address FF found.
+
+5.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.17. Executing OPT pass (performing simple optimizations).
+
+5.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~37 debug messages>
+
+5.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 833 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 822 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+5.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 26 unused wires.
+<suppressed ~1 debug messages>
+
+5.17.5. Finished fast OPT passes.
+
+5.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$5453 in module \fair_arbiter_table:
+  created 256 $dff cells and 0 static cells of width 4.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+
+5.19. Executing OPT pass (performing simple optimizations).
+
+5.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~157 debug messages>
+
+5.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 919 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~202 debug messages>
+
+5.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][33]$6690:
+      Old ports: A=4'0010, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][26]$6669:
+      Old ports: A=4'0010, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][18]$6645:
+      Old ports: A=4'0000, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$a$6427
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$a$6427 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$a$6427 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][16]$6639:
+      Old ports: A=4'0000, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$a$6424
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$a$6424 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$a$6424 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][44]$6723:
+      Old ports: A=4'0010, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][14]$6441:
+      Old ports: A=4'0001, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$a$6325
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$a$6325 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$a$6325 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][68]$6795:
+      Old ports: A=4'0001, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$a$6502
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$a$6502 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$a$6502 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][52]$6747:
+      Old ports: A=4'0010, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$a$6478
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$a$6478 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$a$6478 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][59]$6768:
+      Old ports: A=4'0000, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][60]$6771:
+      Old ports: A=4'0101, B=4'0011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490 [0] } = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][83]$6840:
+      Old ports: A=4'0110, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][56]$6759:
+      Old ports: A=4'0110, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [0] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][51]$6744:
+      Old ports: A=4'0010, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][84]$6843:
+      Old ports: A=4'1001, B=4'0011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [0] } = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][41]$6714:
+      Old ports: A=4'0000, B=4'0100, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461 [1:0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][80]$6831:
+      Old ports: A=4'0000, B=4'1000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$a$6520
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$a$6520 [3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$a$6520 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][72]$6807:
+      Old ports: A=4'0011, B=4'1000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][36]$a$6508
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][36]$a$6508 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][36]$a$6508 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][36]$a$6508 [2:1] = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][36]$a$6508 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][25]$6666:
+      Old ports: A=4'0000, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][82]$6837:
+      Old ports: A=4'0110, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523 [1:0] } = 3'010
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][74]$6813:
+      Old ports: A=4'1000, B=4'0111, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [2:1] = { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][35]$6696:
+      Old ports: A=4'0001, B=4'0011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452 [0] } = 3'001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][19]$6648:
+      Old ports: A=4'0000, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$b$6428
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$b$6428 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$b$6428 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][50]$6741:
+      Old ports: A=4'0010, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][48]$6735:
+      Old ports: A=4'0100, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472 [1:0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][43]$6720:
+      Old ports: A=4'0000, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$b$6464
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$b$6464 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$b$6464 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][24]$6663:
+      Old ports: A=4'0001, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][76]$6819:
+      Old ports: A=4'0101, B=4'0011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514 [0] } = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][27]$6672:
+      Old ports: A=4'0001, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$b$6440
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$b$6440 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$b$6440 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][81]$6834:
+      Old ports: A=4'1001, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521
+      New ports: A=2'01, B=2'10, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521 [3:2] = { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][66]$6789:
+      Old ports: A=4'0100, B=4'0101, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$a$6499
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$a$6499 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$a$6499 [3:1] = 3'010
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][49]$6738:
+      Old ports: A=4'0100, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [1] } = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][75]$6816:
+      Old ports: A=4'1000, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512 [2:1] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][36]$6699:
+      Old ports: A=4'0001, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$a$6454
+      New ports: A=1'1, B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$a$6454 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$a$6454 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][65]$6786:
+      Old ports: A=4'0100, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497 [0] } = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][64]$6783:
+      Old ports: A=4'0110, B=4'0111, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$a$6496
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$a$6496 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$a$6496 [3:1] = 3'011
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_table.v:2264$4958:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2264$4953_Y [3:0], B={ $auto$wreduce.cc:514:run$5609 [3:1] $add$rtl/fair_arbiter_table.v:2264$4953_Y [0] }, Y=$0\p[3:0]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2264$4953_Y [3:1], B=$auto$wreduce.cc:514:run$5609 [3:1], Y=$0\p[3:0] [3:1]
+      New connections: $0\p[3:0] [0] = $add$rtl/fair_arbiter_table.v:2264$4953_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5590:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$3972_Y [3:0], B={ $auto$wreduce.cc:514:run$5663 [3:1] $add$rtl/fair_arbiter_table.v:2255$3972_Y [0] }, Y=\dest[0]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$3972_Y [3:1], B=$auto$wreduce.cc:514:run$5663 [3:1], Y=\dest[0] [3:1]
+      New connections: \dest[0] [0] = $add$rtl/fair_arbiter_table.v:2255$3972_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5576:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$3987_Y [3:0], B={ $auto$wreduce.cc:514:run$5660 [3:1] $add$rtl/fair_arbiter_table.v:2255$3987_Y [0] }, Y=\dest[1]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$3987_Y [3:1], B=$auto$wreduce.cc:514:run$5660 [3:1], Y=\dest[1] [3:1]
+      New connections: \dest[1] [0] = $add$rtl/fair_arbiter_table.v:2255$3987_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5562:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4002_Y [3:0], B={ $auto$wreduce.cc:514:run$5656 [3:1] $add$rtl/fair_arbiter_table.v:2255$4002_Y [0] }, Y=\dest[2]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4002_Y [3:1], B=$auto$wreduce.cc:514:run$5656 [3:1], Y=\dest[2] [3:1]
+      New connections: \dest[2] [0] = $add$rtl/fair_arbiter_table.v:2255$4002_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5548:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4017_Y [3:0], B={ $auto$wreduce.cc:514:run$5652 [3:1] $add$rtl/fair_arbiter_table.v:2255$4017_Y [0] }, Y=\dest[3]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4017_Y [3:1], B=$auto$wreduce.cc:514:run$5652 [3:1], Y=\dest[3] [3:1]
+      New connections: \dest[3] [0] = $add$rtl/fair_arbiter_table.v:2255$4017_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5534:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4032_Y [3:0], B={ $auto$wreduce.cc:514:run$5648 [3:1] $add$rtl/fair_arbiter_table.v:2255$4032_Y [0] }, Y=\dest[4]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4032_Y [3:1], B=$auto$wreduce.cc:514:run$5648 [3:1], Y=\dest[4] [3:1]
+      New connections: \dest[4] [0] = $add$rtl/fair_arbiter_table.v:2255$4032_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5520:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4047_Y [3:0], B={ $auto$wreduce.cc:514:run$5644 [3:1] $add$rtl/fair_arbiter_table.v:2255$4047_Y [0] }, Y=\dest[5]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4047_Y [3:1], B=$auto$wreduce.cc:514:run$5644 [3:1], Y=\dest[5] [3:1]
+      New connections: \dest[5] [0] = $add$rtl/fair_arbiter_table.v:2255$4047_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5506:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4062_Y [3:0], B={ $auto$wreduce.cc:514:run$5640 [3:1] $add$rtl/fair_arbiter_table.v:2255$4062_Y [0] }, Y=\dest[6]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4062_Y [3:1], B=$auto$wreduce.cc:514:run$5640 [3:1], Y=\dest[6] [3:1]
+      New connections: \dest[6] [0] = $add$rtl/fair_arbiter_table.v:2255$4062_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5492:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4077_Y [3:0], B={ $auto$wreduce.cc:514:run$5636 [3:1] $add$rtl/fair_arbiter_table.v:2255$4077_Y [0] }, Y=\dest[7]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4077_Y [3:1], B=$auto$wreduce.cc:514:run$5636 [3:1], Y=\dest[7] [3:1]
+      New connections: \dest[7] [0] = $add$rtl/fair_arbiter_table.v:2255$4077_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5478:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4092_Y [3:0], B={ $auto$wreduce.cc:514:run$5613 [3:1] $add$rtl/fair_arbiter_table.v:2255$4092_Y [0] }, Y=\dest[8]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4092_Y [3:1], B=$auto$wreduce.cc:514:run$5613 [3:1], Y=\dest[8] [3:1]
+      New connections: \dest[8] [0] = $add$rtl/fair_arbiter_table.v:2255$4092_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$5464:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4107_Y [3:0], B={ $auto$wreduce.cc:514:run$5606 [3:1] $add$rtl/fair_arbiter_table.v:2255$4107_Y [0] }, Y=\dest[9]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4107_Y [3:1], B=$auto$wreduce.cc:514:run$5606 [3:1], Y=\dest[9] [3:1]
+      New connections: \dest[9] [0] = $add$rtl/fair_arbiter_table.v:2255$4107_Y [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][7][34]$6693:
+      Old ports: A=4'0000, B=4'0010, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451 [0] } = 3'000
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$6498:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$a$6499, B=4'0111, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$b$6353
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][33]$a$6499 [0] }, B=2'11, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$b$6353 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$b$6353 [3:2] = 2'01
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$6495:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$a$6496, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$a$6352
+      New ports: A={ 2'11 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$a$6496 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][32]$b$6497 [2:1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$a$6352 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$a$6352 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$6489:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$a$6349
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][30]$a$6490 [2:1] 1'1 }, B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$a$6349 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$a$6349 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$6486:
+      Old ports: A=4'0101, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347
+      New ports: A=2'01, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][29]$b$6488 [1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347 [3:2] = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$6483:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484, B=4'0011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$a$6346
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [1] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][28]$a$6484 [1] 1'0 }, B=3'011, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$a$6346 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$a$6346 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$6477:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$a$6478, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$a$6343
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][26]$a$6478 [1:0], B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$a$6343 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$a$6343 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$6474:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$a$6475 [1], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][25]$b$6476 [1], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341 [3:2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$6471:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$a$6472 [2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][24]$b$6473 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [2] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [1] } = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$6465:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$a$6337
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [1:0], B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$a$6337 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$a$6337 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$6462:
+      Old ports: A=4'0000, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$b$6464, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$b$6335
+      New ports: A=1'0, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][21]$b$6464 [0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$b$6335 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$b$6335 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$6459:
+      Old ports: A=4'0010, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334
+      New ports: A=2'01, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][20]$b$6461 [2] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334 [0] } = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$6453:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$a$6454, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$a$6331
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][18]$a$6454 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$a$6331 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$a$6331 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$6450:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$a$6451 [1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$b$6452 [1] 1'1 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$6447:
+      Old ports: A=4'0001, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$a$6328
+      New ports: A=2'01, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][16]$b$6449 [1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$a$6328 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$a$6328 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$6438:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$b$6440, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$b$6323
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$a$6439 [1] 1'0 }, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][13]$b$6440 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$b$6323 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$b$6323 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$6435:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$a$6322
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$a$6322 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$a$6322 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$6525:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][42]$a$6526 [1] 1'1 }, B=3'000, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$6426:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$a$6427, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$b$6428, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$b$6317
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$a$6427 [0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][9]$b$6428 [0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$b$6317 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$b$6317 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$6423:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$a$6424, B=4'0001, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$a$6316
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][8]$a$6424 [0], B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$a$6316 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$a$6316 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$6519:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$a$6520, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$a$6364
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$a$6520 [3] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521 [0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][40]$b$6521 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$a$6364 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$a$6364 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$a$6364 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$6510:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$a$6511 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512 [3] 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$b$6512 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [2] = $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [1]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$6324:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$a$6325, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$b$6266
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][7]$a$6325 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$b$6266 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$b$6266 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$6522:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$a$6523 [2] 1'1 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [1] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$b$6524 [1] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [2:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [0] } = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$6513:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$a$6361
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][38]$a$6514 [2:1] 1'1 }, B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$a$6361 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$a$6361 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$6501:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$a$6502, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$a$6355
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][34]$a$6502 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$a$6355 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$a$6355 [3:1] = 3'000
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$6366:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][10]$b$6287
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][21]$a$6367 [1:0] }, B=3'000, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][10]$b$6287 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][10]$b$6287 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][10]$b$6287 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$6360:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$a$6361, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][9]$b$6284
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][19]$a$6361 [2:0], B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][9]$b$6284 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][9]$b$6284 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$6354:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$a$6355, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$b$6281
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][17]$a$6355 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$b$6281 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$b$6281 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$6351:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$a$6352, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$b$6353, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$a$6280
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$a$6352 [2:0], B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][16]$b$6353 [1:0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$a$6280 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$a$6280 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$6348:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$a$6349, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$b$6278
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][15]$a$6349 [2:0], B=3'000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$b$6278 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$b$6278 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$6345:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$a$6346, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$a$6277
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$a$6346 [2:0], B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347 [0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][14]$b$6347 [1:0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$a$6277 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$a$6277 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$6342:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$a$6343, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$b$6275
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][13]$a$6343 [1:0], B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$b$6275 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$b$6275 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$6339:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$a$6274
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [2] 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$a$6340 [0] }, B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][12]$b$6341 [1] 1'0 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$a$6274 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$a$6274 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$6336:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$a$6337, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$b$6272
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][11]$a$6337 [1:0], B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$b$6272 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$b$6272 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$6333:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$b$6335, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$a$6271
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$a$6334 [2:1] 1'0 }, B={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][10]$b$6335 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$a$6271 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$a$6271 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$6330:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$a$6331, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$b$6269
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][9]$a$6331 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$b$6269 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$b$6269 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$6327:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$a$6328, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$a$6268
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$a$6328 [1:0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$a$6268 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$a$6268 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$6321:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$a$6322, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$b$6323, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$a$6265
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$a$6322 [1:0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][6]$b$6323 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$a$6265 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$a$6265 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$6315:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$a$6316, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$b$6317, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$a$6262
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$a$6316 [0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][4]$b$6317 [0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$a$6262 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$a$6262 [3:1] = 3'000
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$6279:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$a$6280, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$b$6281, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][4]$a$6244
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$a$6280 [2:0], B={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][8]$b$6281 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][4]$a$6244 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][4]$a$6244 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$6276:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$a$6277, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$b$6278, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$b$6242
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$a$6277 [2:0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][7]$b$6278 [2:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$b$6242 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$b$6242 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$6273:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$a$6274, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$b$6275, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$a$6241
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$a$6274 [2:0], B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][6]$b$6275 [1:0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$a$6241 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$a$6241 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$6270:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$a$6271, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$b$6272, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$b$6239
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$a$6271 [2:0], B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][5]$b$6272 [1:0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$b$6239 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$b$6239 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$6267:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$a$6268, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$b$6269, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$a$6238
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$a$6268 [1:0], B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][4]$b$6269 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$a$6238 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$a$6238 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$6264:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$a$6265, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$b$6266, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$b$6236
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$a$6265 [1:0], B={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][3]$b$6266 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$b$6236 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$b$6236 [3:2] = 2'00
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$6261:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$a$6262, B=4'0000, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$a$6235
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][4][2]$a$6262 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$a$6235 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$a$6235 [3:1] = 3'000
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$6240:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$a$6241, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$b$6242, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$b$6224
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$a$6241 [2:0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][3]$b$6242 [2:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$b$6224 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$b$6224 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$6237:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$a$6238, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$b$6239, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$a$6223
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$a$6238 [1:0] }, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][2]$b$6239 [2:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$a$6223 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$a$6223 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$6234:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$a$6235, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$b$6236, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$b$6221
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$a$6235 [0] }, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][3][1]$b$6236 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$b$6221 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$b$6221 [3:2] = 2'00
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$6222:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$a$6223, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$b$6224, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$b$6215
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$a$6223 [2:0], B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][1]$b$6224 [2:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$b$6215 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$b$6215 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$6219:
+      Old ports: A=4'0000, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$b$6221, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$a$6214
+      New ports: A=2'00, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][2][0]$b$6221 [1:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$a$6214 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$a$6214 [3:2] = 2'00
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$6213:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$a$6214, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$b$6215, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][0][0]$a$6211
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$a$6214 [1:0] }, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][1][0]$b$6215 [2:0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][0][0]$a$6211 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][0][0]$a$6211 [3] = 1'0
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 99 changes.
+
+5.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 919 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 888 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 883 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 879 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~120 debug messages>
+Removed a total of 40 cells.
+
+5.19.6. Executing OPT_SHARE pass.
+
+5.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 453 unused wires.
+<suppressed ~1 debug messages>
+
+5.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~7 debug messages>
+
+5.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~191 debug messages>
+
+5.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][41]$6522:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0] 1'1 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [2:1]
+      New ports: A=1'1, B=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0], Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [1]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][20]$b$6365 [2] = $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$a$6436 [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][17]$6450:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [1] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][12]$b$6437 [1] 1'1 }, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [1:0]
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][8]$b$6329 [1] = \phase [0]
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][37]$6510:
+      Old ports: A={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [1:0] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [1] 1'0 $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [1:0] }
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [0], B=1'0, Y=$memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [3] $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][5][18]$b$6359 [0] } = $memory$auto$proc_rom.cc:155:do_switch$5453$rdmux[0][6][22]$a$6466 [1:0]
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 3 changes.
+
+5.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 876 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.14. Executing OPT_SHARE pass.
+
+5.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+5.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~1 debug messages>
+
+5.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~189 debug messages>
+
+5.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 875 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.22. Executing OPT_SHARE pass.
+
+5.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.19.26. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~189 debug messages>
+
+5.19.28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.19.29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 875 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.30. Executing OPT_SHARE pass.
+
+5.19.31. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.32. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.19.33. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.19.34. Finished fast OPT passes. (There is nothing left to do.)
+
+5.20. Executing TECHMAP pass (map to technology primitives).
+
+5.20.1. Executing Verilog-2005 frontend: D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+5.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$b3c20b05d9b1fc2c940ef2f6c917486aead042e8\_90_alu for cells of type $alu.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$b85fbb3374a1d9ba7ee4f4d6323c30f939df3ada\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using template $paramod$90579471a6bf6bd40b5ef9b7e45de3774567ccf7\_90_alu for cells of type $alu.
+Using template $paramod$0ae6dcbc606d0267ec97d3ccf20343286af3366c\_90_alu for cells of type $alu.
+Using template $paramod$943564b9366bbc392bf4bbc801aa0a2d7742a4e0\_90_alu for cells of type $alu.
+Using template $paramod$97660dde2e18e70860c70ea72052e17deab62b4d\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub \dest[6] (4 bits, unsigned)
+  add 33'111111111111111111111111111000100 (33 bits, unsigned)
+  sub \dest[8] (4 bits, unsigned)
+  add 33'111111111111111111111111110110000 (33 bits, unsigned)
+  sub \dest[7] (4 bits, unsigned)
+  add 33'111111111111111111111111110111010 (33 bits, unsigned)
+  sub \dest[1] (4 bits, unsigned)
+  add 33'111111111111111111111111111110110 (33 bits, unsigned)
+  sub \dest[4] (4 bits, unsigned)
+  add 33'111111111111111111111111111011000 (33 bits, unsigned)
+  sub \dest[2] (4 bits, unsigned)
+  add 33'111111111111111111111111111101100 (33 bits, unsigned)
+  sub \dest[3] (4 bits, unsigned)
+  add 33'111111111111111111111111111100010 (33 bits, unsigned)
+  sub \dest[5] (4 bits, unsigned)
+  add 33'111111111111111111111111111001110 (33 bits, unsigned)
+  sub \dest[9] (4 bits, unsigned)
+  add 33'111111111111111111111111110100110 (33 bits, unsigned)
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$constmap:4cd99cce1b093d4ae1ecf94743b8e41c61c52405$paramod$a5e2f2264704a472b22662d9c779ed0748a2453a\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$cc6a978c1b57cdb49efcec348c88d8e28bf1a01f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $ne.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~6063 debug messages>
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~43164 debug messages>
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 7003 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6687 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6538 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6487 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6438 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6429 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6402 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6384 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6375 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~1884 debug messages>
+Removed a total of 628 cells.
+
+5.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 407 unused cells and 5785 unused wires.
+<suppressed ~408 debug messages>
+
+5.21.5. Finished fast OPT passes.
+
+5.22. Executing ABC pass (technology mapping using ABC).
+
+5.22.1. Extracting gate netlist of module `\fair_arbiter_table' to `<abc-temp-dir>/input.blif'..
+
+5.22.1.1. Executed ABC.
+Extracted 5960 gates and 6090 wires to a netlist network with 128 inputs and 208 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      556
+ABC RESULTS:            ANDNOT cells:      137
+ABC RESULTS:               MUX cells:       55
+ABC RESULTS:              NAND cells:      599
+ABC RESULTS:               NOR cells:      178
+ABC RESULTS:               NOT cells:       79
+ABC RESULTS:                OR cells:      141
+ABC RESULTS:             ORNOT cells:      126
+ABC RESULTS:              XNOR cells:      112
+ABC RESULTS:               XOR cells:      125
+ABC RESULTS:        internal signals:     5754
+ABC RESULTS:           input signals:      128
+ABC RESULTS:          output signals:      208
+Removing temp directory.
+Removing global temp directory.
+
+5.23. Executing OPT pass (performing simple optimizations).
+
+5.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~3 debug messages>
+
+5.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 2116 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 1535 unused wires.
+<suppressed ~40 debug messages>
+
+5.23.5. Finished fast OPT passes.
+
+5.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fair_arbiter_table'. Setting top module to fair_arbiter_table.
+
+5.24.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+
+5.24.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+Removed 0 unused modules.
+
+5.25. Printing statistics.
+
+=== fair_arbiter_table ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1979 wires
+     3100 wire bits
+       76 public wires
+     1187 public wire bits
+       10 ports
+      322 port bits
+     2116 cells
+      137   $_ANDNOT_
+      556   $_AND_
+        8   $_DFF_PN0_
+       55   $_MUX_
+      599   $_NAND_
+      178   $_NOR_
+       79   $_NOT_
+      126   $_ORNOT_
+      141   $_OR_
+      112   $_XNOR_
+      125   $_XOR_
+
+5.26. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_table...
+Found and reported 0 problems.
+
+6. Executing FLATTEN pass (flatten design).
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\fair_arbiter_table' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 2108 gates and 2236 wires to a netlist network with 128 inputs and 208 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:              AOI3 cells:      158
+ABC RESULTS:              AOI4 cells:       48
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:      616
+ABC RESULTS:              NMUX cells:       21
+ABC RESULTS:               NOR cells:      671
+ABC RESULTS:               NOT cells:      293
+ABC RESULTS:              OAI3 cells:      162
+ABC RESULTS:              OAI4 cells:       41
+ABC RESULTS:              XNOR cells:      192
+ABC RESULTS:               XOR cells:       23
+ABC RESULTS:        internal signals:     1900
+ABC RESULTS:           input signals:      128
+ABC RESULTS:          output signals:      208
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 2236 unused wires.
+<suppressed ~1 debug messages>
+
+9. Printing statistics.
+
+=== fair_arbiter_table ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     2107 wires
+     3228 wire bits
+       76 public wires
+     1187 public wire bits
+       10 ports
+      322 port bits
+     2244 cells
+      158   $_AOI3_
+       48   $_AOI4_
+        8   $_DFF_PN0_
+       11   $_MUX_
+      616   $_NAND_
+       21   $_NMUX_
+      671   $_NOR_
+      293   $_NOT_
+      162   $_OAI3_
+       41   $_OAI4_
+      192   $_XNOR_
+       23   $_XOR_
+
+10. Executing LTP pass (find longest path).
+
+Longest topological path in fair_arbiter_table (length=49):
+    0: \i_src_dest_req [98]
+    1: $abc$60301$new_n361 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60326)
+    2: $abc$60301$new_n600 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60565)
+    3: $abc$60301$new_n613 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60578)
+    4: $abc$60301$new_n614 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60579)
+    5: $abc$60301$new_n615 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60580)
+    6: $abc$60301$new_n619 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60584)
+    7: $abc$60301$new_n786 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60751)
+    8: $abc$60301$new_n788 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60753)
+    9: $abc$60301$new_n789 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60754)
+   10: $abc$60301$new_n793 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60758)
+   11: $abc$60301$new_n794 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60759)
+   12: $abc$60301$new_n814 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60779)
+   13: $abc$60301$new_n821 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60786)
+   14: $abc$60301$new_n824 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60789)
+   15: $abc$60301$new_n825 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60790)
+   16: $abc$60301$new_n853 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60818)
+   17: $abc$60301$new_n855 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60820)
+   18: $abc$60301$new_n857 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60822)
+   19: $abc$60301$new_n863 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60828)
+   20: $abc$60301$new_n867 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60832)
+   21: $abc$60301$new_n870 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60835)
+   22: $abc$60301$new_n919 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60884)
+   23: $abc$60301$new_n929 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60894)
+   24: $abc$60301$new_n932 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60897)
+   25: $abc$60301$new_n948 (via $abc$60301$auto$blifparse.cc:397:parse_blif$60913)
+   26: $abc$60301$new_n1327 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61292)
+   27: $abc$60301$new_n1336 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61301)
+   28: $abc$60301$new_n1343 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61308)
+   29: $abc$60301$new_n1344 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61309)
+   30: $abc$60301$new_n1349 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61314)
+   31: $abc$60301$new_n1352 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61317)
+   32: $abc$60301$new_n1403 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61368)
+   33: $abc$60301$new_n1407 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61372)
+   34: $abc$60301$new_n1409 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61374)
+   35: $abc$60301$new_n1416 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61381)
+   36: $abc$60301$new_n1418 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61383)
+   37: $abc$60301$new_n1421 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61386)
+   38: $abc$60301$new_n1424 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61389)
+   39: $abc$60301$new_n1436 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61401)
+   40: $abc$60301$new_n1437 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61402)
+   41: \o_grant_src_ptr [22] (via $abc$60301$auto$blifparse.cc:397:parse_blif$61403)
+   42: $abc$60301$new_n1439 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61404)
+   43: \o_grant_rand_vld [57] (via $abc$60301$auto$blifparse.cc:397:parse_blif$61405)
+   44: $abc$60301$new_n1448 (via $abc$60301$auto$blifparse.cc:397:parse_blif$61413)
+   45: $abc$60301$new_n2065 (via $abc$60301$auto$blifparse.cc:397:parse_blif$62030)
+   46: $abc$60301$new_n2066 (via $abc$60301$auto$blifparse.cc:397:parse_blif$62031)
+   47: $abc$60301$new_n2536 (via $abc$60301$auto$blifparse.cc:397:parse_blif$62501)
+   48: $abc$60301$new_n2537 (via $abc$60301$auto$blifparse.cc:397:parse_blif$62502)
+   49: \o_grant_dest_ptr [1] (via $abc$60301$auto$blifparse.cc:397:parse_blif$62503)
+
+Warnings: 4 unique messages, 8 total
+End of script. Logfile hash: 7eb167634f
+Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+Time spent: 1% 30x opt_expr (0 sec), 1% 24x opt_clean (0 sec), ...

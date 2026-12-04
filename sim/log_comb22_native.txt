@@ -1,0 +1,8 @@
+FIXED subsets=1023 bad=0 worst_dest_range=0
+WORKED dest=1300/1300 ratio=1.000000 src_var=0.00
+RANDOM mode=0 seeds=50 worst_maxmin=1.00190 (99.810%) src_var_mean=370.23 max=596.18
+RANDOM mode=1 seeds=50 worst_maxmin=1.00214 (99.786%) src_var_mean=338.67 max=517.55
+RANDOM mode=2 seeds=50 worst_maxmin=1.00254 (99.747%) src_var_mean=14.97 max=26.72
+ORTHO PASS cycles=163230 row/column violations=0
+=== balance sweep PASS ===
+tb/tb_balance_sweep.sv:294: $finish called at 1667516000 (1ps)

@@ -1,0 +1,1087 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+
+-- Executing script file `synth/win_rom.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/rom_tables.v
+Parsing SystemVerilog input from `rtl/rom_tables.v' to AST representation.
+Generating RTLIL representation for module `\pref_rom'.
+Generating RTLIL representation for module `\win_rom'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \win_rom
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \win_rom
+Removing unused module `\pref_rom'.
+Removed 1 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/rom_tables.v:1044$2 in module win_rom.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\win_rom.$proc$rtl/rom_tables.v:1044$2'.
+     1/1: $1\o_win[9:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\win_rom.\o_win' from process `\win_rom.$proc$rtl/rom_tables.v:1044$2'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\win_rom.$proc$rtl/rom_tables.v:1044$2'.
+Removing empty process `win_rom.$proc$rtl/rom_tables.v:1044$2'.
+Cleaned up 1 empty switch.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module win_rom...
+Found and reported 0 problems.
+
+2.6. Executing OPT pass (performing simple optimizations).
+
+2.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+Performed a total of 0 changes.
+
+2.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.7. Executing FSM pass (extract and optimize FSM).
+
+2.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8. Executing OPT pass (performing simple optimizations).
+
+2.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+Performed a total of 0 changes.
+
+2.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 24 address bits (of 32) from memory init port win_rom.$auto$mem.cc:351:emit$6 ($auto$proc_rom.cc:155:do_switch$4).
+
+2.10. Executing PEEPOPT pass (run peephole optimizers).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module win_rom:
+  created 0 $alu and 0 $macc cells.
+
+2.13. Executing SHARE pass (SAT-based resource sharing).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 2 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.14.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing MEMORY pass.
+
+2.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$4'[0] in module `\win_rom': no output FF found.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$4'[0] in module `\win_rom': no address FF found.
+
+2.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.17. Executing OPT pass (performing simple optimizations).
+
+2.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 1 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.17.5. Finished fast OPT passes.
+
+2.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$4 in module \win_rom:
+  created 256 $dff cells and 0 static cells of width 10.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+
+2.19. Executing OPT pass (performing simple optimizations).
+
+2.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+<suppressed ~134 debug messages>
+
+2.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 121 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~122 debug messages>
+
+2.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][18]$445:
+      Old ports: A=10'0000111100, B=10'0001111100, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227 [6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227 [5:0] } = 9'000111100
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][44]$523:
+      Old ports: A=10'1111100111, B=10'1111101111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266 [2:0] } = 9'111110111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][2]$397:
+      Old ports: A=10'0000001111, B=10'0000011111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203 [3:0] } = 9'000001111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][51]$544:
+      Old ports: A=10'1111000011, B=10'1111000111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276 [1:0] } = 9'111100011
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][32]$487:
+      Old ports: A=10'0000000000, B=10'0000010000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248 [3:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][59]$568:
+      Old ports: A=10'1110000111, B=10'1110001111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288 [2:0] } = 9'111000111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][28]$475:
+      Old ports: A=10'1111111001, B=10'1111111011, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242 [0] } = 9'111111101
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][66]$589:
+      Old ports: A=10'1100000011, B=10'1100000111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299 [1:0] } = 9'110000011
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][3]$400:
+      Old ports: A=10'0000111111, B=10'0001111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204 [6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204 [5:0] } = 9'000111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][75]$616:
+      Old ports: A=10'1000011111, B=10'1000111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312 [5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312 [4:0] } = 9'100011111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][16]$439:
+      Old ports: A=10'0000000000, B=10'0000000100, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224 [1:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][67]$592:
+      Old ports: A=10'1100001111, B=10'1100011111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300 [3:0] } = 9'110001111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][0]$391:
+      Old ports: A=10'0000000000, B=10'0000000001, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$a$200
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$a$200 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$a$200 [9:1] = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][76]$619:
+      Old ports: A=10'1001111111, B=10'1011111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314 [7]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314 [6:0] } = 9'101111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][56]$559:
+      Old ports: A=10'0000000000, B=10'0010000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284 [7]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284 [6:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][48]$535:
+      Old ports: A=10'0000000000, B=10'0001000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272 [6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272 [5:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][64]$583:
+      Old ports: A=10'0000000000, B=10'0100000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296 [8]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296 [7:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][60]$571:
+      Old ports: A=10'1110011111, B=10'1110111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290 [5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290 [4:0] } = 9'111011111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][52]$547:
+      Old ports: A=10'1111001111, B=10'1111011111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278 [3:0] } = 9'111101111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][35]$496:
+      Old ports: A=10'1111110000, B=10'1111110001, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$b$252
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$b$252 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$b$252 [9:1] = 9'111111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][20]$451:
+      Old ports: A=10'1111111100, B=10'1111111101, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$a$230
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$a$230 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$a$230 [9:1] = 9'111111110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][1]$394:
+      Old ports: A=10'0000000011, B=10'0000000111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201 [1:0] } = 9'000000011
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][25]$466:
+      Old ports: A=10'0000011000, B=10'0000111000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237 [5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237 [4:0] } = 9'000011000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][4]$403:
+      Old ports: A=10'0011111111, B=10'0111111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206 [8]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206 [7:0] } = 9'011111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][36]$499:
+      Old ports: A=10'1111110011, B=10'1111110111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254 [2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254 [1:0] } = 9'111111011
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][8]$415:
+      Old ports: A=10'0000000000, B=10'0000000010, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212 [0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][17]$442:
+      Old ports: A=10'0000001100, B=10'0000011100, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225 [4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225 [3:0] } = 9'000001100
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][12]$427:
+      Old ports: A=10'0111111110, B=10'1111111110, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$a$218
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$a$218 [9]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$a$218 [8:0] = 9'111111110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][19]$448:
+      Old ports: A=10'0011111100, B=10'0111111100, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228 [8]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228 [7:0] } = 9'011111100
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][27]$472:
+      Old ports: A=10'0111111000, B=10'1111111000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$b$240
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$b$240 [9]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$b$240 [8:0] = 9'111111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][34]$493:
+      Old ports: A=10'0011110000, B=10'0111110000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251 [8]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251 [7:0] } = 9'011110000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][43]$520:
+      Old ports: A=10'1111100001, B=10'1111100011, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264 [0] } = 9'111110001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][50]$541:
+      Old ports: A=10'1111000000, B=10'1111000001, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$a$275
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$a$275 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$a$275 [9:1] = 9'111100000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][58]$565:
+      Old ports: A=10'1110000001, B=10'1110000011, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287 [0] } = 9'111000001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][65]$586:
+      Old ports: A=10'1100000000, B=10'1100000001, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$b$297
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$b$297 [0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$b$297 [9:1] = 9'110000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][74]$613:
+      Old ports: A=10'1000000111, B=10'1000001111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311 [2:0] } = 9'100000111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][40]$511:
+      Old ports: A=10'0000000000, B=10'0000100000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260 [5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260 [4:0] } = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][33]$490:
+      Old ports: A=10'0000110000, B=10'0001110000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249 [6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249 [5:0] } = 9'000110000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][49]$538:
+      Old ports: A=10'0011000000, B=10'0111000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273 [8]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273 [7:0] } = 9'011000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][11]$424:
+      Old ports: A=10'0001111110, B=10'0011111110, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216 [7]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216 [6:0] } = 9'001111110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][26]$469:
+      Old ports: A=10'0001111000, B=10'0011111000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239 [7]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239 [6:0] } = 9'001111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][42]$517:
+      Old ports: A=10'0111100000, B=10'1111100000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$a$263
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$a$263 [9]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$a$263 [8:0] = 9'111100000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][57]$562:
+      Old ports: A=10'0110000000, B=10'1110000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$b$285
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$b$285 [9]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$b$285 [8:0] = 9'110000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][73]$610:
+      Old ports: A=10'1000000001, B=10'1000000011, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309 [0] } = 9'100000001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][68]$595:
+      Old ports: A=10'1100111111, B=10'1101111111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302 [6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302 [5:0] } = 9'110111111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][10]$421:
+      Old ports: A=10'0000011110, B=10'0000111110, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215 [5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215 [4:0] } = 9'000011110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][41]$514:
+      Old ports: A=10'0001100000, B=10'0011100000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261 [7]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261 [6:0] } = 9'001100000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][72]$607:
+      Old ports: A=10'0000000000, B=10'1000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$a$308
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$a$308 [9]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$a$308 [8:0] = 9'000000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][9]$418:
+      Old ports: A=10'0000000110, B=10'0000001110, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213 [2:0] } = 9'000000110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][7][24]$463:
+      Old ports: A=10'0000000000, B=10'0000001000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236 [2:0] } = 9'000000000
+  Optimizing cells in module \win_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$313:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][38]$a$314 [7] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [6:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$310:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$a$311 [3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][37]$b$312 [5] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159 [5:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159 [2:0] } = 7'1000111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$307:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$a$308, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$a$308 [9] 2'00 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][36]$b$309 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158 [8:2] = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$301:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][34]$a$302 [6] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [5:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$298:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$a$299 [2] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][33]$b$300 [4] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153 [4:2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153 [1:0] } = 7'1100011
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$295:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$b$297, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$a$296 [8] 1'0 }, B={ 2'11 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][32]$b$297 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152 [7:1] = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$289:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][30]$a$290 [5] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$286:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$a$287 [1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][29]$b$288 [3] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147 [3:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147 [0] } = 7'1110001
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$283:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$b$285, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$a$146
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$a$284 [7] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][28]$b$285 [9] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$a$146 [9:7]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$a$146 [6:0] = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$277:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][26]$a$278 [4] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [3:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$274:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$a$275, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$b$141
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$a$275 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][25]$b$276 [2] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$b$141 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$b$141 [9:3] = 7'1111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$271:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$a$272 [6] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][24]$b$273 [8] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140 [8:6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140 [5:0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$265:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][22]$a$266 [3] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [2:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$262:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$a$263, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$a$263 [9] 2'00 }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][21]$b$264 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135 [8:2] = 7'1111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$259:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$a$260 [5] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][20]$b$261 [7] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134 [7:5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134 [4:0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$253:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][18]$a$254 [2] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$250:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$b$252, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$a$251 [8] 1'0 }, B={ 2'11 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][17]$b$252 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129 [7:1] = 7'1111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$247:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$a$248 [4] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][16]$b$249 [6] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128 [6:4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128 [3:0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$241:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][14]$a$242 [1] 1'1 }, B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [9:2] = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$238:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$b$240, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$b$123
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$a$239 [7] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][13]$b$240 [9] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$b$123 [9:7]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$b$123 [6:0] = 7'1111000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$235:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$a$236 [3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][12]$b$237 [5] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122 [5:3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122 [2:0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$229:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$a$230, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119
+      New ports: A={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][10]$a$230 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$226:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$a$227 [6] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][9]$b$228 [8] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117 [8:6]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117 [5:0] } = 7'0111100
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$223:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$a$224 [2] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][8]$b$225 [4] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116 [4:2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116 [1:0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$217:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$a$218, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][6]$a$218 [9] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [8:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$214:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$a$215 [5] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][5]$b$216 [7] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111 [7:5]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111 [4:0] } = 7'0011110
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$211:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$a$212 [1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][4]$b$213 [3] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110 [3:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110 [0] } = 7'0000000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$205:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][2]$a$206 [8] 1'1 }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [7:1] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$202:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$a$203 [4] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][1]$b$204 [6] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105 [6:4]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105 [3:0] } = 7'0001111
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$199:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$a$200, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$a$104
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$a$200 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][6][0]$b$201 [2] 2'11 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$a$104 [2:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$a$104 [9:3] = 7'0000000
+  Optimizing cells in module \win_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$160:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][19]$a$161 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [6:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$157:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158 [9] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$a$158 [1:0] }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][18]$b$159 [5:3] 3'111 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83 [5:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83 [8:6] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$154:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][17]$a$155 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [5:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$151:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152 [9:8] 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$a$152 [0] }, B={ 2'11 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][16]$b$153 [4:2] 2'11 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80 [4:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80 [7:5] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$148:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][15]$a$149 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [4:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$145:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$a$146, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$a$146 [9:7] 4'0000 }, B={ 3'111 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][14]$b$147 [3:1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77 [6:4] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$142:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][13]$a$143 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [3:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$139:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$b$141, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$a$140 [8:6] 3'000 }, B={ 4'1111 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][12]$b$141 [2:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74 [2:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74 [5:3] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$136:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][11]$a$137 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [2:1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$133:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$a$134 [7:5] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135 [9] 4'1111 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][10]$b$135 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71 [4:2] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$130:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][9]$a$131 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$127:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68
+      New ports: A={ 3'000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$a$128 [6:4] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129 [9:8] 4'1111 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][8]$b$129 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68 [3:1] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$124:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66
+      New ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][7]$a$125 [1:0], B=2'00, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [9:2] = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$121:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$b$123, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$a$65
+      New ports: A={ 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$a$122 [5:3] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][6]$b$123 [9:7] 4'1111 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$a$65 [9:3]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$a$65 [2:0] = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$118:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][5]$a$119 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [1] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$115:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62
+      New ports: A={ 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$a$116 [4:2] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][4]$b$117 [8:6] 4'1111 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62 [8:2]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62 [1:0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$112:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][3]$a$113 [1] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [8:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$109:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59
+      New ports: A={ 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$a$110 [3:1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][2]$b$111 [7:5] 4'1111 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59 [7:1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59 [0] } = 3'000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$106:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107, B=10'0000000000, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][1]$a$107 [0] }, B=2'00, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [7:1] } = { 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$103:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$a$104, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$a$56
+      New ports: A={ 4'0000 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$a$104 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][5][0]$b$105 [6:4] 4'1111 }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$a$56 [6:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$a$56 [9:7] = 3'000
+  Optimizing cells in module \win_rom.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$82:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$b$45
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83 [9] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$a$83 [5:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][9]$b$84 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$b$45 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$b$45 [7:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$b$45 [8] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$79:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$a$44
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80 [9:8] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$a$80 [4:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][8]$b$81 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$a$44 [9:8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$a$44 [6:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][4]$a$44 [7] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$76:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$b$42
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77 [9:7] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$a$77 [3:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][7]$b$78 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$b$42 [9:7] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$b$42 [5:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$b$42 [6] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$73:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$a$41
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74 [9:6] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$a$74 [2:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][6]$b$75 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$a$41 [9:6] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$a$41 [4:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][3]$a$41 [5] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$70:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$b$39
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71 [9:5] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$a$71 [1:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][5]$b$72 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$b$39 [9:5] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$b$39 [3:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$b$39 [4] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$67:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$a$38
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68 [9:4] 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$a$68 [0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][4]$b$69 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$a$38 [9:4] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$a$38 [2:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][2]$a$38 [3] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$64:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$a$65, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$b$36
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$a$65 [9:3] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][3]$b$66 [1:0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$b$36 [9:3] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$b$36 [1:0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$b$36 [2] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$61:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$a$35
+      New ports: A={ 1'0 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$a$62 [8:2] 1'0 }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][2]$b$63 [0] }, Y={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$a$35 [9:2] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$a$35 [0] }
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][1]$a$35 [1] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$58:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$b$33
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$a$59 [7:1] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [9] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][1]$b$60 [1] }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$b$33 [9:1]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$b$33 [0] = 1'0
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$55:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$a$56, B=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$a$32
+      New ports: A={ 2'00 $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$a$56 [6:0] }, B={ $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [8] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][4][0]$b$57 [0] }, Y=$memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$a$32 [8:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$4$rdmux[0][3][0]$a$32 [9] = 1'0
+  Optimizing cells in module \win_rom.
+Performed a total of 110 changes.
+
+2.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 121 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 72 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 47 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 36 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 35 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+<suppressed ~258 debug messages>
+Removed a total of 86 cells.
+
+2.19.6. Executing OPT_SHARE pass.
+
+2.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 476 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+<suppressed ~1 debug messages>
+
+2.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+2.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+Performed a total of 0 changes.
+
+2.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 34 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.19.14. Executing OPT_SHARE pass.
+
+2.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \win_rom..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~85 debug messages>
+
+2.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \win_rom.
+Performed a total of 0 changes.
+
+2.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 34 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.19.22. Executing OPT_SHARE pass.
+
+2.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+
+2.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~111 debug messages>
+
+2.21. Executing OPT pass (performing simple optimizations).
+
+2.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+<suppressed ~10 debug messages>
+
+2.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 247 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 186 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 141 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 108 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 90 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Computing hashes of 81 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+<suppressed ~498 debug messages>
+Removed a total of 166 cells.
+
+2.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 23 unused wires.
+<suppressed ~1 debug messages>
+
+2.21.5. Finished fast OPT passes.
+
+2.22. Executing ABC pass (technology mapping using ABC).
+
+2.22.1. Extracting gate netlist of module `\win_rom' to `<abc-temp-dir>/input.blif'..
+
+2.22.1.1. Executed ABC.
+Extracted 81 gates and 91 wires to a netlist network with 8 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+2.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       11
+ABC RESULTS:            ANDNOT cells:        8
+ABC RESULTS:               MUX cells:       23
+ABC RESULTS:              NAND cells:       36
+ABC RESULTS:               NOR cells:       11
+ABC RESULTS:               NOT cells:        6
+ABC RESULTS:                OR cells:        7
+ABC RESULTS:             ORNOT cells:       11
+ABC RESULTS:              XNOR cells:        1
+ABC RESULTS:        internal signals:       73
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+Removing global temp directory.
+
+2.23. Executing OPT pass (performing simple optimizations).
+
+2.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module win_rom.
+
+2.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\win_rom'.
+Computing hashes of 114 cells of `\win_rom'.
+Finding duplicate cells in `\win_rom'.
+Removed a total of 0 cells.
+
+2.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~1 debug messages>
+
+2.23.5. Finished fast OPT passes.
+
+2.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `win_rom'. Setting top module to win_rom.
+
+2.24.1. Analyzing design hierarchy..
+Top module:  \win_rom
+
+2.24.2. Analyzing design hierarchy..
+Top module:  \win_rom
+Removed 0 unused modules.
+
+2.25. Printing statistics.
+
+=== win_rom ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      108 wires
+      130 wire bits
+        4 public wires
+       26 public wire bits
+        3 ports
+       18 port bits
+      114 cells
+        8   $_ANDNOT_
+       11   $_AND_
+       23   $_MUX_
+       36   $_NAND_
+       11   $_NOR_
+        6   $_NOT_
+       11   $_ORNOT_
+        7   $_OR_
+        1   $_XNOR_
+
+2.26. Executing CHECK pass (checking for obvious problems).
+Checking module win_rom...
+Found and reported 0 problems.
+
+3. Executing FLATTEN pass (flatten design).
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\win_rom' to `<abc-temp-dir>/input.blif'..
+
+4.1.1. Executed ABC.
+Extracted 114 gates and 122 wires to a netlist network with 8 inputs and 10 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:              AOI3 cells:        9
+ABC RESULTS:              NAND cells:       13
+ABC RESULTS:              NMUX cells:        9
+ABC RESULTS:               NOR cells:       20
+ABC RESULTS:               NOT cells:       13
+ABC RESULTS:              OAI3 cells:       19
+ABC RESULTS:              OAI4 cells:        7
+ABC RESULTS:        internal signals:      104
+ABC RESULTS:           input signals:        8
+ABC RESULTS:          output signals:       10
+Removing temp directory.
+Removing global temp directory.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \win_rom..
+Removed 0 unused cells and 122 unused wires.
+<suppressed ~1 debug messages>
+
+6. Printing statistics.
+
+=== win_rom ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       84 wires
+      106 wire bits
+        4 public wires
+       26 public wire bits
+        3 ports
+       18 port bits
+       90 cells
+        9   $_AOI3_
+       13   $_NAND_
+        9   $_NMUX_
+       20   $_NOR_
+       13   $_NOT_
+       19   $_OAI3_
+        7   $_OAI4_
+
+7. Executing LTP pass (find longest path).
+
+Longest topological path in win_rom (length=7):
+    0: \i_k [3]
+    1: $abc$1218$new_n20 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1220)
+    2: $abc$1218$new_n40 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1240)
+    3: $abc$1218$new_n41 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1241)
+    4: $abc$1218$new_n65 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1265)
+    5: $abc$1218$new_n84 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1284)
+    6: $abc$1218$new_n106 (via $abc$1218$auto$blifparse.cc:397:parse_blif$1306)
+    7: \o_win [9] (via $abc$1218$auto$blifparse.cc:397:parse_blif$1308)
+
+End of script. Logfile hash: fa78b38277
+Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+Time spent: 2% 16x opt_clean (0 sec), 2% 15x opt_expr (0 sec), ...

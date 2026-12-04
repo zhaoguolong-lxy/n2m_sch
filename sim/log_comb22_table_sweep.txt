@@ -1,0 +1,11 @@
+FIXED subsets=1023 dest_bad=1023 worst_dest_range=2 srcvar_nonzero=1023
+WORKED dest=1299/1301 ratio=1.001540 src_var_sum=0.20 max=0.20
+RANDOM mode=0 seeds=50 worst_maxmin=1.14591 (87.267%) src_var_sum_mean=409.87 max_seed=641.31 srcvar_max=130.84
+WARN mode=0 src_var_sum_mean above 20
+RANDOM mode=1 seeds=50 worst_maxmin=1.12583 (88.824%) src_var_sum_mean=370.61 max_seed=573.89 srcvar_max=97.29
+WARN mode=1 src_var_sum_mean above 20
+RANDOM mode=2 seeds=50 worst_maxmin=1.01975 (98.063%) src_var_sum_mean=28.89 max_seed=56.08 srcvar_max=12.76
+WARN mode=2 src_var_sum_mean above 20
+ORTHO PASS cycles=163230 row/column violations=0
+FATAL: tb/tb_table_sweep.sv:275: TABLE SWEEP FAILED: 4
+       Time: 1667515000  Scope: tb_table_sweep

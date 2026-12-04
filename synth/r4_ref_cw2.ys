@@ -1,0 +1,8 @@
+read_verilog -sv C:/Users/GMK/.local/share/opencode/worktree/808c5e/r4-prefix-tree/rtl/tree/tree_util.v C:/Users/GMK/.local/share/opencode/worktree/808c5e/r4-prefix-tree/rtl/tree/tree_least_round.v C:/Users/GMK/.local/share/opencode/worktree/808c5e/r4-prefix-tree/rtl/tree/tree_par_least_core.v
+chparam -set N 10 -set M 10 -set ROUNDS 1 -set CW 2 -set SEL_RANK 1 -set ALLDEST 1 -set KSTYLE 3 -set WINSTYLE 2 tree_par_least_core
+synth -top tree_par_least_core
+flatten
+abc -g cmos
+opt_clean
+stat
+ltp -noff

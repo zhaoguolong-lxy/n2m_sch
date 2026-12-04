@@ -1,0 +1,7 @@
+read_verilog -sv rtl/rand_rom.v
+synth -top rand_rom40k
+flatten
+abc -g cmos
+opt_clean
+stat
+ltp -noff

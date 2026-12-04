@@ -1,0 +1,1542 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+
+-- Executing script file `synth/table_m0.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/fair_arbiter_table.v
+Parsing SystemVerilog input from `rtl/fair_arbiter_table.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter_table'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_table.v:2258, rtl/fair_arbiter_table.v:2257
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_table.v:57
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_table.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_table.v:55
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fair_arbiter.v
+Parsing SystemVerilog input from `rtl/fair_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/wfa_core.v
+Parsing SystemVerilog input from `rtl/wfa_core.v' to AST representation.
+Generating RTLIL representation for module `\wfa_core'.
+Successfully finished Verilog frontend.
+Parameter \N = 10
+Parameter \M = 10
+Parameter \MODE = 0
+Parameter \WITH_WFA = 0
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\fair_arbiter_table'.
+Parameter \N = 10
+Parameter \M = 10
+Parameter \MODE = 0
+Parameter \WITH_WFA = 0
+Generating RTLIL representation for module `$paramod$569273eb303fb537c10a7232e7a2c2762836d4f2\fair_arbiter_table'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_table.v:2258, rtl/fair_arbiter_table.v:2257
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_table.v:57
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_table.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_table.v:55
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+Removing unused module `\wfa_core'.
+Removing unused module `\fair_arbiter'.
+Removed 2 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+Found and cleaned up 1 empty switch in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+Cleaned up 2 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 50 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2234$3959 in module fair_arbiter_table.
+Marked 39 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2246$4290 in module fair_arbiter_table.
+Marked 1 switch rules as full_case in process $proc$rtl/fair_arbiter_table.v:2262$5283 in module fair_arbiter_table.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 121 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$5283'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~89 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+     1/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3917.$result[3:0]$4276
+     2/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3917.$result[3:0]$4274
+     3/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3917.$result[3:0]$4271
+     4/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3917.$result[3:0]$4266
+     5/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3917.$result[3:0]$4264
+     6/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3916.$result[3:0]$4249
+     7/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3916.$result[3:0]$4247
+     8/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3916.$result[3:0]$4244
+     9/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3916.$result[3:0]$4239
+    10/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3916.$result[3:0]$4237
+    11/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3915.$result[3:0]$4222
+    12/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3915.$result[3:0]$4220
+    13/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3915.$result[3:0]$4217
+    14/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3915.$result[3:0]$4212
+    15/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3915.$result[3:0]$4210
+    16/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3914.$result[3:0]$4195
+    17/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3914.$result[3:0]$4193
+    18/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3914.$result[3:0]$4190
+    19/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3914.$result[3:0]$4185
+    20/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3914.$result[3:0]$4183
+    21/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3913.$result[3:0]$4168
+    22/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3913.$result[3:0]$4166
+    23/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3913.$result[3:0]$4163
+    24/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3913.$result[3:0]$4158
+    25/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3913.$result[3:0]$4156
+    26/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3912.$result[3:0]$4141
+    27/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3912.$result[3:0]$4139
+    28/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3912.$result[3:0]$4136
+    29/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3912.$result[3:0]$4131
+    30/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3912.$result[3:0]$4129
+    31/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3911.$result[3:0]$4114
+    32/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3911.$result[3:0]$4112
+    33/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3911.$result[3:0]$4109
+    34/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3911.$result[3:0]$4104
+    35/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3911.$result[3:0]$4102
+    36/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3910.$result[3:0]$4087
+    37/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3910.$result[3:0]$4085
+    38/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3910.$result[3:0]$4082
+    39/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3910.$result[3:0]$4077
+    40/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3910.$result[3:0]$4075
+    41/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3909.$result[3:0]$4060
+    42/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3909.$result[3:0]$4058
+    43/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3909.$result[3:0]$4055
+    44/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3909.$result[3:0]$4050
+    45/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3909.$result[3:0]$4048
+    46/50: $6\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3908.$result[3:0]$4033
+    47/50: $5\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3908.$result[3:0]$4031
+    48/50: $4\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3908.$result[3:0]$4028
+    49/50: $3\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3908.$result[3:0]$4023
+    50/50: $2\perm_slot_fn$func$rtl/fair_arbiter_table.v:2238$3908.$result[3:0]$4021
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+     1/49: $10\grant_c[99:0]
+     2/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3927[31:0]$4442
+     3/49: $30\tsum[4:0]
+     4/49: $29\tsum[4:0]
+     5/49: $28\tsum[4:0]
+     6/49: $9\grant_c[99:0]
+     7/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3926[31:0]$4427
+     8/49: $27\tsum[4:0]
+     9/49: $26\tsum[4:0]
+    10/49: $25\tsum[4:0]
+    11/49: $8\grant_c[99:0]
+    12/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3925[31:0]$4412
+    13/49: $24\tsum[4:0]
+    14/49: $23\tsum[4:0]
+    15/49: $22\tsum[4:0]
+    16/49: $7\grant_c[99:0]
+    17/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3924[31:0]$4397
+    18/49: $21\tsum[4:0]
+    19/49: $20\tsum[4:0]
+    20/49: $19\tsum[4:0]
+    21/49: $6\grant_c[99:0]
+    22/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3923[31:0]$4382
+    23/49: $18\tsum[4:0]
+    24/49: $17\tsum[4:0]
+    25/49: $16\tsum[4:0]
+    26/49: $5\grant_c[99:0]
+    27/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3922[31:0]$4367
+    28/49: $15\tsum[4:0]
+    29/49: $14\tsum[4:0]
+    30/49: $13\tsum[4:0]
+    31/49: $4\grant_c[99:0]
+    32/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3921[31:0]$4352
+    33/49: $12\tsum[4:0]
+    34/49: $11\tsum[4:0]
+    35/49: $10\tsum[4:0]
+    36/49: $3\grant_c[99:0]
+    37/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3920[31:0]$4337
+    38/49: $9\tsum[4:0]
+    39/49: $8\tsum[4:0]
+    40/49: $7\tsum[4:0]
+    41/49: $2\grant_c[99:0]
+    42/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3919[31:0]$4322
+    43/49: $6\tsum[4:0]
+    44/49: $5\tsum[4:0]
+    45/49: $4\tsum[4:0]
+    46/49: $1\grant_c[99:0]
+    47/49: $1$bitselwrite$pos$rtl/fair_arbiter_table.v:2258$3918[31:0]$4307
+    48/49: $3\tsum[4:0]
+    49/49: $2\tsum[4:0]
+Creating decoders for process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$5283'.
+     1/2: $0\phase[3:0]
+     2/2: $0\p[3:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fair_arbiter_table.\K' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\ir' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rlo[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rhi[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[5]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[6]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[7]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[8]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\rank[9]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+No latch inferred for signal `\fair_arbiter_table.\ir' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+No latch inferred for signal `\fair_arbiter_table.\perm' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+No latch inferred for signal `\fair_arbiter_table.\fro' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+No latch inferred for signal `\fair_arbiter_table.\ir' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\slot' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\tsum' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\grant_c' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[0]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[1]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[2]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[3]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[4]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[5]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[6]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[7]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[8]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+No latch inferred for signal `\fair_arbiter_table.\dest[9]' from process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fair_arbiter_table.\p' using process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$5283'.
+  created $adff cell `$procdff$6376' with positive edge clock and positive level reset.
+Creating register for signal `\fair_arbiter_table.\phase' using process `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$5283'.
+  created $adff cell `$procdff$6381' with positive edge clock and positive level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:54$3937'.
+Found and cleaned up 50 empty switches in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2234$3959'.
+Found and cleaned up 39 empty switches in `\fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2246$4290'.
+Removing empty process `fair_arbiter_table.$proc$rtl/fair_arbiter_table.v:2262$5283'.
+Cleaned up 89 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~428 debug messages>
+
+5.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~135 debug messages>
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 318 unused cells and 1552 unused wires.
+<suppressed ~347 debug messages>
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_table...
+Found and reported 0 problems.
+
+5.6. Executing OPT pass (performing simple optimizations).
+
+5.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 1089 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 713 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 703 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~1158 debug messages>
+Removed a total of 386 cells.
+
+5.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5783: { \o_grant_rand_vld [99] \o_grant_rand_vld [89] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5772: { \o_grant_rand_vld [79] \o_grant_rand_vld [69] \o_grant_rand_vld [59] \o_grant_rand_vld [49] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5761: { \o_grant_rand_vld [79] \o_grant_rand_vld [69] \o_grant_rand_vld [39] \o_grant_rand_vld [29] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5750: { \o_grant_rand_vld [99] \o_grant_rand_vld [79] \o_grant_rand_vld [59] \o_grant_rand_vld [39] \o_grant_rand_vld [19] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5739: { \o_grant_rand_vld [98] \o_grant_rand_vld [88] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5728: { \o_grant_rand_vld [78] \o_grant_rand_vld [68] \o_grant_rand_vld [58] \o_grant_rand_vld [48] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5717: { \o_grant_rand_vld [78] \o_grant_rand_vld [68] \o_grant_rand_vld [38] \o_grant_rand_vld [28] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5706: { \o_grant_rand_vld [98] \o_grant_rand_vld [78] \o_grant_rand_vld [58] \o_grant_rand_vld [38] \o_grant_rand_vld [18] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5695: { \o_grant_rand_vld [97] \o_grant_rand_vld [87] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5684: { \o_grant_rand_vld [77] \o_grant_rand_vld [67] \o_grant_rand_vld [57] \o_grant_rand_vld [47] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5673: { \o_grant_rand_vld [77] \o_grant_rand_vld [67] \o_grant_rand_vld [37] \o_grant_rand_vld [27] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5662: { \o_grant_rand_vld [97] \o_grant_rand_vld [77] \o_grant_rand_vld [57] \o_grant_rand_vld [37] \o_grant_rand_vld [17] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5651: { \o_grant_rand_vld [96] \o_grant_rand_vld [86] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5640: { \o_grant_rand_vld [76] \o_grant_rand_vld [66] \o_grant_rand_vld [56] \o_grant_rand_vld [46] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5629: { \o_grant_rand_vld [76] \o_grant_rand_vld [66] \o_grant_rand_vld [36] \o_grant_rand_vld [26] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5618: { \o_grant_rand_vld [96] \o_grant_rand_vld [76] \o_grant_rand_vld [56] \o_grant_rand_vld [36] \o_grant_rand_vld [16] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5607: { \o_grant_rand_vld [95] \o_grant_rand_vld [85] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5596: { \o_grant_rand_vld [75] \o_grant_rand_vld [65] \o_grant_rand_vld [55] \o_grant_rand_vld [45] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5585: { \o_grant_rand_vld [75] \o_grant_rand_vld [65] \o_grant_rand_vld [35] \o_grant_rand_vld [25] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5574: { \o_grant_rand_vld [95] \o_grant_rand_vld [75] \o_grant_rand_vld [55] \o_grant_rand_vld [35] \o_grant_rand_vld [15] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5563: { \o_grant_rand_vld [94] \o_grant_rand_vld [84] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5552: { \o_grant_rand_vld [74] \o_grant_rand_vld [64] \o_grant_rand_vld [54] \o_grant_rand_vld [44] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5541: { \o_grant_rand_vld [74] \o_grant_rand_vld [64] \o_grant_rand_vld [34] \o_grant_rand_vld [24] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:40$3928: \eff_req
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5420: { \o_grant_rand_vld [71] \o_grant_rand_vld [61] \o_grant_rand_vld [51] \o_grant_rand_vld [41] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5409: { \o_grant_rand_vld [71] \o_grant_rand_vld [61] \o_grant_rand_vld [31] \o_grant_rand_vld [21] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5398: { \o_grant_rand_vld [91] \o_grant_rand_vld [71] \o_grant_rand_vld [51] \o_grant_rand_vld [31] \o_grant_rand_vld [11] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5387: { \o_grant_rand_vld [90] \o_grant_rand_vld [80] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5376: { \o_grant_rand_vld [70] \o_grant_rand_vld [60] \o_grant_rand_vld [50] \o_grant_rand_vld [40] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5365: { \o_grant_rand_vld [70] \o_grant_rand_vld [60] \o_grant_rand_vld [30] \o_grant_rand_vld [20] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5354: { \o_grant_rand_vld [90] \o_grant_rand_vld [70] \o_grant_rand_vld [50] \o_grant_rand_vld [30] \o_grant_rand_vld [10] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5431: { \o_grant_rand_vld [91] \o_grant_rand_vld [81] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5442: { \o_grant_rand_vld [92] \o_grant_rand_vld [72] \o_grant_rand_vld [52] \o_grant_rand_vld [32] \o_grant_rand_vld [12] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5453: { \o_grant_rand_vld [72] \o_grant_rand_vld [62] \o_grant_rand_vld [32] \o_grant_rand_vld [22] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5464: { \o_grant_rand_vld [72] \o_grant_rand_vld [62] \o_grant_rand_vld [52] \o_grant_rand_vld [42] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5475: { \o_grant_rand_vld [92] \o_grant_rand_vld [82] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5486: { \o_grant_rand_vld [93] \o_grant_rand_vld [73] \o_grant_rand_vld [53] \o_grant_rand_vld [33] \o_grant_rand_vld [13] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5497: { \o_grant_rand_vld [73] \o_grant_rand_vld [63] \o_grant_rand_vld [33] \o_grant_rand_vld [23] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5508: { \o_grant_rand_vld [73] \o_grant_rand_vld [63] \o_grant_rand_vld [53] \o_grant_rand_vld [43] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5519: { \o_grant_rand_vld [93] \o_grant_rand_vld [83] }
+    New input vector for $reduce_or cell $reduce_or$rtl/fair_arbiter_table.v:2295$5530: { \o_grant_rand_vld [94] \o_grant_rand_vld [74] \o_grant_rand_vld [54] \o_grant_rand_vld [34] \o_grant_rand_vld [14] }
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 41 changes.
+
+5.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 703 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 386 unused wires.
+<suppressed ~1 debug messages>
+
+5.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 703 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.7. Executing FSM pass (extract and optimize FSM).
+
+5.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 703 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 703 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.8.9. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 22 bits (of 32) from port A of cell fair_arbiter_table.$not$rtl/fair_arbiter_table.v:40$3930 ($not).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3939 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3939 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3940 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3940 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:55$3941 ($add).
+Removed top 3 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3943 ($add).
+Removed top 2 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3943 ($add).
+Removed top 2 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3944 ($add).
+Removed top 1 bits (of 4) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3944 ($add).
+Removed top 1 bits (of 4) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:56$3945 ($add).
+Removed top 3 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3949 ($add).
+Removed top 2 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3951 ($add).
+Removed top 1 bits (of 4) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:58$3953 ($add).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4302 ($ge).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4303 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4304 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4304 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4305 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4306 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4306 ($sub).
+Removed top 28 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4313 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4313 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4313 ($neg).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4317 ($ge).
+Removed top 4 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4318 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4319 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4319 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4320 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4321 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4321 ($sub).
+Removed top 28 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4323 ($add).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4323 ($add).
+Removed top 27 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4324 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4324 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4324 ($neg).
+Removed top 3 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4332 ($ge).
+Removed top 3 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4333 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4334 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4334 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4335 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4336 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4336 ($sub).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4338 ($add).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4338 ($add).
+Removed top 26 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4343 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4343 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4343 ($neg).
+Removed top 2 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4347 ($ge).
+Removed top 2 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4348 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4349 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4349 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4350 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4351 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4351 ($sub).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4353 ($add).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4353 ($add).
+Removed top 26 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4354 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4354 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4354 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4362 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4363 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4364 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4364 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4365 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4366 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4366 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4368 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4368 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4373 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4373 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4373 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4377 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4378 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4379 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4379 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4380 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4381 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4381 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4383 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4383 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4384 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4384 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4384 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4392 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4393 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4394 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4394 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4395 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4396 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4396 ($sub).
+Removed top 26 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4398 ($add).
+Removed top 25 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4398 ($add).
+Removed top 25 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4399 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4399 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4399 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4407 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4408 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4409 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4409 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4410 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4411 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4411 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4413 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4413 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4414 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4414 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4414 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4422 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4423 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4424 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4424 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4425 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4426 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4426 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4428 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4428 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4429 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4429 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4429 ($neg).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2252$4437 ($ge).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4438 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4439 ($add).
+Removed top 1 bits (of 5) from port B of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2255$4439 ($add).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2256$4440 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4441 ($sub).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4441 ($sub).
+Removed top 25 bits (of 32) from port A of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4443 ($add).
+Removed top 24 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4443 ($add).
+Removed top 24 bits (of 33) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4444 ($neg).
+Converting cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4444 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell fair_arbiter_table.$neg$rtl/fair_arbiter_table.v:2258$4444 ($neg).
+Removed top 27 bits (of 32) from port Y of cell fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$5285 ($add).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2264$5286 ($ge).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$ge$rtl/fair_arbiter_table.v:2264$5286 ($ge).
+Removed top 27 bits (of 32) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+Removed top 28 bits (of 32) from port B of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+Removed top 26 bits (of 32) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2264$5290 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5305 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5307 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5309 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5311 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5313 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5315 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5317 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5319 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5321 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5323 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5325 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5327 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5329 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5331 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5333 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5335 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5337 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5339 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5341 ($mux).
+Removed top 28 bits (of 32) from mux cell fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5343 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6241 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6244 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6255 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6258 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6269 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6272 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6283 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6286 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6297 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6300 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6311 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6314 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6325 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6328 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6339 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6342 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6353 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6356 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6367 ($mux).
+Removed top 1 bits (of 5) from mux cell fair_arbiter_table.$procmux$6370 ($mux).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4303 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4306 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4306 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4318 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4321 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4321 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4333 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4336 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4336 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4348 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4351 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4351 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4363 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4366 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4366 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4378 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4381 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4381 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4393 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4396 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4396 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4408 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4411 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4411 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4423 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4426 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4426 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4438 ($sub).
+Removed top 1 bits (of 5) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4441 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4441 ($sub).
+Removed top 2 bits (of 6) from port Y of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+Removed top 1 bits (of 5) from port A of cell fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[5].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[5].g_b[1].terms.
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rhi[1].
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[4].g_b[2].terms.
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rank[3].
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[4].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[3].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[3].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[2].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[2].g_b[1].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[1].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[1].g_b[1].terms.
+Removed top 27 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2264$5285_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2264$5288_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[0].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[0].g_b[1].terms.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5305_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5307_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5309_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5311_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5313_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5315_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5317_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5319_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4333_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5321_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5323_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5325_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5327_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5329_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5331_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5333_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5335_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5337_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5339_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5341_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$ternary$rtl/fair_arbiter_table.v:2289$5343_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4336_Y.
+Removed top 26 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4338_Y.
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rlo[3].
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rank[1].
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rlo[2].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$10\tsum[4:0].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4303_Y.
+Removed top 3 bits (of 4) from wire fair_arbiter_table.rlo[1].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4348_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$7\tsum[4:0].
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4351_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4306_Y.
+Removed top 26 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4353_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[9].g_b[2].terms.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[9].g_b[1].terms.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$13\tsum[4:0].
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4443_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$4\tsum[4:0].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4363_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4366_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4441_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[8].g_b[2].terms.
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4368_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[8].g_b[1].terms.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4438_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$16\tsum[4:0].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4378_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[7].g_b[2].terms.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4381_Y.
+Removed top 1 bits (of 4) from wire fair_arbiter_table.rhi[3].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4318_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[7].g_b[1].terms.
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4383_Y.
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rank[2].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$19\tsum[4:0].
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4428_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4393_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[6].g_b[2].terms.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4396_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4426_Y.
+Removed top 25 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4398_Y.
+Removed top 2 bits (of 10) from wire fair_arbiter_table.g_dp[6].g_b[1].terms.
+Removed top 2 bits (of 4) from wire fair_arbiter_table.rhi[2].
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$22\tsum[4:0].
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4321_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4423_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2252$4408_Y.
+Removed top 27 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4323_Y.
+Removed top 28 bits (of 32) from wire fair_arbiter_table.$sub$rtl/fair_arbiter_table.v:2256$4411_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$1\tsum[4:0].
+Removed top 24 bits (of 32) from wire fair_arbiter_table.$add$rtl/fair_arbiter_table.v:2258$4413_Y.
+Removed top 1 bits (of 5) from wire fair_arbiter_table.$25\tsum[4:0].
+
+5.10. Executing PEEPOPT pass (run peephole optimizers).
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 110 unused wires.
+<suppressed ~1 debug messages>
+
+5.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module fair_arbiter_table:
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2264$5285 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2264$5288 ($sub).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4351 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4353 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4354 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3939 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3940 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:55$3941 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4363 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3943 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3944 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:56$3945 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3946 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4364 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3949 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3951 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3953 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:58$3955 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:59$3958 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4373 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4366 ($sub).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4378 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4379 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4381 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4383 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4384 ($neg).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4343 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4393 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4394 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4396 ($sub).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4336 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4398 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4399 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4338 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4408 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4409 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4411 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4413 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4414 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4348 ($sub).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4423 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4424 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4426 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4428 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4429 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4303 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4349 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4438 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4439 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4441 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4443 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4304 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4444 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4306 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4368 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4313 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4318 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4319 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2256$4321 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2258$4323 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_table.v:2258$4324 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_table.v:2252$4333 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_table.v:2255$4334 ($add).
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4323 into $neg$rtl/fair_arbiter_table.v:2258$4324.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4443 into $neg$rtl/fair_arbiter_table.v:2258$4444.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4428 into $neg$rtl/fair_arbiter_table.v:2258$4429.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4413 into $neg$rtl/fair_arbiter_table.v:2258$4414.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4398 into $neg$rtl/fair_arbiter_table.v:2258$4399.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4338 into $neg$rtl/fair_arbiter_table.v:2258$4343.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4383 into $neg$rtl/fair_arbiter_table.v:2258$4384.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4368 into $neg$rtl/fair_arbiter_table.v:2258$4373.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:56$3945 into $add$rtl/fair_arbiter_table.v:58$3955.
+  merging $macc model for $add$rtl/fair_arbiter_table.v:2258$4353 into $neg$rtl/fair_arbiter_table.v:2258$4354.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4304.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4441.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4439.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4438.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4349.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4303.
+  creating $alu model for $macc $neg$rtl/fair_arbiter_table.v:2258$4313.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4426.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4424.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4423.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4348.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4318.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4411.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4409.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4408.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4321.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4319.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4336.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4396.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4394.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4393.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4306.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4381.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4379.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4378.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4366.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:59$3958.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3955.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3953.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3951.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3949.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4364.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:58$3946.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4333.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:56$3944.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:56$3943.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2252$4363.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3941.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3940.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:55$3939.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2255$4334.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2256$4351.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_table.v:2264$5288.
+  creating $alu model for $macc $add$rtl/fair_arbiter_table.v:2264$5285.
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4373: $auto$alumacc.cc:382:replace_macc$6471
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4399: $auto$alumacc.cc:382:replace_macc$6472
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4343: $auto$alumacc.cc:382:replace_macc$6473
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4384: $auto$alumacc.cc:382:replace_macc$6474
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4354: $auto$alumacc.cc:382:replace_macc$6475
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4414: $auto$alumacc.cc:382:replace_macc$6476
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4324: $auto$alumacc.cc:382:replace_macc$6477
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4429: $auto$alumacc.cc:382:replace_macc$6478
+  creating $macc cell for $neg$rtl/fair_arbiter_table.v:2258$4444: $auto$alumacc.cc:382:replace_macc$6479
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2264$5286 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4350 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4362 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4363.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4365 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4377 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4378.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4380 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4392 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4393.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4395 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4347 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4348.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4407 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4408.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4410 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4422 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4423.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4425 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4302 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4303.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4437 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4438.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4440 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4305 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4317 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4318.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4320 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2252$4332 ($ge): merged with $sub$rtl/fair_arbiter_table.v:2252$4333.
+  creating $alu model for $ge$rtl/fair_arbiter_table.v:2256$4335 ($ge): new $alu
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4335: $auto$alumacc.cc:512:replace_alu$6491
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4320: $auto$alumacc.cc:512:replace_alu$6504
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4305: $auto$alumacc.cc:512:replace_alu$6517
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4440: $auto$alumacc.cc:512:replace_alu$6530
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4425: $auto$alumacc.cc:512:replace_alu$6543
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4410: $auto$alumacc.cc:512:replace_alu$6556
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4395: $auto$alumacc.cc:512:replace_alu$6569
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4380: $auto$alumacc.cc:512:replace_alu$6582
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4365: $auto$alumacc.cc:512:replace_alu$6595
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2256$4350: $auto$alumacc.cc:512:replace_alu$6608
+  creating $alu cell for $ge$rtl/fair_arbiter_table.v:2264$5286: $auto$alumacc.cc:512:replace_alu$6621
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2264$5285: $auto$alumacc.cc:512:replace_alu$6634
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2264$5288: $auto$alumacc.cc:512:replace_alu$6637
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4351: $auto$alumacc.cc:512:replace_alu$6640
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4334: $auto$alumacc.cc:512:replace_alu$6643
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3939: $auto$alumacc.cc:512:replace_alu$6646
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3940: $auto$alumacc.cc:512:replace_alu$6649
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:55$3941: $auto$alumacc.cc:512:replace_alu$6652
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4363, $ge$rtl/fair_arbiter_table.v:2252$4362: $auto$alumacc.cc:512:replace_alu$6655
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:56$3943: $auto$alumacc.cc:512:replace_alu$6668
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:56$3944: $auto$alumacc.cc:512:replace_alu$6671
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4333, $ge$rtl/fair_arbiter_table.v:2252$4332: $auto$alumacc.cc:512:replace_alu$6674
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3946: $auto$alumacc.cc:512:replace_alu$6687
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4364: $auto$alumacc.cc:512:replace_alu$6690
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3949: $auto$alumacc.cc:512:replace_alu$6693
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3951: $auto$alumacc.cc:512:replace_alu$6696
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3953: $auto$alumacc.cc:512:replace_alu$6699
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:58$3955: $auto$alumacc.cc:512:replace_alu$6702
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:59$3958: $auto$alumacc.cc:512:replace_alu$6705
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4366: $auto$alumacc.cc:512:replace_alu$6708
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4378, $ge$rtl/fair_arbiter_table.v:2252$4377: $auto$alumacc.cc:512:replace_alu$6711
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4379: $auto$alumacc.cc:512:replace_alu$6724
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4381: $auto$alumacc.cc:512:replace_alu$6727
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4306: $auto$alumacc.cc:512:replace_alu$6730
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4393, $ge$rtl/fair_arbiter_table.v:2252$4392: $auto$alumacc.cc:512:replace_alu$6733
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4394: $auto$alumacc.cc:512:replace_alu$6746
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4396: $auto$alumacc.cc:512:replace_alu$6749
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4336: $auto$alumacc.cc:512:replace_alu$6752
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4319: $auto$alumacc.cc:512:replace_alu$6755
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4321: $auto$alumacc.cc:512:replace_alu$6758
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4408, $ge$rtl/fair_arbiter_table.v:2252$4407: $auto$alumacc.cc:512:replace_alu$6761
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4409: $auto$alumacc.cc:512:replace_alu$6774
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4411: $auto$alumacc.cc:512:replace_alu$6777
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4318, $ge$rtl/fair_arbiter_table.v:2252$4317: $auto$alumacc.cc:512:replace_alu$6780
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4348, $ge$rtl/fair_arbiter_table.v:2252$4347: $auto$alumacc.cc:512:replace_alu$6793
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4423, $ge$rtl/fair_arbiter_table.v:2252$4422: $auto$alumacc.cc:512:replace_alu$6806
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4424: $auto$alumacc.cc:512:replace_alu$6819
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4426: $auto$alumacc.cc:512:replace_alu$6822
+  creating $alu cell for $neg$rtl/fair_arbiter_table.v:2258$4313: $auto$alumacc.cc:512:replace_alu$6825
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4303, $ge$rtl/fair_arbiter_table.v:2252$4302: $auto$alumacc.cc:512:replace_alu$6828
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4349: $auto$alumacc.cc:512:replace_alu$6841
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2252$4438, $ge$rtl/fair_arbiter_table.v:2252$4437: $auto$alumacc.cc:512:replace_alu$6844
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4439: $auto$alumacc.cc:512:replace_alu$6857
+  creating $alu cell for $sub$rtl/fair_arbiter_table.v:2256$4441: $auto$alumacc.cc:512:replace_alu$6860
+  creating $alu cell for $add$rtl/fair_arbiter_table.v:2255$4304: $auto$alumacc.cc:512:replace_alu$6863
+  created 55 $alu and 9 $macc cells.
+
+5.13. Executing SHARE pass (SAT-based resource sharing).
+
+5.14. Executing OPT pass (performing simple optimizations).
+
+5.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 798 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 798 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 10 unused cells and 31 unused wires.
+<suppressed ~12 debug messages>
+
+5.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 788 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.15. Executing MEMORY pass.
+
+5.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.17. Executing OPT pass (performing simple optimizations).
+
+5.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~37 debug messages>
+
+5.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 810 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 799 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+5.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 26 unused wires.
+<suppressed ~1 debug messages>
+
+5.17.5. Finished fast OPT passes.
+
+5.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.19. Executing OPT pass (performing simple optimizations).
+
+5.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 799 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_table.v:2264$5290:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2264$5285_Y [3:0], B={ $auto$wreduce.cc:514:run$6395 [3:1] $add$rtl/fair_arbiter_table.v:2264$5285_Y [0] }, Y=$0\p[3:0]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2264$5285_Y [3:1], B=$auto$wreduce.cc:514:run$6395 [3:1], Y=$0\p[3:0] [3:1]
+      New connections: $0\p[3:0] [0] = $add$rtl/fair_arbiter_table.v:2264$5285_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6339:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4334_Y [3:0], B={ $auto$wreduce.cc:514:run$6419 [3:1] $add$rtl/fair_arbiter_table.v:2255$4334_Y [0] }, Y=\dest[2]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4334_Y [3:1], B=$auto$wreduce.cc:514:run$6419 [3:1], Y=\dest[2] [3:1]
+      New connections: \dest[2] [0] = $add$rtl/fair_arbiter_table.v:2255$4334_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6325:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4349_Y [3:0], B={ $auto$wreduce.cc:514:run$6429 [3:1] $add$rtl/fair_arbiter_table.v:2255$4349_Y [0] }, Y=\dest[3]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4349_Y [3:1], B=$auto$wreduce.cc:514:run$6429 [3:1], Y=\dest[3] [3:1]
+      New connections: \dest[3] [0] = $add$rtl/fair_arbiter_table.v:2255$4349_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6311:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4364_Y [3:0], B={ $auto$wreduce.cc:514:run$6438 [3:1] $add$rtl/fair_arbiter_table.v:2255$4364_Y [0] }, Y=\dest[4]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4364_Y [3:1], B=$auto$wreduce.cc:514:run$6438 [3:1], Y=\dest[4] [3:1]
+      New connections: \dest[4] [0] = $add$rtl/fair_arbiter_table.v:2255$4364_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6297:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4379_Y [3:0], B={ $auto$wreduce.cc:514:run$6447 [3:1] $add$rtl/fair_arbiter_table.v:2255$4379_Y [0] }, Y=\dest[5]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4379_Y [3:1], B=$auto$wreduce.cc:514:run$6447 [3:1], Y=\dest[5] [3:1]
+      New connections: \dest[5] [0] = $add$rtl/fair_arbiter_table.v:2255$4379_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6283:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4394_Y [3:0], B={ $auto$wreduce.cc:514:run$6457 [3:1] $add$rtl/fair_arbiter_table.v:2255$4394_Y [0] }, Y=\dest[6]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4394_Y [3:1], B=$auto$wreduce.cc:514:run$6457 [3:1], Y=\dest[6] [3:1]
+      New connections: \dest[6] [0] = $add$rtl/fair_arbiter_table.v:2255$4394_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6269:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4409_Y [3:0], B={ $auto$wreduce.cc:514:run$6467 [3:1] $add$rtl/fair_arbiter_table.v:2255$4409_Y [0] }, Y=\dest[7]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4409_Y [3:1], B=$auto$wreduce.cc:514:run$6467 [3:1], Y=\dest[7] [3:1]
+      New connections: \dest[7] [0] = $add$rtl/fair_arbiter_table.v:2255$4409_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6255:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4424_Y [3:0], B={ $auto$wreduce.cc:514:run$6458 [3:1] $add$rtl/fair_arbiter_table.v:2255$4424_Y [0] }, Y=\dest[8]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4424_Y [3:1], B=$auto$wreduce.cc:514:run$6458 [3:1], Y=\dest[8] [3:1]
+      New connections: \dest[8] [0] = $add$rtl/fair_arbiter_table.v:2255$4424_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6241:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4439_Y [3:0], B={ $auto$wreduce.cc:514:run$6439 [3:1] $add$rtl/fair_arbiter_table.v:2255$4439_Y [0] }, Y=\dest[9]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4439_Y [3:1], B=$auto$wreduce.cc:514:run$6439 [3:1], Y=\dest[9] [3:1]
+      New connections: \dest[9] [0] = $add$rtl/fair_arbiter_table.v:2255$4439_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6353:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4319_Y [3:0], B={ $auto$wreduce.cc:514:run$6463 [3:1] $add$rtl/fair_arbiter_table.v:2255$4319_Y [0] }, Y=\dest[1]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4319_Y [3:1], B=$auto$wreduce.cc:514:run$6463 [3:1], Y=\dest[1] [3:1]
+      New connections: \dest[1] [0] = $add$rtl/fair_arbiter_table.v:2255$4319_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$6367:
+      Old ports: A=$add$rtl/fair_arbiter_table.v:2255$4304_Y [3:0], B={ $auto$wreduce.cc:514:run$6430 [3:1] $add$rtl/fair_arbiter_table.v:2255$4304_Y [0] }, Y=\dest[0]
+      New ports: A=$add$rtl/fair_arbiter_table.v:2255$4304_Y [3:1], B=$auto$wreduce.cc:514:run$6430 [3:1], Y=\dest[0] [3:1]
+      New connections: \dest[0] [0] = $add$rtl/fair_arbiter_table.v:2255$4304_Y [0]
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 11 changes.
+
+5.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 799 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.6. Executing OPT_SHARE pass.
+
+5.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fair_arbiter_table..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+5.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fair_arbiter_table.
+Performed a total of 0 changes.
+
+5.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 799 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Removed a total of 0 cells.
+
+5.19.14. Executing OPT_SHARE pass.
+
+5.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+
+5.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.19.18. Finished fast OPT passes. (There is nothing left to do.)
+
+5.20. Executing TECHMAP pass (map to technology primitives).
+
+5.20.1. Executing Verilog-2005 frontend: D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+5.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$b85fbb3374a1d9ba7ee4f4d6323c30f939df3ada\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$b3c20b05d9b1fc2c940ef2f6c917486aead042e8\_90_alu for cells of type $alu.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod$97660dde2e18e70860c70ea72052e17deab62b4d\_90_alu for cells of type $alu.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub \dest[9] (4 bits, unsigned)
+  add 33'111111111111111111111111110100110 (33 bits, unsigned)
+  sub \dest[8] (4 bits, unsigned)
+  add 33'111111111111111111111111110110000 (33 bits, unsigned)
+  sub \dest[1] (4 bits, unsigned)
+  add 33'111111111111111111111111111110110 (33 bits, unsigned)
+  sub \dest[7] (4 bits, unsigned)
+  add 33'111111111111111111111111110111010 (33 bits, unsigned)
+  sub \dest[3] (4 bits, unsigned)
+  add 33'111111111111111111111111111100010 (33 bits, unsigned)
+  sub \dest[5] (4 bits, unsigned)
+  add 33'111111111111111111111111111001110 (33 bits, unsigned)
+  sub \dest[2] (4 bits, unsigned)
+  add 33'111111111111111111111111111101100 (33 bits, unsigned)
+  sub \dest[6] (4 bits, unsigned)
+  add 33'111111111111111111111111111000100 (33 bits, unsigned)
+  sub \dest[4] (4 bits, unsigned)
+  add 33'111111111111111111111111111011000 (33 bits, unsigned)
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$constmap:4cd99cce1b093d4ae1ecf94743b8e41c61c52405$paramod$a5e2f2264704a472b22662d9c779ed0748a2453a\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$cc6a978c1b57cdb49efcec348c88d8e28bf1a01f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5438 debug messages>
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+<suppressed ~42629 debug messages>
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 6338 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6101 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6031 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 6017 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 5995 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~1029 debug messages>
+Removed a total of 343 cells.
+
+5.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 378 unused cells and 4906 unused wires.
+<suppressed ~379 debug messages>
+
+5.21.5. Finished fast OPT passes.
+
+5.22. Executing ABC pass (technology mapping using ABC).
+
+5.22.1. Extracting gate netlist of module `\fair_arbiter_table' to `<abc-temp-dir>/input.blif'..
+
+5.22.1.1. Executed ABC.
+Extracted 5613 gates and 5738 wires to a netlist network with 124 inputs and 204 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      398
+ABC RESULTS:            ANDNOT cells:      106
+ABC RESULTS:               MUX cells:       14
+ABC RESULTS:              NAND cells:      322
+ABC RESULTS:               NOR cells:      160
+ABC RESULTS:               NOT cells:       86
+ABC RESULTS:                OR cells:       96
+ABC RESULTS:             ORNOT cells:       60
+ABC RESULTS:              XNOR cells:       71
+ABC RESULTS:               XOR cells:       27
+ABC RESULTS:        internal signals:     5410
+ABC RESULTS:           input signals:      124
+ABC RESULTS:          output signals:      204
+Removing temp directory.
+Removing global temp directory.
+
+5.23. Executing OPT pass (performing simple optimizations).
+
+5.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fair_arbiter_table.
+
+5.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fair_arbiter_table'.
+Computing hashes of 1344 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+Computing hashes of 1343 cells of `\fair_arbiter_table'.
+Finding duplicate cells in `\fair_arbiter_table'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+5.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 1370 unused wires.
+<suppressed ~39 debug messages>
+
+5.23.5. Finished fast OPT passes.
+
+5.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `fair_arbiter_table'. Setting top module to fair_arbiter_table.
+
+5.24.1. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+
+5.24.2. Analyzing design hierarchy..
+Top module:  \fair_arbiter_table
+Removed 0 unused modules.
+
+5.25. Printing statistics.
+
+=== fair_arbiter_table ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1230 wires
+     2363 wire bits
+       93 public wires
+     1219 public wire bits
+       10 ports
+      322 port bits
+     1343 cells
+      106   $_ANDNOT_
+      398   $_AND_
+        4   $_DFF_PN0_
+       14   $_MUX_
+      322   $_NAND_
+      160   $_NOR_
+       86   $_NOT_
+       60   $_ORNOT_
+       96   $_OR_
+       70   $_XNOR_
+       27   $_XOR_
+
+5.26. Executing CHECK pass (checking for obvious problems).
+Checking module fair_arbiter_table...
+Found and reported 0 problems.
+
+6. Executing FLATTEN pass (flatten design).
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\fair_arbiter_table' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 1339 gates and 1463 wires to a netlist network with 124 inputs and 204 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:              AOI3 cells:       67
+ABC RESULTS:              AOI4 cells:       21
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              NAND cells:      506
+ABC RESULTS:              NMUX cells:       12
+ABC RESULTS:               NOR cells:      539
+ABC RESULTS:               NOT cells:      242
+ABC RESULTS:              OAI3 cells:      107
+ABC RESULTS:              OAI4 cells:       19
+ABC RESULTS:              XNOR cells:       96
+ABC RESULTS:               XOR cells:       24
+ABC RESULTS:        internal signals:     1135
+ABC RESULTS:           input signals:      124
+ABC RESULTS:          output signals:      204
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fair_arbiter_table..
+Removed 0 unused cells and 1463 unused wires.
+<suppressed ~1 debug messages>
+
+9. Printing statistics.
+
+=== fair_arbiter_table ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1525 wires
+     2658 wire bits
+       93 public wires
+     1219 public wire bits
+       10 ports
+      322 port bits
+     1638 cells
+       67   $_AOI3_
+       21   $_AOI4_
+        4   $_DFF_PN0_
+        1   $_MUX_
+      506   $_NAND_
+       12   $_NMUX_
+      539   $_NOR_
+      242   $_NOT_
+      107   $_OAI3_
+       19   $_OAI4_
+       96   $_XNOR_
+       24   $_XOR_
+
+10. Executing LTP pass (find longest path).
+
+Longest topological path in fair_arbiter_table (length=37):
+    0: \i_src_dest_req [79]
+    1: $abc$58231$new_n347 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58250)
+    2: $abc$58231$new_n598 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58501)
+    3: $abc$58231$new_n626 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58529)
+    4: $abc$58231$new_n627 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58530)
+    5: $abc$58231$new_n629 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58532)
+    6: $abc$58231$new_n631 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58534)
+    7: $abc$58231$new_n815 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58718)
+    8: $abc$58231$new_n842 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58745)
+    9: $abc$58231$new_n843 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58746)
+   10: $abc$58231$new_n846 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58749)
+   11: $abc$58231$new_n847 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58750)
+   12: $abc$58231$new_n859 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58762)
+   13: $abc$58231$new_n871 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58774)
+   14: $abc$58231$new_n872 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58775)
+   15: $abc$58231$new_n876 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58779)
+   16: $abc$58231$new_n879 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58782)
+   17: $abc$58231$new_n899 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58802)
+   18: $abc$58231$new_n912 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58815)
+   19: $abc$58231$new_n932 (via $abc$58231$auto$blifparse.cc:397:parse_blif$58835)
+   20: $abc$58231$new_n1168 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59071)
+   21: $abc$58231$new_n1170 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59073)
+   22: $abc$58231$new_n1172 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59075)
+   23: $abc$58231$new_n1173 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59076)
+   24: $abc$58231$new_n1174 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59077)
+   25: $abc$58231$new_n1198 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59101)
+   26: $abc$58231$new_n1201 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59104)
+   27: $abc$58231$new_n1203 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59106)
+   28: $abc$58231$new_n1209 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59112)
+   29: $abc$58231$new_n1215 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59118)
+   30: $abc$58231$new_n1220 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59123)
+   31: $abc$58231$new_n1222 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59125)
+   32: $abc$58231$new_n1223 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59126)
+   33: \o_grant_src_ptr [19] (via $abc$58231$auto$blifparse.cc:397:parse_blif$59127)
+   34: $abc$58231$new_n1225 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59128)
+   35: $abc$58231$new_n1703 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59606)
+   36: $abc$58231$new_n1907 (via $abc$58231$auto$blifparse.cc:397:parse_blif$59810)
+   37: \o_grant_dest_vld [8] (via $abc$58231$auto$blifparse.cc:397:parse_blif$59811)
+
+Warnings: 4 unique messages, 8 total
+End of script. Logfile hash: 6e6c1c7927
+Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+Time spent: 1% 28x opt_expr (0 sec), 1% 22x opt_clean (0 sec), ...

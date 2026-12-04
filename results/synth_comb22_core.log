@@ -1,0 +1,1544 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+
+-- Executing script file `synth/comb22_core.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/fair_arbiter_shift_comb22.v
+Parsing SystemVerilog input from `rtl/fair_arbiter_shift_comb22.v' to AST representation.
+Generating RTLIL representation for module `\shift_balance_core_comb22'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_shift_comb22.v:88
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_shift_comb22.v:63
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_shift_comb22.v:57, rtl/fair_arbiter_shift_comb22.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_shift_comb22.v:55, rtl/fair_arbiter_shift_comb22.v:54
+Generating RTLIL representation for module `\fair_arbiter_shift_comb22'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/fair_arbiter.v
+Parsing SystemVerilog input from `rtl/fair_arbiter.v' to AST representation.
+Generating RTLIL representation for module `\fair_arbiter'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/wfa_core.v
+Parsing SystemVerilog input from `rtl/wfa_core.v' to AST representation.
+Generating RTLIL representation for module `\wfa_core'.
+Successfully finished Verilog frontend.
+Parameter \N = 10
+Parameter \M = 10
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\shift_balance_core_comb22'.
+Parameter \N = 10
+Parameter \M = 10
+Generating RTLIL representation for module `$paramod$901d6031731592200b3c601531c8a3510bcbe1f6\shift_balance_core_comb22'.
+Warning: Replacing memory \dest with list of registers. See rtl/fair_arbiter_shift_comb22.v:88
+Warning: Replacing memory \rank with list of registers. See rtl/fair_arbiter_shift_comb22.v:63
+Warning: Replacing memory \rhi with list of registers. See rtl/fair_arbiter_shift_comb22.v:57, rtl/fair_arbiter_shift_comb22.v:56
+Warning: Replacing memory \rlo with list of registers. See rtl/fair_arbiter_shift_comb22.v:55, rtl/fair_arbiter_shift_comb22.v:54
+
+5. Executing SYNTH pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \shift_balance_core_comb22
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \shift_balance_core_comb22
+Removing unused module `\wfa_core'.
+Removing unused module `\fair_arbiter'.
+Removing unused module `\fair_arbiter_shift_comb22'.
+Removed 3 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 40 switch rules as full_case in process $proc$rtl/fair_arbiter_shift_comb22.v:78$3653 in module shift_balance_core_comb22.
+Marked 2 switch rules as full_case in process $proc$rtl/fair_arbiter_shift_comb22.v:105$4294 in module shift_balance_core_comb22.
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 3 redundant assignments.
+Promoted 47 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~42 debug messages>
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+Creating decoders for process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+Creating decoders for process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+     1/50: $10\grant_c[99:0]
+     2/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3617[31:0]$3855
+     3/50: $30\slot[3:0]
+     4/50: $29\slot[3:0]
+     5/50: $28\slot[3:0]
+     6/50: $9\grant_c[99:0]
+     7/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3616[31:0]$3835
+     8/50: $27\slot[3:0]
+     9/50: $26\slot[3:0]
+    10/50: $25\slot[3:0]
+    11/50: $8\grant_c[99:0]
+    12/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3615[31:0]$3815
+    13/50: $24\slot[3:0]
+    14/50: $23\slot[3:0]
+    15/50: $22\slot[3:0]
+    16/50: $7\grant_c[99:0]
+    17/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3614[31:0]$3795
+    18/50: $21\slot[3:0]
+    19/50: $20\slot[3:0]
+    20/50: $19\slot[3:0]
+    21/50: $6\grant_c[99:0]
+    22/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3613[31:0]$3775
+    23/50: $18\slot[3:0]
+    24/50: $17\slot[3:0]
+    25/50: $16\slot[3:0]
+    26/50: $5\grant_c[99:0]
+    27/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3612[31:0]$3755
+    28/50: $15\slot[3:0]
+    29/50: $14\slot[3:0]
+    30/50: $13\slot[3:0]
+    31/50: $4\grant_c[99:0]
+    32/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3611[31:0]$3735
+    33/50: $12\slot[3:0]
+    34/50: $11\slot[3:0]
+    35/50: $10\slot[3:0]
+    36/50: $3\grant_c[99:0]
+    37/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3610[31:0]$3715
+    38/50: $9\slot[3:0]
+    39/50: $8\slot[3:0]
+    40/50: $7\slot[3:0]
+    41/50: $2\grant_c[99:0]
+    42/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3609[31:0]$3695
+    43/50: $6\slot[3:0]
+    44/50: $5\slot[3:0]
+    45/50: $4\slot[3:0]
+    46/50: $1\grant_c[99:0]
+    47/50: $1$bitselwrite$pos$rtl/fair_arbiter_shift_comb22.v:89$3608[31:0]$3675
+    48/50: $3\slot[3:0]
+    49/50: $2\slot[3:0]
+    50/50: $1\slot[3:0]
+Creating decoders for process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+     1/4: $0\n[3:0]
+     2/4: $0\p[3:0]
+     3/4: $0\kprev[3:0]
+     4/4: $0\r10[3:0]
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\shift_balance_core_comb22.\i' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rlo[0]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rlo[1]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rlo[2]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rlo[3]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rlo[4]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rhi[0]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rhi[1]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rhi[2]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rhi[3]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\rhi[4]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+No latch inferred for signal `\shift_balance_core_comb22.\i' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[0]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[1]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[2]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[3]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[4]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[5]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[6]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[7]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[8]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\rank[9]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+No latch inferred for signal `\shift_balance_core_comb22.\i' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\grant_c' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\slot' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\sum' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\t' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[0]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[1]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[2]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[3]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[4]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[5]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[6]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[7]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[8]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+No latch inferred for signal `\shift_balance_core_comb22.\dest[9]' from process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\shift_balance_core_comb22.\p' using process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+  created $adff cell `$procdff$4522' with positive edge clock and positive level reset.
+Creating register for signal `\shift_balance_core_comb22.\r10' using process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+  created $adff cell `$procdff$4527' with positive edge clock and positive level reset.
+Creating register for signal `\shift_balance_core_comb22.\n' using process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+  created $adff cell `$procdff$4532' with positive edge clock and positive level reset.
+Creating register for signal `\shift_balance_core_comb22.\kprev' using process `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+  created $adff cell `$procdff$4537' with positive edge clock and positive level reset.
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:53$3618'.
+Removing empty process `shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:62$3630'.
+Found and cleaned up 40 empty switches in `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+Removing empty process `shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:78$3653'.
+Found and cleaned up 2 empty switches in `\shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+Removing empty process `shift_balance_core_comb22.$proc$rtl/fair_arbiter_shift_comb22.v:105$4294'.
+Cleaned up 42 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+<suppressed ~12 debug messages>
+
+5.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+<suppressed ~4 debug messages>
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 18 unused cells and 379 unused wires.
+<suppressed ~36 debug messages>
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module shift_balance_core_comb22...
+Found and reported 0 problems.
+
+5.6. Executing OPT pass (performing simple optimizations).
+
+5.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 703 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 496 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 478 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+<suppressed ~675 debug messages>
+Removed a total of 225 cells.
+
+5.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$4361.
+    dead port 2/2 on $mux $procmux$4487.
+    dead port 1/2 on $mux $procmux$4355.
+    dead port 2/2 on $mux $procmux$4340.
+    dead port 1/2 on $mux $procmux$4334.
+    dead port 2/2 on $mux $procmux$4319.
+    dead port 1/2 on $mux $procmux$4313.
+    dead port 1/2 on $mux $procmux$4439.
+    dead port 2/2 on $mux $procmux$4466.
+    dead port 1/2 on $mux $procmux$4481.
+    dead port 2/2 on $mux $procmux$4424.
+    dead port 2/2 on $mux $procmux$4508.
+    dead port 1/2 on $mux $procmux$4418.
+    dead port 1/2 on $mux $procmux$4502.
+    dead port 2/2 on $mux $procmux$4403.
+    dead port 1/2 on $mux $procmux$4397.
+    dead port 2/2 on $mux $procmux$4445.
+    dead port 2/2 on $mux $procmux$4382.
+    dead port 1/2 on $mux $procmux$4376.
+    dead port 1/2 on $mux $procmux$4460.
+Removed 20 multiplexer ports.
+<suppressed ~132 debug messages>
+
+5.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 458 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 245 unused wires.
+<suppressed ~1 debug messages>
+
+5.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~112 debug messages>
+
+5.6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 458 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.6.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.7. Executing FSM pass (extract and optimize FSM).
+
+5.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+5.8. Executing OPT pass (performing simple optimizations).
+
+5.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 458 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~112 debug messages>
+
+5.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 458 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$4527 ($adff) from module shift_balance_core_comb22 (D = $ternary$rtl/fair_arbiter_shift_comb22.v:112$4302_Y [3:0], Q = \r10).
+
+5.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 1 unused cells and 1 unused wires.
+<suppressed ~2 debug messages>
+
+5.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+5.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 457 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.8.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 3 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:55$3620 ($add).
+Removed top 2 bits (of 4) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:55$3620 ($add).
+Removed top 2 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:55$3621 ($add).
+Removed top 1 bits (of 4) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:55$3621 ($add).
+Removed top 1 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:55$3622 ($add).
+Removed top 3 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:57$3624 ($add).
+Removed top 2 bits (of 4) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:57$3624 ($add).
+Removed top 2 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:57$3625 ($add).
+Removed top 1 bits (of 4) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:57$3625 ($add).
+Removed top 1 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:57$3626 ($add).
+Removed top 3 bits (of 4) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:64$3632 ($add).
+Removed top 2 bits (of 4) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:64$3633 ($add).
+Removed top 1 bits (of 4) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:64$3634 ($add).
+Removed top 1 bits (of 4) from port B of cell shift_balance_core_comb22.$eq$rtl/fair_arbiter_shift_comb22.v:68$3638 ($eq).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:69$3639 ($ge).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:71$3640 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:71$3640 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:72$3641 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:72$3642 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:72$3642 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:72$3644 ($mux).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:73$3645 ($add).
+Removed top 2 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:73$3645 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:74$3646 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:74$3647 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:74$3647 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:74$3649 ($mux).
+Removed top 29 bits (of 32) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:75$3650 ($sub).
+Removed top 1 bits (of 4) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:75$3650 ($sub).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:75$3650 ($sub).
+Removed top 3 bits (of 4) from port A of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:83$3664 ($ge).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3670 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3670 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3671 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3672 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3672 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3674 ($mux).
+Removed top 28 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3681 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3681 ($neg) from signed to unsigned.
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3681 ($neg).
+Removed top 3 bits (of 4) from port A of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:83$3684 ($ge).
+Removed top 3 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3685 ($add).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3685 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3685 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3690 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3690 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3691 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3692 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3692 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3694 ($mux).
+Removed top 28 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3696 ($add).
+Removed top 27 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3696 ($add).
+Removed top 27 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3697 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3697 ($neg) from signed to unsigned.
+Removed top 1 bits (of 6) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3697 ($neg).
+Removed top 2 bits (of 4) from port A of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:83$3704 ($ge).
+Removed top 2 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3705 ($add).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3705 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3705 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3710 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3710 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3711 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3712 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3712 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3714 ($mux).
+Removed top 27 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3716 ($add).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3716 ($add).
+Removed top 26 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3717 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3717 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3717 ($neg).
+Removed top 1 bits (of 4) from port A of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:83$3724 ($ge).
+Removed top 1 bits (of 4) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3725 ($add).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3725 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3725 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3730 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3730 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3731 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3732 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3732 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3734 ($mux).
+Removed top 27 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3736 ($add).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3736 ($add).
+Removed top 26 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3737 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3737 ($neg) from signed to unsigned.
+Removed top 1 bits (of 7) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3737 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3745 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3745 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3750 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3750 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3751 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3752 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3752 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3754 ($mux).
+Removed top 26 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3756 ($add).
+Removed top 25 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3756 ($add).
+Removed top 25 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3757 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3757 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3757 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3765 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3765 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3770 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3770 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3771 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3772 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3772 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3774 ($mux).
+Removed top 26 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3776 ($add).
+Removed top 25 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3776 ($add).
+Removed top 25 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3777 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3777 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3777 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3785 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3785 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3790 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3790 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3791 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3792 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3792 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3794 ($mux).
+Removed top 26 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3796 ($add).
+Removed top 25 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3796 ($add).
+Removed top 25 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3797 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3797 ($neg) from signed to unsigned.
+Removed top 1 bits (of 8) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3797 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3805 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3805 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3810 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3810 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3811 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3812 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3812 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3814 ($mux).
+Removed top 25 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3816 ($add).
+Removed top 24 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3816 ($add).
+Removed top 24 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3817 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3817 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3817 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3825 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3825 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3830 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3830 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3831 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3832 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3832 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3834 ($mux).
+Removed top 25 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3836 ($add).
+Removed top 24 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3836 ($add).
+Removed top 24 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3837 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3837 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3837 ($neg).
+Removed top 29 bits (of 32) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3845 ($add).
+Removed top 28 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3845 ($add).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3850 ($add).
+Removed top 1 bits (of 5) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3850 ($add).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$ge$rtl/fair_arbiter_shift_comb22.v:87$3851 ($ge).
+Removed top 28 bits (of 32) from port B of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3852 ($sub).
+Removed top 26 bits (of 32) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3852 ($sub).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:87$3854 ($mux).
+Removed top 25 bits (of 32) from port A of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3856 ($add).
+Removed top 24 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3856 ($add).
+Removed top 24 bits (of 33) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3857 ($neg).
+Converting cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3857 ($neg) from signed to unsigned.
+Removed top 1 bits (of 9) from port A of cell shift_balance_core_comb22.$neg$rtl/fair_arbiter_shift_comb22.v:89$3857 ($neg).
+Removed top 27 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:111$4297 ($add).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:111$4298 ($mux).
+Removed top 27 bits (of 32) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:112$4301 ($add).
+Removed top 28 bits (of 32) from mux cell shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:112$4302 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4310 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4331 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4352 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4373 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4394 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4415 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4436 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4457 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4478 ($mux).
+Removed top 3 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4499 ($mux).
+Removed top 1 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4506 ($mux).
+Removed top 1 bits (of 4) from mux cell shift_balance_core_comb22.$procmux$4511 ($mux).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:72$3642 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:72$3642 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:74$3647 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:74$3647 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3672 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3672 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3692 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3692 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3712 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3712 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3732 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3732 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3752 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3752 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3772 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3772 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3792 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3792 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3812 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3812 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3832 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3832 ($sub).
+Removed top 2 bits (of 6) from port Y of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3852 ($sub).
+Removed top 1 bits (of 5) from port A of cell shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3852 ($sub).
+Removed top 1 bits (of 5) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:111$4297 ($add).
+Removed top 1 bits (of 5) from port Y of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:112$4301 ($add).
+Removed top 1 bits (of 4) from port B of cell shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:86$3670 ($add).
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:72$3642_Y.
+Removed top 24 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3856_Y.
+Removed top 2 bits (of 4) from wire shift_balance_core_comb22.rlo[2].
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.rlo[3].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3852_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:74$3647_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3845_Y.
+Removed top 3 bits (of 4) from wire shift_balance_core_comb22.rhi[1].
+Removed top 24 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3836_Y.
+Removed top 2 bits (of 4) from wire shift_balance_core_comb22.rhi[2].
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.rhi[3].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3832_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3825_Y.
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.h5.
+Removed top 24 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3816_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3812_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3805_Y.
+Removed top 25 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3796_Y.
+Removed top 3 bits (of 4) from wire shift_balance_core_comb22.rank[1].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3792_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3785_Y.
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.$1\slot[3:0].
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.$2\slot[3:0].
+Removed top 25 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3776_Y.
+Removed top 2 bits (of 4) from wire shift_balance_core_comb22.rank[2].
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.rank[3].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3772_Y.
+Removed top 3 bits (of 4) from wire shift_balance_core_comb22.$3\slot[3:0].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3765_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3672_Y.
+Removed top 25 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3756_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3752_Y.
+Removed top 3 bits (of 4) from wire shift_balance_core_comb22.rlo[1].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3745_Y.
+Removed top 26 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3736_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3685_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3732_Y.
+Removed top 1 bits (of 4) from wire shift_balance_core_comb22.$12\slot[3:0].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3725_Y.
+Removed top 3 bits (of 4) from wire shift_balance_core_comb22.$6\slot[3:0].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3692_Y.
+Removed top 27 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3696_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:83$3705_Y.
+Removed top 26 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:89$3716_Y.
+Removed top 2 bits (of 4) from wire shift_balance_core_comb22.$9\slot[3:0].
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$sub$rtl/fair_arbiter_shift_comb22.v:87$3712_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:111$4297_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:111$4298_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$add$rtl/fair_arbiter_shift_comb22.v:112$4301_Y.
+Removed top 28 bits (of 32) from wire shift_balance_core_comb22.$ternary$rtl/fair_arbiter_shift_comb22.v:112$4302_Y.
+
+5.10. Executing PEEPOPT pass (run peephole optimizers).
+
+5.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 63 unused wires.
+<suppressed ~1 debug messages>
+
+5.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module shift_balance_core_comb22:
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3845 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3850 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3852 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3856 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3857 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3825 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:55$3620 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:55$3621 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:55$3622 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:57$3624 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:57$3625 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:57$3626 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:59$3627 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:60$3628 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:61$3629 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:64$3632 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:64$3633 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:64$3634 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:64$3635 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:71$3640 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:72$3642 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:73$3645 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:74$3647 ($sub).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:75$3650 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3670 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3672 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3830 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3681 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3685 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3832 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3690 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3692 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3696 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3697 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3810 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3705 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3710 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3712 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3716 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3717 ($neg).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3812 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3725 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3730 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3732 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3836 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3736 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3737 ($neg).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3837 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3745 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3816 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3750 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3752 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3756 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3757 ($neg).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3817 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3765 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3770 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3772 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3776 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3777 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3785 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:86$3790 ($add).
+  creating $macc model for $sub$rtl/fair_arbiter_shift_comb22.v:87$3792 ($sub).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3796 ($add).
+  creating $macc model for $neg$rtl/fair_arbiter_shift_comb22.v:89$3797 ($neg).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:83$3805 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:111$4297 ($add).
+  creating $macc model for $add$rtl/fair_arbiter_shift_comb22.v:112$4301 ($add).
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3796 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3797.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3776 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3777.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3816 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3817.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3756 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3757.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3836 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3837.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3736 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3737.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3716 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3717.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3696 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3697.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:60$3628 into $add$rtl/fair_arbiter_shift_comb22.v:61$3629.
+  merging $macc model for $add$rtl/fair_arbiter_shift_comb22.v:89$3856 into $neg$rtl/fair_arbiter_shift_comb22.v:89$3857.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3772.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3770.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3765.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3790.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3752.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3750.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3785.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3745.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3792.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3732.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3730.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3725.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3812.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3712.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3710.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3705.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3810.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3805.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3692.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3690.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3832.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3685.
+  creating $alu model for $macc $neg$rtl/fair_arbiter_shift_comb22.v:89$3681.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3830.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3672.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3670.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:75$3650.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:74$3647.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:73$3645.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:72$3642.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:71$3640.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:64$3635.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:64$3634.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:64$3633.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:64$3632.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:61$3629.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:111$4297.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:59$3627.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:57$3626.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:57$3625.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:57$3624.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:55$3622.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:55$3621.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:55$3620.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3825.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:112$4301.
+  creating $alu model for $macc $sub$rtl/fair_arbiter_shift_comb22.v:87$3852.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:86$3850.
+  creating $alu model for $macc $add$rtl/fair_arbiter_shift_comb22.v:83$3845.
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3797: $auto$alumacc.cc:382:replace_macc$4589
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3777: $auto$alumacc.cc:382:replace_macc$4590
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3737: $auto$alumacc.cc:382:replace_macc$4591
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3757: $auto$alumacc.cc:382:replace_macc$4592
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3857: $auto$alumacc.cc:382:replace_macc$4593
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3817: $auto$alumacc.cc:382:replace_macc$4594
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3837: $auto$alumacc.cc:382:replace_macc$4595
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3717: $auto$alumacc.cc:382:replace_macc$4596
+  creating $macc cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3697: $auto$alumacc.cc:382:replace_macc$4597
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3844 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3824 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3851 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3804 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:69$3639 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:72$3641 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:74$3646 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3664 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3671 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3831 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3684 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3691 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3704 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3811 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3711 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3724 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3731 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3744 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3751 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3764 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3771 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:83$3784 ($ge): new $alu
+  creating $alu model for $ge$rtl/fair_arbiter_shift_comb22.v:87$3791 ($ge): new $alu
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3791: $auto$alumacc.cc:512:replace_alu$4621
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3784: $auto$alumacc.cc:512:replace_alu$4634
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3771: $auto$alumacc.cc:512:replace_alu$4647
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3764: $auto$alumacc.cc:512:replace_alu$4660
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3751: $auto$alumacc.cc:512:replace_alu$4673
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3744: $auto$alumacc.cc:512:replace_alu$4686
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3731: $auto$alumacc.cc:512:replace_alu$4699
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3724: $auto$alumacc.cc:512:replace_alu$4712
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3711: $auto$alumacc.cc:512:replace_alu$4725
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3811: $auto$alumacc.cc:512:replace_alu$4738
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3704: $auto$alumacc.cc:512:replace_alu$4751
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3691: $auto$alumacc.cc:512:replace_alu$4764
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3684: $auto$alumacc.cc:512:replace_alu$4777
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3831: $auto$alumacc.cc:512:replace_alu$4790
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3671: $auto$alumacc.cc:512:replace_alu$4803
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3664: $auto$alumacc.cc:512:replace_alu$4816
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:74$3646: $auto$alumacc.cc:512:replace_alu$4829
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:72$3641: $auto$alumacc.cc:512:replace_alu$4842
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:69$3639: $auto$alumacc.cc:512:replace_alu$4855
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3804: $auto$alumacc.cc:512:replace_alu$4868
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:87$3851: $auto$alumacc.cc:512:replace_alu$4881
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3824: $auto$alumacc.cc:512:replace_alu$4894
+  creating $alu cell for $ge$rtl/fair_arbiter_shift_comb22.v:83$3844: $auto$alumacc.cc:512:replace_alu$4907
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3845: $auto$alumacc.cc:512:replace_alu$4920
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3850: $auto$alumacc.cc:512:replace_alu$4923
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3852: $auto$alumacc.cc:512:replace_alu$4926
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:112$4301: $auto$alumacc.cc:512:replace_alu$4929
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3825: $auto$alumacc.cc:512:replace_alu$4932
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:55$3620: $auto$alumacc.cc:512:replace_alu$4935
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:55$3621: $auto$alumacc.cc:512:replace_alu$4938
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:55$3622: $auto$alumacc.cc:512:replace_alu$4941
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:57$3624: $auto$alumacc.cc:512:replace_alu$4944
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:57$3625: $auto$alumacc.cc:512:replace_alu$4947
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:57$3626: $auto$alumacc.cc:512:replace_alu$4950
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:59$3627: $auto$alumacc.cc:512:replace_alu$4953
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:111$4297: $auto$alumacc.cc:512:replace_alu$4956
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:64$3632: $auto$alumacc.cc:512:replace_alu$4959
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:64$3633: $auto$alumacc.cc:512:replace_alu$4962
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:64$3634: $auto$alumacc.cc:512:replace_alu$4965
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:61$3629: $auto$alumacc.cc:512:replace_alu$4968
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:64$3635: $auto$alumacc.cc:512:replace_alu$4971
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:71$3640: $auto$alumacc.cc:512:replace_alu$4974
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:72$3642: $auto$alumacc.cc:512:replace_alu$4977
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:73$3645: $auto$alumacc.cc:512:replace_alu$4980
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:74$3647: $auto$alumacc.cc:512:replace_alu$4983
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:75$3650: $auto$alumacc.cc:512:replace_alu$4986
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3670: $auto$alumacc.cc:512:replace_alu$4989
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3672: $auto$alumacc.cc:512:replace_alu$4992
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3830: $auto$alumacc.cc:512:replace_alu$4995
+  creating $alu cell for $neg$rtl/fair_arbiter_shift_comb22.v:89$3681: $auto$alumacc.cc:512:replace_alu$4998
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3685: $auto$alumacc.cc:512:replace_alu$5001
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3832: $auto$alumacc.cc:512:replace_alu$5004
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3690: $auto$alumacc.cc:512:replace_alu$5007
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3692: $auto$alumacc.cc:512:replace_alu$5010
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3805: $auto$alumacc.cc:512:replace_alu$5013
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3810: $auto$alumacc.cc:512:replace_alu$5016
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3705: $auto$alumacc.cc:512:replace_alu$5019
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3710: $auto$alumacc.cc:512:replace_alu$5022
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3712: $auto$alumacc.cc:512:replace_alu$5025
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3812: $auto$alumacc.cc:512:replace_alu$5028
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3725: $auto$alumacc.cc:512:replace_alu$5031
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3730: $auto$alumacc.cc:512:replace_alu$5034
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3732: $auto$alumacc.cc:512:replace_alu$5037
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3792: $auto$alumacc.cc:512:replace_alu$5040
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3745: $auto$alumacc.cc:512:replace_alu$5043
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3785: $auto$alumacc.cc:512:replace_alu$5046
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3750: $auto$alumacc.cc:512:replace_alu$5049
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3752: $auto$alumacc.cc:512:replace_alu$5052
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3790: $auto$alumacc.cc:512:replace_alu$5055
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:83$3765: $auto$alumacc.cc:512:replace_alu$5058
+  creating $alu cell for $add$rtl/fair_arbiter_shift_comb22.v:86$3770: $auto$alumacc.cc:512:replace_alu$5061
+  creating $alu cell for $sub$rtl/fair_arbiter_shift_comb22.v:87$3772: $auto$alumacc.cc:512:replace_alu$5064
+  created 72 $alu and 9 $macc cells.
+
+5.13. Executing SHARE pass (SAT-based resource sharing).
+
+5.14. Executing OPT pass (performing simple optimizations).
+
+5.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 572 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+5.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 572 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 10 unused cells and 33 unused wires.
+<suppressed ~12 debug messages>
+
+5.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~111 debug messages>
+
+5.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 562 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+5.15. Executing MEMORY pass.
+
+5.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.17. Executing OPT pass (performing simple optimizations).
+
+5.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+<suppressed ~31 debug messages>
+
+5.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 587 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 575 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+5.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 26 unused wires.
+<suppressed ~1 debug messages>
+
+5.17.5. Finished fast OPT passes.
+
+5.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5.19. Executing OPT pass (performing simple optimizations).
+
+5.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 575 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~110 debug messages>
+
+5.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+    Consolidated identical input bits for $mux cell $procmux$4485:
+      Old ports: A={ 3'000 \rank[1] }, B={ 2'01 $add$rtl/fair_arbiter_shift_comb22.v:83$3685_Y [1:0] }, Y=$5\slot[3:0]
+      New ports: A={ 2'00 \rank[1] }, B={ 1'1 $add$rtl/fair_arbiter_shift_comb22.v:83$3685_Y [1:0] }, Y=$5\slot[3:0] [2:0]
+      New connections: $5\slot[3:0] [3] = 1'0
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3854:
+      Old ports: A=\sum [3:0], B={ $auto$wreduce.cc:514:run$4543 [3:1] \sum [0] }, Y=\dest[9]
+      New ports: A=\sum [3:1], B=$auto$wreduce.cc:514:run$4543 [3:1], Y=\dest[9] [3:1]
+      New connections: \dest[9] [0] = \sum [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:72$3644:
+      Old ports: A=\psum [3:0], B={ $auto$wreduce.cc:514:run$4539 [3:1] \psum [0] }, Y=\pnext
+      New ports: A=\psum [3:1], B=$auto$wreduce.cc:514:run$4539 [3:1], Y=\pnext [3:1]
+      New connections: \pnext [0] = \psum [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:74$3649:
+      Old ports: A=\q5sum [3:0], B={ $auto$wreduce.cc:514:run$4544 [3:1] \q5sum [0] }, Y=\q5h
+      New ports: A=\q5sum [3:1], B=$auto$wreduce.cc:514:run$4544 [3:1], Y=\q5h [3:1]
+      New connections: \q5h [0] = \q5sum [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3674:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3670_Y [3:0], B={ $auto$wreduce.cc:514:run$4568 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3670_Y [0] }, Y=\dest[0]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3670_Y [3:1], B=$auto$wreduce.cc:514:run$4568 [3:1], Y=\dest[0] [3:1]
+      New connections: \dest[0] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3670_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3694:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3690_Y [3:0], B={ $auto$wreduce.cc:514:run$4579 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3690_Y [0] }, Y=\dest[1]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3690_Y [3:1], B=$auto$wreduce.cc:514:run$4579 [3:1], Y=\dest[1] [3:1]
+      New connections: \dest[1] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3690_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3834:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3830_Y [3:0], B={ $auto$wreduce.cc:514:run$4550 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3830_Y [0] }, Y=\dest[8]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3830_Y [3:1], B=$auto$wreduce.cc:514:run$4550 [3:1], Y=\dest[8] [3:1]
+      New connections: \dest[8] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3830_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$4506:
+      Old ports: A=3'000, B=3'101, Y=$2\slot[3:0]
+      New ports: A=1'0, B=1'1, Y=$2\slot[3:0] [0]
+      New connections: $2\slot[3:0] [2:1] = { $2\slot[3:0] [0] 1'0 }
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3714:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3710_Y [3:0], B={ $auto$wreduce.cc:514:run$4584 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3710_Y [0] }, Y=\dest[2]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3710_Y [3:1], B=$auto$wreduce.cc:514:run$4584 [3:1], Y=\dest[2] [3:1]
+      New connections: \dest[2] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3710_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3734:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3730_Y [3:0], B={ $auto$wreduce.cc:514:run$4575 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3730_Y [0] }, Y=\dest[3]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3730_Y [3:1], B=$auto$wreduce.cc:514:run$4575 [3:1], Y=\dest[3] [3:1]
+      New connections: \dest[3] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3730_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3814:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3810_Y [3:0], B={ $auto$wreduce.cc:514:run$4554 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3810_Y [0] }, Y=\dest[7]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3810_Y [3:1], B=$auto$wreduce.cc:514:run$4554 [3:1], Y=\dest[7] [3:1]
+      New connections: \dest[7] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3810_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3754:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3750_Y [3:0], B={ $auto$wreduce.cc:514:run$4570 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3750_Y [0] }, Y=\dest[4]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3750_Y [3:1], B=$auto$wreduce.cc:514:run$4570 [3:1], Y=\dest[4] [3:1]
+      New connections: \dest[4] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3750_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3774:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3770_Y [3:0], B={ $auto$wreduce.cc:514:run$4565 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3770_Y [0] }, Y=\dest[5]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3770_Y [3:1], B=$auto$wreduce.cc:514:run$4565 [3:1], Y=\dest[5] [3:1]
+      New connections: \dest[5] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3770_Y [0]
+    Consolidated identical input bits for $mux cell $ternary$rtl/fair_arbiter_shift_comb22.v:87$3794:
+      Old ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3790_Y [3:0], B={ $auto$wreduce.cc:514:run$4558 [3:1] $add$rtl/fair_arbiter_shift_comb22.v:86$3790_Y [0] }, Y=\dest[6]
+      New ports: A=$add$rtl/fair_arbiter_shift_comb22.v:86$3790_Y [3:1], B=$auto$wreduce.cc:514:run$4558 [3:1], Y=\dest[6] [3:1]
+      New connections: \dest[6] [0] = $add$rtl/fair_arbiter_shift_comb22.v:86$3790_Y [0]
+  Optimizing cells in module \shift_balance_core_comb22.
+    Consolidated identical input bits for $mux cell $procmux$4511:
+      Old ports: A={ 2'00 $3\slot[3:0] }, B=$2\slot[3:0], Y=$1\slot[3:0]
+      New ports: A={ 1'0 $3\slot[3:0] }, B={ $2\slot[3:0] [0] $2\slot[3:0] [0] }, Y={ $1\slot[3:0] [2] $1\slot[3:0] [0] }
+      New connections: $1\slot[3:0] [1] = 1'0
+    Consolidated identical input bits for $mux cell $procmux$4490:
+      Old ports: A={ 3'000 $6\slot[3:0] }, B=$5\slot[3:0], Y=$4\slot[3:0]
+      New ports: A={ 2'00 $6\slot[3:0] }, B=$5\slot[3:0] [2:0], Y=$4\slot[3:0] [2:0]
+      New connections: $4\slot[3:0] [3] = 1'0
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 16 changes.
+
+5.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 575 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.19.6. Executing OPT_SHARE pass.
+
+5.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+<suppressed ~1 debug messages>
+
+5.19.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~109 debug messages>
+
+5.19.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.19.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 574 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.19.14. Executing OPT_SHARE pass.
+
+5.19.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.19.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.19.18. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.19.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \shift_balance_core_comb22..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~109 debug messages>
+
+5.19.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \shift_balance_core_comb22.
+Performed a total of 0 changes.
+
+5.19.21. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 574 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.19.22. Executing OPT_SHARE pass.
+
+5.19.23. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.19.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+
+5.19.25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.19.26. Finished fast OPT passes. (There is nothing left to do.)
+
+5.20. Executing TECHMAP pass (map to technology primitives).
+
+5.20.1. Executing Verilog-2005 frontend: D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v
+Parsing Verilog input from `D:\opencode\crc\tools\OSS-CA~1\OSS-CA~1\bin\../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+5.20.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$7e708ae28ab761f11d0fb59d3ffc72f6a4baf5d9\_90_alu for cells of type $alu.
+Using template $paramod$b85fbb3374a1d9ba7ee4f4d6323c30f939df3ada\_90_alu for cells of type $alu.
+Using template $paramod$78e969f2586efcf3a5b0b0440bcca0db83d5cca2\_90_alu for cells of type $alu.
+Using template $paramod$1d1e68f77481583066c6d429218f48ea9d5739b3\_90_alu for cells of type $alu.
+Using template $paramod$b3c20b05d9b1fc2c940ef2f6c917486aead042e8\_90_alu for cells of type $alu.
+Using template $paramod$bfceb922395790c0ce92e9f9b5b428d4fc72cc30\_90_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_90_alu for cells of type $alu.
+Using template $paramod$1a3a0c35c4a4896fbfd612699525c057298e72d2\_90_alu for cells of type $alu.
+Using template $paramod$0563fff2c395e9892f21c131fa33d5e0ad144e72\_90_alu for cells of type $alu.
+Using template $paramod$aebc44f5eedf4f1603d7564e4920ac508059c773\_90_alu for cells of type $alu.
+Using template $paramod$f85408ed1aa3d09e465edae8a7bf590332ae9f7b\_90_alu for cells of type $alu.
+Using template $paramod$90579471a6bf6bd40b5ef9b7e45de3774567ccf7\_90_alu for cells of type $alu.
+Using template $paramod$97660dde2e18e70860c70ea72052e17deab62b4d\_90_alu for cells of type $alu.
+Using template $paramod$649fc39eef2451024566705288528c8671211199\_90_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  sub \dest[1] (4 bits, unsigned)
+  add 33'111111111111111111111111111110110 (33 bits, unsigned)
+  sub \dest[2] (4 bits, unsigned)
+  add 33'111111111111111111111111111101100 (33 bits, unsigned)
+  sub \dest[8] (4 bits, unsigned)
+  add 33'111111111111111111111111110110000 (33 bits, unsigned)
+  sub \dest[7] (4 bits, unsigned)
+  add 33'111111111111111111111111110111010 (33 bits, unsigned)
+  sub { \dest[9] [3:1] \sum [0] } (4 bits, unsigned)
+  add 33'111111111111111111111111110100110 (33 bits, unsigned)
+  sub \dest[4] (4 bits, unsigned)
+  add 33'111111111111111111111111111011000 (33 bits, unsigned)
+  sub \dest[3] (4 bits, unsigned)
+  add 33'111111111111111111111111111100010 (33 bits, unsigned)
+  sub \dest[5] (4 bits, unsigned)
+  add 33'111111111111111111111111111001110 (33 bits, unsigned)
+  sub \dest[6] (4 bits, unsigned)
+  add 33'111111111111111111111111111000100 (33 bits, unsigned)
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$constmap:4cd99cce1b093d4ae1ecf94743b8e41c61c52405$paramod$a5e2f2264704a472b22662d9c779ed0748a2453a\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod$cc6a978c1b57cdb49efcec348c88d8e28bf1a01f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5684 debug messages>
+
+5.21. Executing OPT pass (performing simple optimizations).
+
+5.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+<suppressed ~43258 debug messages>
+
+5.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 5756 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 5581 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 5529 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 5516 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Computing hashes of 5492 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+<suppressed ~792 debug messages>
+Removed a total of 264 cells.
+
+5.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 477 unused cells and 5658 unused wires.
+<suppressed ~480 debug messages>
+
+5.21.5. Finished fast OPT passes.
+
+5.22. Executing ABC pass (technology mapping using ABC).
+
+5.22.1. Extracting gate netlist of module `\shift_balance_core_comb22' to `<abc-temp-dir>/input.blif'..
+
+5.22.1.1. Executed ABC.
+Extracted 4999 gates and 5136 wires to a netlist network with 136 inputs and 177 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+5.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      389
+ABC RESULTS:            ANDNOT cells:      103
+ABC RESULTS:               MUX cells:       28
+ABC RESULTS:              NAND cells:      208
+ABC RESULTS:               NOR cells:       69
+ABC RESULTS:               NOT cells:       19
+ABC RESULTS:                OR cells:       71
+ABC RESULTS:             ORNOT cells:      130
+ABC RESULTS:              XNOR cells:       86
+ABC RESULTS:               XOR cells:       57
+ABC RESULTS:        internal signals:     4823
+ABC RESULTS:           input signals:      136
+ABC RESULTS:          output signals:      177
+Removing temp directory.
+Removing global temp directory.
+
+5.23. Executing OPT pass (performing simple optimizations).
+
+5.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module shift_balance_core_comb22.
+
+5.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\shift_balance_core_comb22'.
+Computing hashes of 1176 cells of `\shift_balance_core_comb22'.
+Finding duplicate cells in `\shift_balance_core_comb22'.
+Removed a total of 0 cells.
+
+5.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 1226 unused wires.
+<suppressed ~35 debug messages>
+
+5.23.5. Finished fast OPT passes.
+
+5.24. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `shift_balance_core_comb22'. Setting top module to shift_balance_core_comb22.
+
+5.24.1. Analyzing design hierarchy..
+Top module:  \shift_balance_core_comb22
+
+5.24.2. Analyzing design hierarchy..
+Top module:  \shift_balance_core_comb22
+Removed 0 unused modules.
+
+5.25. Printing statistics.
+
+=== shift_balance_core_comb22 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1026 wires
+     1567 wire bits
+       37 public wires
+      575 public wire bits
+        9 ports
+      282 port bits
+     1176 cells
+      103   $_ANDNOT_
+      389   $_AND_
+        4   $_DFFE_PN0P_
+       12   $_DFF_PN0_
+       28   $_MUX_
+      208   $_NAND_
+       69   $_NOR_
+       19   $_NOT_
+      130   $_ORNOT_
+       71   $_OR_
+       86   $_XNOR_
+       57   $_XOR_
+
+5.26. Executing CHECK pass (checking for obvious problems).
+Checking module shift_balance_core_comb22...
+Found and reported 0 problems.
+
+6. Executing FLATTEN pass (flatten design).
+
+7. Executing ABC pass (technology mapping using ABC).
+
+7.1. Extracting gate netlist of module `\shift_balance_core_comb22' to `<abc-temp-dir>/input.blif'..
+
+7.1.1. Executed ABC.
+Extracted 1160 gates and 1296 wires to a netlist network with 136 inputs and 177 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+7.1.2. Re-integrating ABC results.
+ABC RESULTS:              AOI3 cells:       86
+ABC RESULTS:              AOI4 cells:       38
+ABC RESULTS:               MUX cells:       11
+ABC RESULTS:              NAND cells:      302
+ABC RESULTS:              NMUX cells:       17
+ABC RESULTS:               NOR cells:      350
+ABC RESULTS:               NOT cells:      207
+ABC RESULTS:              OAI3 cells:       82
+ABC RESULTS:              OAI4 cells:       34
+ABC RESULTS:              XNOR cells:      125
+ABC RESULTS:               XOR cells:       22
+ABC RESULTS:        internal signals:      983
+ABC RESULTS:           input signals:      136
+ABC RESULTS:          output signals:      177
+Removing temp directory.
+Removing global temp directory.
+
+8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \shift_balance_core_comb22..
+Removed 0 unused cells and 1296 unused wires.
+<suppressed ~1 debug messages>
+
+9. Printing statistics.
+
+=== shift_balance_core_comb22 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1140 wires
+     1681 wire bits
+       37 public wires
+      575 public wire bits
+        9 ports
+      282 port bits
+     1290 cells
+       86   $_AOI3_
+       38   $_AOI4_
+        4   $_DFFE_PN0P_
+       12   $_DFF_PN0_
+       11   $_MUX_
+      302   $_NAND_
+       17   $_NMUX_
+      350   $_NOR_
+      207   $_NOT_
+       82   $_OAI3_
+       34   $_OAI4_
+      125   $_XNOR_
+       22   $_XOR_
+
+10. Executing LTP pass (find longest path).
+
+Longest topological path in shift_balance_core_comb22 (length=35):
+    0: \i_req_flat [19]
+    1: $abc$56181$new_n341 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56209)
+    2: $abc$56181$new_n411 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56279)
+    3: $abc$56181$new_n412 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56280)
+    4: $abc$56181$new_n413 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56281)
+    5: $abc$56181$new_n418 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56286)
+    6: \o_src_vld [1] (via $abc$56181$auto$blifparse.cc:397:parse_blif$56287)
+    7: $abc$56181$new_n490 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56358)
+    8: $abc$56181$new_n494 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56362)
+    9: $abc$56181$new_n500 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56368)
+   10: $abc$56181$new_n501 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56369)
+   11: $abc$56181$new_n503 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56371)
+   12: $abc$56181$new_n529 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56397)
+   13: $abc$56181$new_n543 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56411)
+   14: \K [1] (via $abc$56181$auto$blifparse.cc:397:parse_blif$56412)
+   15: $abc$56181$new_n598 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56466)
+   16: $abc$56181$new_n607 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56475)
+   17: $abc$56181$new_n608 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56476)
+   18: $abc$56181$new_n873 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56741)
+   19: $abc$56181$new_n875 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56743)
+   20: $abc$56181$new_n877 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56745)
+   21: $abc$56181$new_n896 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56764)
+   22: $abc$56181$new_n897 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56765)
+   23: $abc$56181$new_n900 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56768)
+   24: $abc$56181$new_n909 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56777)
+   25: $abc$56181$new_n910 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56778)
+   26: $abc$56181$new_n932 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56800)
+   27: \o_src_ptr [13] (via $abc$56181$auto$blifparse.cc:397:parse_blif$56801)
+   28: $abc$56181$new_n940 (via $abc$56181$auto$blifparse.cc:397:parse_blif$56808)
+   29: \o_grant_flat [32] (via $abc$56181$auto$blifparse.cc:397:parse_blif$56814)
+   30: $abc$56181$new_n1509 (via $abc$56181$auto$blifparse.cc:397:parse_blif$57377)
+   31: $abc$56181$new_n1510 (via $abc$56181$auto$blifparse.cc:397:parse_blif$57378)
+   32: $abc$56181$new_n1512 (via $abc$56181$auto$blifparse.cc:397:parse_blif$57380)
+   33: $abc$56181$new_n1513 (via $abc$56181$auto$blifparse.cc:397:parse_blif$57381)
+   34: $abc$56181$new_n1514 (via $abc$56181$auto$blifparse.cc:397:parse_blif$57382)
+   35: \o_dest_vld [2] (via $abc$56181$auto$blifparse.cc:397:parse_blif$57385)
+
+Warnings: 4 unique messages, 8 total
+End of script. Logfile hash: 842f303d98
+Yosys 0.66+152 (git sha1 a07c484ce, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 13.2.1)
+Time spent: 1% 30x opt_expr (0 sec), 1% 24x opt_clean (0 sec), ...

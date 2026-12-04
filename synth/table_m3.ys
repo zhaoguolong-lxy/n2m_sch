@@ -1,0 +1,8 @@
+read_verilog -sv rtl/fair_arbiter_table.v rtl/fair_arbiter.v rtl/wfa_core.v
+chparam -set N 10 -set M 10 -set MODE 3 -set WITH_WFA 0 fair_arbiter_table
+synth -top fair_arbiter_table
+flatten
+abc -g cmos
+opt_clean
+stat
+ltp -noff

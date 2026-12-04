@@ -1,0 +1,8 @@
+FIXED subsets=1023 dest_bad=716 worst_dest_range=0 srcvar_nonzero=716 worst_srcvar=10.60
+WORKED dest=1300/1300 ratio=1.000000 src_var_sum=7.00 max=2.00
+RANDOM mode=0 seeds=50 worst_maxmin=1.00190 (99.810%) src_var_sum_mean=12.20 max_seed=28.11 srcvar_max=8.29
+RANDOM mode=1 seeds=50 worst_maxmin=1.00214 (99.786%) src_var_sum_mean=13.10 max_seed=20.98 srcvar_max=6.64
+RANDOM mode=2 seeds=50 worst_maxmin=1.00254 (99.747%) src_var_sum_mean=17.26 max_seed=40.03 srcvar_max=13.65
+ORTHO PASS cycles=163230 row/column violations=0
+=== table sweep PASS ===
+tb/tb_table_sweep.sv:278: $finish called at 1667515000 (1ps)

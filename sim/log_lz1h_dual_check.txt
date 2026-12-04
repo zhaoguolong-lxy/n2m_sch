@@ -1,0 +1,2 @@
+=== dual partial/mixed PASS, 3000 cycles ===
+tb/tb_balance_dual.sv:121: $finish called at 30026000 (1ps)

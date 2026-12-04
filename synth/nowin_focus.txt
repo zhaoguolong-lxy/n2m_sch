@@ -1,0 +1,9 @@
+abs_cD_r1                cells=24145    levels=39
+abs_cD_r2                cells=26549    levels=51
+abs_cD_r3                cells=28164    levels=63
+abs_cD_r4                cells=29662    levels=71
+rel4_cD_r2               cells=13273    levels=58
+rel4_cD_r3               cells=15245    levels=68
+rel4_cD_r4               cells=16425    levels=76
+rel6_cD_r3               cells=23602    levels=72
+rel6_cD_r4               cells=25053    levels=81

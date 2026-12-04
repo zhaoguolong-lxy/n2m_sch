@@ -211,10 +211,14 @@ rtl/tree/tree_par_least_core.v   1/2-round parallel least-count core
 rtl/tree/tree_par_least_rel_core.v  relative-counter (4/5-bit) core
 rtl/tree/tree_par_least_rel2_core.v 1-bit-min relative-counter core
 rtl/tree/kwin_variants.v         ten K/window generator prototypes
+rtl/tree/tree_nowin_core.v       no-window composite-key core
+rtl/tree/tree_nowin_rel_core.v   no-window relative-counter core
 rtl/tree/tree_least_serial_core.v exact WIN-DEF serial reference
 rtl/tree/tree_lru_core.v         4-bit saturating LRU approximation
 tb/tb_tree_rtl.sv                functional + balance TB (all variants)
 tb/tb_kwin.sv                    exhaustive K/window mask TB (1024x10x3)
+tb/tb_nowin.sv                   no-window functional + balance TB
+scripts/run_nowin_tb.sh          no-window TB runner
 scripts/run_tree_tb.sh           run all TB variants
 scripts/tree_variants_model.py   algorithmic comparison / schedule search
 scripts/arc_park_check.py        arc occupancy + prefix-hand assignment proof
@@ -222,6 +226,7 @@ scripts/least_rounds_model.py    serial vs unrolled parallel least-count
 scripts/par_least_sweep.py       50-seed robustness sweep
 scripts/run_par_focus_tb.sh      round-2 focused TB matrix
 scripts/run_kwin_tb.sh           round-3 K/window exhaustive TB
+scripts/nowindow_model.py        no-window fixed/50-seed/burst model
 scripts/par_focus_metrics.txt    round-2 raw metric log
 scripts/window_slot_search.py    slot-rotation search
 scripts/window_order_search.py   window order/permutation search
@@ -231,6 +236,8 @@ synth/run_par_focus.sh           round-2 focused cmos sweep
 synth/par_focus.txt              round-2 focused cell/level results
 synth/run_kwin_focus.sh          round-3 K/window sweep
 synth/kwin_focus.txt             round-3 K/window cell/level results
+synth/run_nowin_focus.sh         no-window cell/level sweep
+synth/nowin_focus.txt            no-window cell/level results
 ```
 
 Reproduce:
@@ -448,6 +455,97 @@ destination 100.18%, `src_dest_var` 17.37.  The closest specialized result is
 current-cycle K/window generation; the standalone K/window floor is 10 levels
 and cannot be reduced by the tested popcount, thermometer, one-hot, sorting,
 barrel-rotate, or ROM forms.
+
+
+## 9. No-window policy (follow-up)
+
+The K/window path was removed completely:
+
+- no `dp`, no K popcount, no `dist<K` comparator;
+- all destinations (minus `i_dest_bp`) are free every cycle;
+- each source proposes the minimum composite key `(c[i][j], D[j], j)`;
+- lowest source index wins a destination; losers re-propose; the last round
+  packs remaining losers in source order;
+- `c` is the per-source count, `D` the global destination count.
+
+### 9.1 RTL variants (10x10, cmos)
+
+`abs` = absolute counters (c 8-bit, D 12-bit); `rel4` = 4-bit relative;
+`rel6` = 6-bit relative (needed for the worked example; 4/5-bit relative
+counters overflow on its adversarial source distribution).
+
+| Variant | Rounds | Counter / key | cells | levels |
+|---|---:|---|---:|---:|
+| `nowin_abs_cD_r1` | 1 | c8/D12, (c,D) | 24145 | **39** |
+| `nowin_abs_cD_r2` | 2 | c8/D12, (c,D) | 26549 | 51 |
+| `nowin_abs_cD_r3` | 3 | c8/D12, (c,D) | 28164 | 63 |
+| `nowin_abs_cD_r4` | 4 | c8/D12, (c,D) | 29662 | 71 |
+| `nowin_rel4_cD_r2` | 2 | c4/D4 relative, (c,D) | 13273 | 58 |
+| `nowin_rel4_cD_r3` | 3 | c4/D4 relative, (c,D) | 15245 | 68 |
+| `nowin_rel4_cD_r4` | 4 | c4/D4 relative, (c,D) | 16425 | 76 |
+| `nowin_rel6_cD_r3` | 3 | c6/D6 relative, (c,D) | 23602 | 72 |
+| `nowin_rel6_cD_r4` | 4 | c6/D6 relative, (c,D) | 25053 | 81 |
+
+The single-round core is already 39 levels and fails fairness; every
+fairness-preserving variant needs at least three rounds.  Relative counters
+shrink the key from 20 bits to 8-12 bits, but the 3-4 serial round networks
+dominate (64-81 levels).
+
+### 9.2 RTL balance results
+
+Worked example (3000 cycles) and random active sets (1000 cycles, seed 3):
+
+| Variant | dest worked/rand | src worked/rand |
+|---|---:|---:|
+| `nowin_abs_cD_r1` | 111.849 / 159.476 | 367.6 / 186.1 |
+| `nowin_abs_cD_r2` | 104.206 / 110.256 | 43.8 / 74.6 |
+| `nowin_abs_cD_r3` | 102.943 / 100.181 | 25.4 / 2.17 |
+| `nowin_abs_cD_r4` | 103.098 / 100.181 | 27.5 / 2.17 |
+
+The `Dc` key variant (global count primary) was also simulated: it makes
+fixed sets exact and is in the 9.3 model table, but its 20-bit composite key
+exploded the cmos mapping (the synthesis did not complete) and it starves
+sources on long burst patterns.  The `cD` key gives excellent random
+per-source results but the worked example retains a destination bias because
+the final rank fill is not key-aware.
+
+### 9.3 Fixed subsets, 50 seeds, burst
+
+Python model (exact cycle-level reference; RTL matches it on worked and random
+runs for the `cD` R3/R4 and `Dc` R3/R4 cores):
+
+| Policy | Fixed 1023 subsets, 1000 cyc | 50-seed uniformK | 50-seed prob | 50-seed burst |
+|---|---|---|---|---|
+| `cD` R3 | bad=0, max ratio 100.25, src 7.2 | 100.378 / 2.61 | 100.414 / 2.79 | **100.911 / 9.87** |
+| `cD` R4 | bad=0, max ratio 100.33, src 7.2 | 100.378 / 2.54 | 100.412 / 2.65 | **100.911 / 8.87** |
+| `Dc` R3 | bad=0, max ratio 100.0, src 7.2 | 100.378 / 9.50 | 100.394 / 9.50 | **100.336 / 608** |
+| `Dc` R4 | bad=0, max ratio 100.0, src 7.2 | 100.189 / 4.33 | 100.207 / 4.18 | **100.337 / 584** |
+
+`dest` entries are max/min ratios.  The `cD` policies meet 99.5% for
+uniform/probability traffic but burst destination ratio is 100.911 (min/max
+99.1%, below target); `Dc` meets destination but burst source fairness
+collapses.  Shorter fixed-set runs (100 cycles) also show 55-385 subsets above
+100.5%; only the 1000-cycle fixed runs are exact.
+
+### 9.4 Conclusion
+
+Removing K/window did **not** produce a <=35-level full-fairness design:
+
+- The no-window **single-round** core is 39 levels before any fairness-
+  preserving loser handling, and its metrics are far outside target.
+- Three to four proposal rounds are required for destination + source
+  fairness; those designs are **63-81 levels**, worse than the 40-level
+  window design.
+- The 7-9 level K/window saving is offset by the wider `(c,D)` key and by the
+  extra rounds; a single-round serial-key fallback would need a 10-deep
+  priority chain and is even deeper.
+- Fixed sets are exact only over long runs (1000 cycles); burst sets remain
+  the hard failure for both key orders.
+
+**Best full-fairness RTL remains the window design**:
+`tree_par_least_core` with `CW=8, ROUNDS=1, SEL_RANK=1, KSTYLE=3,
+WINSTYLE=2` at **40 cmos levels**, dest 100.18%, `src_dest_var` 17.37.
+No <=35 result was found and no fresh clone was required.
 
 ## 6. Answer to the research question
 

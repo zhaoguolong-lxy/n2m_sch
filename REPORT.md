@@ -11,8 +11,9 @@ WFA fallback for partial request rows.
 the population variance of each source's ten destination counts, the same
 number used by the r1/r4/r6 reports.  `dest` is
 `100 * max(destination total) / min(destination total)`; the target is at
-least 99.5%, so a ratio of 100.18% is a small (0.18%) miss and 99.747% is
-the run-boundary result of an exact window tiling.
+least 99.5%, so ratios up to 100.5% pass.  `99.747%` is the worst random-seed
+run-boundary result of an exact window tiling; `100.18%` is also a pass and
+means the maximum total is 0.18% above the minimum.
 
 ---
 
